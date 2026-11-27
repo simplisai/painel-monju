@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fronteira de escala</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.viz .lnz{stroke-width:3;stroke-linecap:round}
+.viz .ptd{fill:var(--tx);opacity:.75}
+.viz .ptm{fill:var(--s1);stroke:var(--tx);stroke-width:1.5;stroke-dasharray:2 2}
+.viz .mk{stroke:var(--tx2);stroke-width:1;fill:none}
+.viz .mko{stroke:var(--ac);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.viz .txa{fill:var(--ac)}
+.regua.mini .regua-pt.oco{background:var(--s1);border:2px solid var(--tx);width:8px;border-radius:50%;height:8px;top:1px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--s2);text-align:left;width:100%}
+.rk:hover,.rk.on{border-color:var(--ac)}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a class="on" href="Fronteira.dc.html" aria-current="page">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>conjunto</i>{{e.nome}}</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Fronteira de escala</h1>
+<p>Até onde dá para escalar, e a meta é possível?</p>
+</div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="g">
+
+<section class="card c8" aria-label="Curva de saturação">
+<div class="card-h"><h2>Curva de saturação · {{e.nome}}</h2><p>gasto diário × vendas reais; a cor da curva é a faixa do <b>próximo</b> dólar</p><span class="sp"></span><span class="selo est">estimativa · {{e.niveis}} níveis de orçamento em {{e.dias}} dias</span></div>
+<svg class="viz" viewBox="0 0 640 310" role="img" aria-label="{{chartAria}}">
+<path class="gr" d="M50 20H620M50 140H620"></path>
+<path class="ax" d="M50 20V260H620"></path>
+<polygon class="band" points="{{banda}}"></polygon>
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="3"><path class="lnz" data-z="{{s.z}}" d="{{s.d}}"></path></sc-for>
+<sc-for list="{{pontos}}" as="p" hint-placeholder-count="12"><circle class="{{p.cls}}" cx="{{p.x}}" cy="{{p.y}}" r="3.5"></circle></sc-for>
+<path class="mko" d="{{otimoD}}"></path>
+<path class="mk" d="{{atualD}}"></path>
+<circle class="pt" cx="{{atualX}}" cy="{{atualY}}" r="6"></circle>
+<text class="tx" x="{{atualX}}" y="12" text-anchor="{{atualAnc}}">hoje · US$ {{e.atualT}}/dia</text>
+<text class="txa" x="{{otimoX}}" y="278" text-anchor="{{otimoAnc}}">ótimo · US$ {{e.otimoT}}/dia</text>
+<text x="50" y="278">0</text><text x="620" y="278" text-anchor="end">US$ {{xMaxT}}/dia</text><text x="44" y="24" text-anchor="end">{{yMaxT}}</text><text x="44" y="144" text-anchor="end">{{yMeioT}}</text><text x="44" y="263" text-anchor="end">0</text>
+<text x="50" y="300">gasto diário →</text><text x="620" y="300" text-anchor="end">vendas reais por dia ↑</text>
+</svg>
+<div class="leg"><span data-z="15"><i></i>próximo dólar em 15%</span><span data-z="10"><i></i>10%</span><span data-z="0"><i></i>0%</span><span data-z="p"><i></i>prejuízo (marginal &gt; 20,40)</span><span><i style="background: var(--tx); opacity: .2"></i>incerteza do ajuste</span><span><i class="nunca" style="border-radius: 50%"></i>dias maturando</span></div>
+<div class="row" style="gap: 14px 36px; align-items: flex-start">
+<div class="cpa" data-z="{{e.zMed}}"><span class="lbl">CPA médio</span><div class="cpa-l"><span class="cpa-real">{{e.medT}}</span><span class="cpa-ger">{{e.medGerT}}</span></div><span class="cpa-int">o que o Gerenciador mostra</span></div>
+<div class="cpa" data-z="{{e.zMarg}}"><span class="lbl">CPA marginal · próxima venda</span><div class="cpa-l"><span class="cpa-real">{{e.margT}}</span><span class="cpa-ger">{{e.margGerT}}</span></div><span class="cpa-int">provável {{e.margInt}}</span></div>
+<div class="kv" style="flex: 1 1 280px"><span class="lbl">Leitura</span><span style="font-size: 14px; text-wrap: pretty">{{e.leitura}}</span></div>
+</div>
+</section>
+
+<section class="card c4" aria-label="Onde colocar o próximo dólar">
+<div class="card-h"><h2>Onde colocar o próximo dólar</h2><p>ordenado por CPA marginal, não pelo médio</p></div>
+<div class="col" style="gap: 8px">
+<sc-for list="{{ranking}}" as="r" hint-placeholder-count="4">
+<button type="button" class="{{r.cls}}" onClick="{{r.pick}}">
+<span class="row" style="justify-content: space-between"><span><span class="mono dim3">{{r.pos}}</span> <b>{{r.nome}}</b></span><span class="zpip" data-z="{{r.zMarg}}">{{r.acao}}</span></span>
+<span class="regua mini" style="display: block" role="img" aria-label="{{r.aria}}">
+<span class="regua-zonas"><span data-z="15" style="flex: 14.5"></span><span data-z="10" style="flex: 4"></span><span data-z="0" style="flex: 1.9"></span><span data-z="p" style="flex: 3.6"></span></span>
+<span class="regua-pt oco" style="left: {{r.pMed}}%"></span><span class="regua-pt" style="left: {{r.pMarg}}%"></span>
+</span>
+<span class="mono dim" style="font-size: 11px">médio {{r.medT}} → marginal {{r.margT}} · US$ {{r.atualT}}/dia</span>
+</button>
+</sc-for>
+</div>
+<div class="leg"><span><i class="nunca" style="border-radius: 50%; border-style: solid; border-color: var(--tx)"></i>CPA médio</span><span><i style="width: 4px; background: var(--tx)"></i>CPA marginal</span></div>
+</section>
+
+<section class="card c7" aria-label="Viabilidade da meta">
+<div class="card-h"><h2>A meta é possível com os vídeos de hoje?</h2><p>somando as curvas atuais; não é projeção linear</p></div>
+<div class="row" style="gap: 16px 40px; align-items: flex-start">
+<div class="cpa xl" data-z="{{meta.z}}"><span class="lbl">CPA real que a meta exige hoje</span><div class="cpa-l"><span class="cpa-real">{{meta.cpaT}}</span><span class="cpa-ger">{{meta.gerT}}</span></div><span class="cpa-int">278 vendas reais/dia · US$ {{meta.spendT}}/dia</span></div>
+<div class="kv"><span class="lbl">Para fazer isso com CPA 8–9</span><span class="num lg">+{{meta.faltam}} vencedores</span><span class="dim3 mono" style="font-size: 11px">hoje as curvas entregam {{meta.c85T}} vendas/dia a 8,50</span></div>
+</div>
+<div class="col" style="gap: 6px">
+<div class="barra alta"><i class="z" data-z="15" style="width: {{meta.pct85}}%"></i><u style="left: 100%; margin-left: -2px"></u></div>
+<div class="row mono dim3" style="font-size: 11px; justify-content: space-between"><span>capacidade atual a CPA 8,50: {{meta.c85T}} vendas/dia</span><span>meta: 278 vendas/dia</span></div>
+</div>
+<div class="aviso">{{meta.conflito}}</div>
+<a class="lnk" href="Pipeline.dc.html">Quantos vídeos produzir para fechar a diferença? Ver pipeline →</a>
+</section>
+
+<section class="card c5" aria-label="Confiança da estimativa">
+<div class="card-h"><h2>Quanto confiar nessas curvas</h2><p>a curva só aprende quando o orçamento varia</p></div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{conf}}" as="c" hint-placeholder-count="4">
+<div class="lin"><b>{{c.nome}}</b><div class="barra"><i style="width: {{c.pct}}%"></i></div><span class="v">{{c.txt}}</span></div>
+</sc-for>
+</div>
+<span class="dim" style="font-size: 13px">Com menos de 5 níveis de orçamento o intervalo é largo. Escale em degraus de ~20% e segure 3 dias em cada um: cada degrau estreita a faixa cinza.</span>
+</section>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ins}}" hint-placeholder-val="{{ false }}">
+<div class="g">
+<section class="card c7">
+<div class="card-h"><h2>Curva de saturação</h2><p>ainda não dá para ajustar</p><span class="sp"></span><span class="selo insuf">dado insuficiente</span></div>
+<div class="vazio"><b>A fronteira precisa de vendas e de orçamento variando</b>Hoje são 16 dias de gasto (US$ 137), 0 compras e um único nível de orçamento por conjunto. Sem isso qualquer curva seria desenho, não estimativa.</div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{reqs}}" as="r" hint-placeholder-count="3">
+<div class="lin"><b>{{r.nome}}</b><div class="barra"><i style="width: {{r.pct}}%"></i></div><span class="v">{{r.txt}}</span></div>
+</sc-for>
+</div>
+</section>
+<section class="card c5">
+<div class="card-h"><h2>O que dá para decidir agora</h2><p>próximo dólar pelo custo por instalação</p></div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{cpis}}" as="r" hint-placeholder-count="5">
+<div class="lin"><span><b>{{r.nome}}</b></span><div class="barra"><i style="width: {{r.pct}}%"></i></div><span class="v">{{r.txt}}</span></div>
+</sc-for>
+</div>
+<span class="dim" style="font-size: 13px">Indicador antecipado, não CPA: instalação barata só vale se virar compra. Serve para escolher onde concentrar gasto até a primeira venda.</span>
+</section>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1380}}'>
+class Component extends DCLogic {
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  /* CPA duplo com intervalo plausível; abaixo de 3 compras ou US$ 30 = dado insuficiente */
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd', realT: 'insuf.', gerT: '—', intT: 'US$ ' + this.f(spend, 0) + ' · ' + compras + ' compras' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras), lo = real / (1 + e), hi = Math.min(24, real / (1 - Math.min(e, 0.7))); return { ok: true, ger, real, lo, hi, z: this.z(real), realT: this.f(real), gerT: this.f(ger), intT: this.f(lo) + '–' + this.f(hi), p: this.p(real), pLo: this.p(lo), pW: this.p(hi) - this.p(lo) }; }
+  base() {
+    const S = this.state || {}, estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    return { S, estado, tema, jan, ins, vals: { tema, estado, ins, ok: !ins, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje', sel: null }), setEscala: () => this.setState({ estado: 'escala', sel: null }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })) } };
+  }
+  /* Dados de exemplo: troque o retorno por consultas reais (types do briefing, seção 6). */
+  dados(estado) {
+    /* Curva ajustada por conjunto a partir de SnapshotConjunto + ResultadoDiario: vendas reais = a × gasto^b.
+       atual = orcamento_diario de hoje; niveis = orçamentos distintos observados; dias = dias de snapshot. */
+    if (estado === 'hoje') return { curvas: [],
+      reqs: [['Dias de snapshot', 2, 14, '2 de 14 dias'], ['Níveis de orçamento por conjunto', 1, 3, '1 de 3'], ['Compras registradas', 0, 30, '0 de 30']],
+      cpis: [['Equador', 2.5, 8], ['Rep. Dominicana', 3.1, 10], ['Peru', 3.2, 5], ['México', 3.75, 8], ['Costa Rica', 4.25, 4]] };
+    return { curvas: [
+      { id: 'mx', nome: 'MX · T014_25-54', a: 5.32, b: 0.425, atual: 900, niveis: 6, dias: 21 },
+      { id: 'co', nome: 'CO · T017_25-44', a: 2.27, b: 0.5, atual: 420, niveis: 4, dias: 16 },
+      { id: 'do', nome: 'DO · T015_18-44', a: 1.73, b: 0.55, atual: 260, niveis: 3, dias: 12 },
+      { id: 'ec', nome: 'EC · rotina_25-54', a: 1.155, b: 0.55, atual: 140, niveis: 2, dias: 9 }] };
+  }
+  renderVals() {
+    const B = this.base(), S = B.S, f = this.f, ins = B.ins, D = this.dados(B.estado);
+    let V;
+    if (ins) {
+      V = { e: { nome: 'sem curva ainda' }, segs: [], pontos: [], ranking: [], conf: [], meta: {}, reqs: D.reqs.map((r) => ({ nome: r[0], pct: r[1] / r[2] * 100, txt: r[3] })), cpis: D.cpis.map((r) => ({ nome: r[0], pct: r[1] / 5 * 100, txt: 'CPI US$ ' + f(r[1]) + ' · ' + r[2] + ' inst.' })) };
+    } else {
+      const E = D.curvas, conv = (e, x) => e.a * Math.pow(x, e.b), marg = (e, x) => Math.pow(x, 1 - e.b) / (e.a * e.b), xAt = (e, m) => Math.pow(m * e.a * e.b, 1 / (1 - e.b));
+      const larg = (e) => e.niveis >= 5 ? 0.1 : e.niveis >= 3 ? 0.2 : 0.38;
+      const info = (e) => { const med = e.atual / conv(e, e.atual), mg = marg(e, e.atual), otimo = xAt(e, 20.4), w = larg(e); return { ...e, med, mg, otimo, w, zMed: this.z(med), zMarg: this.z(mg) }; };
+      const L = E.map(info).sort((x, y) => x.mg - y.mg), e = L.find((x) => x.id === (S.sel || 'mx')) || L[0];
+      const xMax = Math.max(e.atual, e.otimo) * 1.25, yMax = conv(e, xMax) * 1.18, X = (x) => 50 + x / xMax * 570, Y = (y) => 260 - y / yMax * 240;
+      const segs = []; let cur = null;
+      for (let i = 1; i <= 80; i++) { const x = xMax * i / 80, z = this.z(marg(e, x)), pt = X(x).toFixed(1) + ' ' + Y(conv(e, x)).toFixed(1); if (!cur || cur.z !== z) { cur = { z, d: 'M' + (cur ? cur.last : '50 260') + 'L' + pt }; segs.push(cur); } else cur.d += 'L' + pt; cur.last = pt; }
+      const up = [], dn = []; for (let i = 0; i <= 40; i++) { const x = xMax * i / 40, y = conv(e, x), g = e.w * (0.5 + Math.abs(x - e.atual * 0.7) / xMax); up.push(X(x).toFixed(1) + ',' + Y(y * (1 + g)).toFixed(1)); dn.unshift(X(x).toFixed(1) + ',' + Y(y * (1 - g)).toFixed(1)); }
+      const pontos = []; for (let i = 0; i < e.dias; i++) { const nv = i % e.niveis, x = e.atual * (0.45 + 0.55 * nv / Math.max(1, e.niveis - 1)) * (1 + Math.sin(i * 7.3) * 0.03), y = conv(e, x) * (1 + Math.sin(i * 3.1 + nv) * 0.12) * (i >= e.dias - 2 ? 0.8 : 1); pontos.push({ x: X(x).toFixed(1), y: Y(y).toFixed(1), cls: i >= e.dias - 2 ? 'ptm' : 'ptd' }); }
+      const tot = (m) => { let s = 0, c = 0; E.forEach((q) => { const x = xAt(q, m); s += x; c += conv(q, x); }); return { s, c }; };
+      const bis = (fn) => { let lo = 0.5, hi = 300; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (fn(mid)) hi = mid; else lo = mid; } return hi; };
+      const mMeta = bis((m) => tot(m).c >= 278), tm = tot(mMeta), m85 = bis((m) => { const t = tot(m); return t.s / t.c >= 8.5; }), t85 = tot(m85), tOt = tot(20.4);
+      const acima = e.atual - e.otimo;
+      V = {
+        e: { nome: e.nome, niveis: e.niveis, dias: e.dias, atualT: f(e.atual, 0), otimoT: f(e.otimo, 0), zMed: e.zMed, zMarg: e.zMarg, medT: f(e.med), medGerT: f(e.med / 0.8), margT: f(e.mg), margGerT: f(e.mg / 0.8), margInt: f(e.mg * (1 - e.w)) + '–' + f(e.mg * (1 + e.w)),
+          leitura: acima > 0 ? 'Os últimos US$ ' + f(acima, 0) + ' por dia custam mais de 20,40 por venda. O médio continua bonito, mas reduzir para US$ ' + f(e.otimo, 0) + ' aumenta o lucro.' : 'Há espaço: até US$ ' + f(e.otimo, 0) + '/dia cada dólar extra ainda dá lucro. Subir em degraus de 20% para confirmar a curva.' },
+        reqs: [], cpis: [],
+        segs, banda: up.concat(dn).join(' '), pontos, atualX: X(e.atual), atualY: Y(conv(e, e.atual)), atualD: 'M' + X(e.atual) + ' 18V260', otimoX: X(e.otimo), otimoD: 'M' + X(e.otimo) + ' 30V266',
+        atualAnc: e.atual > e.otimo ? 'start' : 'end', otimoAnc: e.atual > e.otimo ? 'end' : 'start', xMaxT: f(xMax, 0), yMaxT: f(yMax, 0), yMeioT: f(yMax / 2, 0),
+        chartAria: 'Curva de saturação de ' + e.nome + ': CPA médio ' + f(e.med) + ', marginal ' + f(e.mg),
+        ranking: L.map((r, i) => ({ nome: r.nome, pos: (i + 1) + '.', cls: 'rk' + (r.id === e.id ? ' on' : ''), zMarg: r.zMarg, acao: r.mg < 14.5 ? 'escalar' : r.mg <= 20.4 ? 'manter' : 'reduzir', pMed: this.p(r.med), pMarg: this.p(r.mg), medT: f(r.med), margT: f(r.mg), atualT: f(r.atual, 0), aria: r.nome + ': médio ' + f(r.med) + ', marginal ' + f(r.mg), pick: () => this.setState({ sel: r.id }) })),
+        meta: { cpaT: f(tm.s / tm.c), gerT: f(tm.s / tm.c / 0.8), z: this.z(tm.s / tm.c), spendT: f(tm.s, 0), margT: f(mMeta), c85T: f(t85.c, 0), pct85: Math.min(100, t85.c / 278 * 100), faltam: Math.max(0, Math.ceil((278 - t85.c) / (t85.c / E.length))), conflito: tm.s > tOt.s ? 'Comissão e meta puxam para lados opostos: o lucro (e a sua comissão) é máximo em US$ ' + f(tOt.s, 0) + '/dia, com ' + f(tOt.c, 0) + ' vendas/dia. A meta pede US$ ' + f(tm.s, 0) + '/dia, e o último dólar custaria ' + f(mMeta) + ' por venda: acima de 20,40, cada venda extra dá prejuízo.' : 'A meta cabe antes do ponto de lucro máximo (US$ ' + f(tOt.s, 0) + '/dia): escalar até ela ainda aumenta a comissão. Último dólar a ' + f(mMeta) + ' por venda.' },
+        conf: L.map((r) => ({ nome: r.nome, pct: Math.min(100, r.niveis / 6 * 100), txt: r.niveis + ' níveis · ±' + f(r.w * 100, 0) + '%' })),
+      };
+    }
+    return { ...B.vals, ...V };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* Responsividade do painel nas larguras intermediárias (entre o celular de 820px e o desktop).
+   Carregado depois do monju.css e do CSS de cada tela; não altera o ui_canvas. */
+
+/* ── Em qualquer largura: nada pode vazar ou ser cortado ── */
+.mj .barra > i { max-width: 100%; }
+.mj .cpa-l { flex-wrap: wrap; row-gap: 2px; }
+.mj .cpa-int { white-space: normal; }
+.mj .janelas { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.mj .janela { min-width: 0; }
+.mj .no, .mj .ficha-ativo, .mj .ficha-tese { overflow-wrap: anywhere; }
+.mj .kv .num { overflow-wrap: anywhere; }
+.mj .mj-escopo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mj .regua-mk { max-width: none; }
+
+/* ── Faixa intermediária: janela menor que desktop, maior que celular ── */
+@container mj (min-width: 821px) and (max-width: 1180px) {
+  .mj-top, .mj-bar { padding-left: 20px; padding-right: 20px; }
+  .mj-main { padding: 20px 20px 48px; }
+
+  /* pares 5+7, 7+5 e 8+4 viram meio a meio */
+  .c5, .c7 { grid-column: span 6; }
+  .c8 { grid-column: span 7; }
+  .c8 + .c4 { grid-column: span 5; }
+
+  /* trio de c4 (Cockpit): dois lado a lado e o terceiro na largura toda */
+  .c4:has(+ .c4), .c4 + .c4 { grid-column: span 6; }
+  .c4 + .c4 + .c4 { grid-column: span 12; }
+
+  /* lateral + conteúdo (Explorador) e itens soltos em c3 */
+  .c3:has(+ .c9) { grid-column: span 4; }
+  .c3:has(+ .c9) + .c9 { grid-column: span 8; }
+  .c3:not(:has(+ .c9)) { grid-column: span 6; }
+
+  .num.xl { font-size: clamp(40px, 5.2cqi, 56px); }
+  .cpa.xl .cpa-real { font-size: clamp(34px, 4.4cqi, 44px); }
+  .alerta { grid-template-columns: minmax(0, 1fr) auto; }
+  .alerta .imp { grid-column: 1 / -1; }
+}
+
+/* Abaixo de 980px até o celular: pares também empilham quando ficam estreitos demais */
+@container mj (min-width: 821px) and (max-width: 980px) {
+  .c8, .c8 + .c4, .c3:has(+ .c9), .c3:has(+ .c9) + .c9 { grid-column: span 12; }
+}
+
+/* Quadrante de Mercados: altura mínima e bolhas sempre legíveis por cima dos rótulos */
+.mj .quad { min-height: 300px; }
+.mj .quad .bolha { z-index: 2; }
+.mj .quad .quad-r { z-index: 1; opacity: .75; pointer-events: none; }
+
+/* Topo: os links nunca ficam escondidos. Se não couberem ao lado do escopo,
+   o escopo desce para a linha de baixo; se ainda faltar espaço, os links quebram linha. */
+@container mj (min-width: 821px) {
+  .mj-nav { flex: 1 1 auto; flex-wrap: wrap; overflow: visible; min-width: 0; }
+  .mj-escopo { margin-left: auto; }
+}
+
+/* Nomes longos sem espaço (ex.: nomes de anúncio da Meta) quebram linha em vez de alargar o cartão */
+.mj .card { overflow-wrap: anywhere; }
+.mj .alerta > * { min-width: 0; }

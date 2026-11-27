@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teses de escala</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;min-width:1040px}
+.kcol{display:flex;flex-direction:column;gap:8px;background:var(--s2);border-radius:8px;padding:10px;min-width:0}
+.kcol .ficha-tese{background:var(--s1)}
+.cmp{position:relative;height:150px}
+.cmp .regua-zonas{position:absolute;inset:0 0 22px 0;height:auto}
+.cmp .regua-zonas span{align-items:flex-end;padding-bottom:4px;border-bottom-width:3px;background:color-mix(in oklab,var(--zc) 12%,var(--s1))}
+.cmp-braco{position:absolute;left:0;right:0;height:18px}
+.cmp-braco i{position:absolute;top:5px;height:8px;border-radius:4px;background:var(--tx);opacity:.4}
+.cmp-braco b{position:absolute;top:0;width:4px;height:18px;border-radius:2px;background:var(--tx);transform:translateX(-50%);box-shadow:0 0 0 2px var(--s1)}
+.cmp-braco span{position:absolute;top:-17px;transform:translateX(-50%);font-family:var(--f-mo);font-size:11px;white-space:nowrap;color:var(--tx)}
+.cmp-braco.ctrl i{background:none;background-image:repeating-linear-gradient(90deg,var(--tx) 0 3px,transparent 3px 6px);opacity:.6}
+.cmp-alvo{position:absolute;top:0;bottom:22px;border-left:2px dashed var(--ac)}
+.cmp-alvo span{position:absolute;bottom:22px;left:6px;font-family:var(--f-mo);font-size:10px;color:var(--ac);white-space:nowrap}
+.cmp .regua-esc{bottom:0}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;font-size:13px;margin:0}
+.dl dt{font-family:var(--f-mo);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);padding-top:2px}
+.dl dd{margin:0}
+.ant{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto auto;gap:8px 18px;align-items:baseline;font-size:13px}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a class="on" href="Teses.dc.html" aria-current="page">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>tese</i>{{t.t}}</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Teses de escala</h1>
+<p>O que estou apostando, e está se confirmando?</p>
+</div>
+<section class="card" aria-label="Quadro de teses">
+<div class="card-h"><h2>Quadro de apostas</h2><p>critério de sucesso e de refutação registrados antes do primeiro dólar</p><span class="sp"></span><button type="button" class="btn pri">nova tese</button></div>
+<div class="rolar">
+<div class="kanban">
+<sc-for list="{{colunas}}" as="c" hint-placeholder-count="5">
+<div class="kcol">
+<div class="row" style="justify-content: space-between"><span class="status" data-s="{{c.s}}">{{c.nome}}</span><span class="mono dim3" style="font-size: 11px">{{c.n}}</span></div>
+<sc-for list="{{c.teses}}" as="x" hint-placeholder-count="2">
+<button type="button" class="{{x.cls}}" onClick="{{x.pick}}">
+<span class="row" style="justify-content: space-between"><span class="mono" style="font-weight: 700">{{x.t}}</span><span class="tipo">{{x.tipo}}</span></span>
+<span style="font-size: 13px; font-weight: 500">{{x.titulo}}</span>
+<span class="barra"><i style="width: {{x.pct}}%"></i></span>
+<span class="mono dim3" style="font-size: 11px">{{x.prog}}</span>
+</button>
+</sc-for>
+<sc-if value="{{c.vazia}}" hint-placeholder-val="{{ false }}"><span class="dim3" style="font-size: 12px; padding: 6px 2px">nenhuma tese aqui ainda</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div class="g">
+
+<section class="card c5 sel" aria-label="Ficha da tese">
+<div class="row"><span class="num md mono">{{t.t}}</span><span class="status" data-s="{{t.status}}">{{t.statusTxt}}</span><span class="sp"></span><button type="button" class="btn min">editar</button></div>
+<h2 style="margin: 0; font-family: var(--f-hd); font-size: 22px; font-weight: 600; line-height: 1.2; text-wrap: pretty">{{t.titulo}}</h2>
+<dl class="dl">
+<dt>Mecanismo</dt><dd>{{t.mecanismo}}</dd>
+<dt>Controle</dt><dd>{{t.controle}}</dd>
+<dt>Métrica</dt><dd>CPA real <span class="dim3">· proteção: hook rate não pode cair</span></dd>
+<dt>Sucesso</dt><dd>{{t.sucesso}}</dd>
+<dt>Refutação</dt><dd>{{t.refutacao}}</dd>
+<dt>Orçamento</dt><dd><div class="col" style="gap: 6px"><span>US$ {{t.gasto}} de US$ {{t.orcamento}} · prazo {{t.prazo}}</span><div class="barra"><i style="width: {{t.orcPct}}%"></i></div></div></dd>
+<dt>Entidades</dt><dd><div class="row" style="gap: 6px"><sc-for list="{{t.ents}}" as="e" hint-placeholder-count="3"><a class="ent" href="Explorador.dc.html">{{e}}</a></sc-for></div></dd>
+</dl>
+</section>
+
+<section class="card c7" aria-label="Evidência">
+<div class="card-h"><h2>Tese × controle</h2><p>intervalos sobrepostos = ainda não dá para separar</p><span class="sp"></span><span class="selo est">{{veredito}}</span></div>
+<sc-if value="{{temCmp}}" hint-placeholder-val="{{ true }}">
+<div class="cmp" role="img" aria-label="{{cmpAria}}">
+<div class="regua-zonas"><span data-z="15" style="flex: 14.5">15%</span><span data-z="10" style="flex: 4">10%</span><span data-z="0" style="flex: 1.9">0%</span><span data-z="p" style="flex: 3.6">prejuízo</span></div>
+<div class="cmp-alvo" style="left: {{alvoP}}%"><span>sucesso ≤ {{alvoT}}</span></div>
+<div class="cmp-braco" style="top: 30px"><i style="left: {{a.pLo}}%; width: {{a.pW}}%"></i><b style="left: {{a.p}}%"></b><span style="left: {{a.p}}%">tese {{a.realT}}</span></div>
+<div class="cmp-braco ctrl" style="top: 78px"><i style="left: {{b.pLo}}%; width: {{b.pW}}%"></i><b style="left: {{b.p}}%"></b><span style="left: {{b.p}}%">controle {{b.realT}}</span></div>
+<div class="regua-esc"><span style="left: 0%; transform: none">0</span><span style="left: 60.4%">14,50</span><span style="left: 77.1%">18,50</span><span style="left: 85%">20,40</span></div>
+</div>
+<div class="row" style="gap: 12px 36px; align-items: flex-start">
+<div class="cpa" data-z="{{a.z}}"><span class="lbl">Tese · {{a.n}} compras</span><div class="cpa-l"><span class="cpa-real">{{a.realT}}</span><span class="cpa-ger">{{a.gerT}}</span></div><span class="cpa-int">provável {{a.intT}}</span></div>
+<div class="cpa" data-z="{{b.z}}"><span class="lbl">Controle · {{b.n}} compras</span><div class="cpa-l"><span class="cpa-real">{{b.realT}}</span><span class="cpa-ger">{{b.gerT}}</span></div><span class="cpa-int">provável {{b.intT}}</span></div>
+<div class="kv"><span class="lbl">Diferença observada</span><span class="num md">{{delta}}</span><span class="dim3 mono" style="font-size: 11px">critério: −15% ou mais</span></div>
+</div>
+</sc-if>
+<sc-if value="{{semCmp}}" hint-placeholder-val="{{ false }}">
+<div class="vazio"><b>Sem compras nos dois braços</b>Ainda não existe CPA para comparar. Enquanto isso, os indicadores antecipados abaixo têm mais volume e dão a direção.</div>
+</sc-if>
+<div class="col" style="gap: 6px">
+<div class="row" style="justify-content: space-between"><span class="lbl">Progresso até concluir com segurança</span><span class="mono" style="font-size: 12px">{{faltam}}</span></div>
+<div class="barra alta"><i style="width: {{progPct}}%"></i></div>
+</div>
+<sc-if value="{{t.aviso}}" hint-placeholder-val="{{ false }}"><div class="aviso">{{t.aviso}}</div></sc-if>
+<hr class="sep">
+<div class="card-h"><h2>Indicadores antecipados</h2><p>mais volume, sinal mais rápido que a compra</p></div>
+<div class="ant">
+<span class="lbl">indicador</span><span class="lbl">tese</span><span class="lbl">controle</span><span class="lbl">aponta</span>
+<sc-for list="{{ants}}" as="i" hint-placeholder-count="3">
+<span><b>{{i.nome}}</b></span><span class="mono">{{i.a}}</span><span class="mono dim">{{i.b}}</span><span class="tend" data-t="{{i.t}}">{{i.tTxt}}</span>
+</sc-for>
+</div>
+</section>
+
+<section class="card c12" aria-label="Placar de teses">
+<div class="card-h"><h2>Placar · que tipo de aposta costuma dar certo</h2><p>teses confirmadas ÷ concluídas, por tipo</p></div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="g" style="gap: 12px 32px">
+<sc-for list="{{placar}}" as="p" hint-placeholder-count="4">
+<div class="c3 col" style="gap: 6px"><div class="row" style="justify-content: space-between"><b>{{p.tipo}}</b><span class="mono" style="font-size: 12px">{{p.txt}}</span></div><div class="barra"><i style="width: {{p.pct}}%"></i></div><span class="dim3" style="font-size: 12px">{{p.obs}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ins}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Nenhuma tese concluída</b>O placar aparece depois da primeira tese confirmada ou refutada. Hoje são 2 em andamento, as duas sem compras.</div></sc-if>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1620}}'>
+class Component extends DCLogic {
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  /* CPA duplo com intervalo plausível; abaixo de 3 compras ou US$ 30 = dado insuficiente */
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd', realT: 'insuf.', gerT: '—', intT: 'US$ ' + this.f(spend, 0) + ' · ' + compras + ' compras' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras), lo = real / (1 + e), hi = Math.min(24, real / (1 - Math.min(e, 0.7))); return { ok: true, ger, real, lo, hi, z: this.z(real), realT: this.f(real), gerT: this.f(ger), intT: this.f(lo) + '–' + this.f(hi), p: this.p(real), pLo: this.p(lo), pW: this.p(hi) - this.p(lo) }; }
+  base() {
+    const S = this.state || {}, estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    return { S, estado, tema, jan, ins, vals: { tema, estado, ins, ok: !ins, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje', sel: null }), setEscala: () => this.setState({ estado: 'escala', sel: null }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })) } };
+  }
+  /* Dados de exemplo: troque o retorno por consultas reais (types do briefing, seção 6). */
+  dados(estado) {
+    /* Tese[] + braços {spend, compras, hook, ctr, cpi} agregados dos anúncios com o código T### no nome */
+    const base = [
+      { t: 'T014', tipo: 'LOCALIZAÇÃO', titulo: 'Sotaque regional reduz o CPA em países hispânicos', mecanismo: 'Identificação local aumenta a retenção nos 3 primeiros segundos.', controle: 'CR0001 (espanhol neutro) no mesmo conjunto e período.', sucesso: 'CPA real ≥ 15% menor que o controle.', refutacao: 'CPA igual ou pior com ≥ 300 conversões por braço.', orcamento: 6000, prazo: '02/12', ents: ['CR0011', 'CR0009', 'CR0010', 'MX', 'CO', 'DO'] },
+      { t: 'T015', tipo: 'AVATAR', titulo: 'Protagonista local aumenta o hook rate na Rep. Dominicana', mecanismo: 'Rosto parecido com o público segura o primeiro segundo.', controle: 'CR0010 (dublagem ES-DO com a protagonista original).', sucesso: 'CPA real ≥ 15% menor que o controle.', refutacao: 'CPA igual ou pior com ≥ 300 conversões por braço.', orcamento: 3000, prazo: '05/12', ents: ['CR0017', 'CR0018', 'DO'] },
+      { t: 'T016', tipo: 'CORTE', titulo: 'Tarja em espanhol na abertura melhora o CTR único', mecanismo: 'Promessa escrita reforça o gancho para quem assiste sem som.', controle: 'CR0001 sem tarja.', sucesso: 'CTR único ≥ 10% maior sem piorar o CPA real.', refutacao: 'CTR igual ou pior com ≥ 20 mil impressões por braço.', orcamento: 800, prazo: '20/11', ents: ['CR0016'] },
+      { t: 'T017', tipo: 'PAÍS NOVO', titulo: 'Colômbia responde como o México aos mesmos vídeos', mecanismo: 'Países-irmãos: mesmo idioma, CPM parecido, mesma loja.', controle: 'Mesmos vídeos no México.', sucesso: 'CPA real até 10% acima do México.', refutacao: 'CPA real > 25% acima com ≥ 300 conversões.', orcamento: 4000, prazo: '08/12', ents: ['CO', 'MX', 'CR0009'], aviso: 'Comparação contaminada: os braços rodam em conjuntos e datas diferentes. A diferença pode ser do público ou da semana, não do país.' },
+      { t: 'T018', tipo: 'PÚBLICO', titulo: 'Público 45-54 converte melhor no plano anual', mecanismo: 'Mais renda disponível para pagar US$ 24 de uma vez.', controle: 'Conjunto 25-44 com os mesmos vídeos.', sucesso: 'CPA real ≥ 15% menor.', refutacao: 'CPA igual ou pior com ≥ 300 conversões por braço.', orcamento: 5000, prazo: '18/11', ents: ['45-54', 'MX'] },
+      { t: 'T019', tipo: 'TRADUÇÃO', titulo: 'NADIE traduzido para turco abre a Turquia', mecanismo: 'CPM baixo; nenhum vídeo nosso no idioma.', controle: 'Sem controle direto: comparar com a média LatAm.', sucesso: 'CPA real < 14,50 com ≥ 100 conversões.', refutacao: 'CPA real > 18,50 com ≥ 100 conversões.', orcamento: 2500, prazo: 'a definir', ents: ['CR0001', 'TR'] },
+      { t: 'T020', tipo: 'CORTE', titulo: 'Versão de 15 s mantém o CPA com CPM menor', mecanismo: 'Vídeo curto ganha mais entrega em Reels.', controle: 'CR0011 inteiro (26,8 s).', sucesso: 'CPA real ≥ 10% menor.', refutacao: 'CPA igual ou pior com ≥ 300 conversões.', orcamento: 2000, prazo: 'a definir', ents: ['CR0011'] }];
+    const E = estado === 'hoje' ? {
+      T014: { status: 'em_andamento', a: { spend: 41, compras: 0, hook: 31.2, ctr: 1.84, cpi: 2.9 }, b: { spend: 29, compras: 0, hook: 27.5, ctr: 1.52, cpi: 3.6 } },
+      T015: { status: 'em_andamento', a: { spend: 14, compras: 0, hook: 33.0, ctr: 1.71, cpi: 3.5 }, b: { spend: 11, compras: 0, hook: 29.8, ctr: 1.77, cpi: 3.7 } } } : {
+      T014: { status: 'confirmada', a: { spend: 3620, compras: 471, hook: 35.1, ctr: 2.31, cpi: 2.05 }, b: { spend: 2290, compras: 250, hook: 30.4, ctr: 1.92, cpi: 2.48 }, nMin: 312 },
+      T015: { status: 'em_andamento', a: { spend: 1460, compras: 118, hook: 36.4, ctr: 2.12, cpi: 2.31 }, b: { spend: 1510, compras: 112, hook: 31.0, ctr: 2.05, cpi: 2.44 } },
+      T016: { status: 'inconclusiva', a: { spend: 380, compras: 21, hook: 30.9, ctr: 1.98, cpi: 2.7 }, b: { spend: 410, compras: 24, hook: 30.1, ctr: 1.95, cpi: 2.6 } },
+      T017: { status: 'em_andamento', a: { spend: 2210, compras: 204, hook: 33.8, ctr: 2.2, cpi: 2.2 }, b: { spend: 4810, compras: 409, hook: 34.0, ctr: 2.21, cpi: 2.39 } },
+      T018: { status: 'refutada', a: { spend: 2540, compras: 318, hook: 28.3, ctr: 1.61, cpi: 3.3 }, b: { spend: 2460, compras: 331, hook: 33.9, ctr: 2.18, cpi: 2.3 }, bom: -1 } };
+    const zero = { spend: 0, compras: 0, hook: null, ctr: null, cpi: null };
+    return { teses: base.map((x) => ({ status: 'rascunho', a: zero, b: zero, ...x, ...(E[x.t] || {}) })), padrao: estado === 'hoje' ? 'T014' : 'T015',
+      placar: [['Localização', 2, 3, 'sotaque e dublagem regional'], ['Avatar', 1, 4, 'troca de protagonista'], ['País novo', 1, 2, 'países-irmãos de vencedores'], ['Público', 0, 2, 'idade e segmentação']] };
+  }
+  renderVals() {
+    const B = this.base(), S = B.S, f = this.f, ins = B.ins, D = this.dados(B.estado);
+    const NOMES = { rascunho: 'rascunho', em_andamento: 'em andamento', confirmada: 'confirmada', refutada: 'refutada', inconclusiva: 'inconclusiva' };
+    const selT = S.sel || D.padrao, alvoN = 300;
+    const prog = (x) => Math.min(100, Math.min(x.a.compras, x.b.compras) / alvoN * 100);
+    const colunas = Object.keys(NOMES).map((s) => { const ts = D.teses.filter((x) => x.status === s); return { s, nome: NOMES[s], n: ts.length, vazia: ts.length === 0,
+      teses: ts.map((x) => ({ t: x.t, tipo: x.tipo, titulo: x.titulo, cls: 'ficha-tese' + (x.t === selT ? ' on' : ''), pct: s === 'rascunho' ? 0 : prog(x),
+        prog: s === 'rascunho' ? 'orçamento US$ ' + f(x.orcamento, 0) : Math.min(x.a.compras, x.b.compras) + ' de ' + alvoN + ' compras no menor braço', pick: () => this.setState({ sel: x.t }) })) }; });
+    const x = D.teses.find((q) => q.t === selT) || D.teses[0], a = this.cpa(x.a.spend, x.a.compras), b = this.cpa(x.b.spend, x.b.compras), gasto = x.a.spend + x.b.spend;
+    const temCmp = a.ok && b.ok, d = temCmp ? (a.real - b.real) / b.real * 100 : null, menor = Math.min(x.a.compras, x.b.compras), falta = Math.max(0, alvoN - menor);
+    const custoFalta = temCmp ? falta * (a.ger + b.ger) : null, sobre = temCmp && a.hi > b.lo && b.hi > a.lo;
+    const dir = (va, vb, menorMelhor) => { if (va == null || vb == null) return ['nd', 'sem dado']; const r = (va - vb) / vb * (menorMelhor ? -1 : 1); return r > 0.05 ? ['alta', 'a favor'] : r < -0.05 ? ['queda', 'contra'] : ['estavel', 'neutro']; };
+    const ant = (nome, k, suf, mm, dec) => { const t = dir(x.a[k], x.b[k], mm); return { nome, a: x.a[k] == null ? '—' : (suf === '$' ? 'US$ ' : '') + f(x.a[k], dec) + (suf === '%' ? '%' : ''), b: x.b[k] == null ? '—' : (suf === '$' ? 'US$ ' : '') + f(x.b[k], dec) + (suf === '%' ? '%' : ''), t: t[0], tTxt: t[1] }; };
+    const V = {
+      colunas, temCmp, semCmp: !temCmp,
+      t: { ...x, statusTxt: NOMES[x.status], gasto: f(gasto, 0), orcamento: f(x.orcamento, 0), orcPct: Math.min(100, gasto / x.orcamento * 100),
+        aviso: x.aviso || (custoFalta != null && falta > 0 && gasto + custoFalta > x.orcamento ? 'O orçamento acaba antes da conclusão: faltam ~US$ ' + f(custoFalta, 0) + ' e restam US$ ' + f(Math.max(0, x.orcamento - gasto), 0) + '. Aumentar o orçamento ou encerrar como inconclusiva.' : '') },
+      a: { ...a, n: x.a.compras }, b: { ...b, n: x.b.compras },
+      alvoP: temCmp ? this.p(b.real * 0.85) : 0, alvoT: temCmp ? f(b.real * 0.85) : '',
+      delta: d == null ? '—' : (d > 0 ? '+' : '−') + f(Math.abs(d), 1) + '%',
+      veredito: x.status === 'rascunho' ? 'ainda não começou' : !temCmp ? 'dado insuficiente' : x.status === 'confirmada' ? 'critério de sucesso atingido' : x.status === 'refutada' ? 'critério de refutação atingido' : sobre ? 'intervalos sobrepostos · pode ser sorte' : 'intervalos separados',
+      cmpAria: temCmp ? 'Tese CPA real ' + a.realT + ' entre ' + a.intT + '; controle ' + b.realT + ' entre ' + b.intT : '',
+      faltam: x.status === 'rascunho' ? 'não iniciada' : falta === 0 ? 'volume mínimo atingido nos dois braços' : 'faltam ' + falta + ' compras no menor braço' + (custoFalta ? ' · ~US$ ' + f(custoFalta, 0) : ''),
+      progPct: prog(x),
+      ants: [ant('Hook rate', 'hook', '%', false, 1), ant('CTR único', 'ctr', '%', false, 2), ant('Custo por instalação', 'cpi', '$', true, 2)],
+      placar: D.placar.map((p) => ({ tipo: p[0], txt: p[1] + ' de ' + p[2] + ' confirmadas', pct: p[1] / p[2] * 100, obs: p[3] + (p[2] < 5 ? ' · amostra pequena' : '') })),
+    };
+    return { ...B.vals, ...V };
+  }
+}
+</script>
+</body>
+</html>

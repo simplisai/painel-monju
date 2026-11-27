@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pipeline criativo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.pontos{display:flex;flex-wrap:wrap;gap:6px}
+.pontos i{width:22px;height:30px;border-radius:4px;background:var(--tx)}
+.pontos i.falta{background:none;border:1px dashed var(--tx3)}
+.pontos i.velho{background:none;background-image:repeating-linear-gradient(135deg,var(--tx) 0 2px,transparent 2px 6px);border:1px solid var(--tx2)}
+.conta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-family:var(--f-mo);font-size:13px;color:var(--tx2)}
+.conta b{font-family:var(--f-hd);font-size:22px;color:var(--tx)}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a class="on" href="Pipeline.dc.html" aria-current="page">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>escopo</i>Operação inteira</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Pipeline criativo</h1>
+<p>Quantos vídeos preciso produzir para bater a meta?</p>
+</div>
+<div class="g">
+
+<section class="card c5 sel" aria-label="Demanda de produção">
+<div class="card-h"><h2>Demanda de produção</h2><p>para sustentar US$ 200 mil/mês</p></div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="kv"><span class="lbl">Testar por semana</span><span class="num xl">{{d.semana}}<small style="margin-left: .3em">vídeos novos</small></span><span class="dim" style="font-size: 14px">priorizando <b>{{d.prioridade}}</b>, o tipo com maior taxa de acerto.</span></div>
+<div class="conta"><span><b>{{d.necessarios}}</b> vencedores necessários</span><span>÷</span><span><b>{{d.meiaVida}}</b> dias de meia-vida</span><span>÷</span><span><b>{{d.acerto}}</b> de acerto</span></div>
+<span class="selo est" style="align-self: flex-start">estimativa · {{d.base}} vídeos testados até hoje</span>
+</sc-if>
+<sc-if value="{{ins}}" hint-placeholder-val="{{ false }}">
+<div class="vazio"><b>Ainda sem taxa de acerto</b>Nenhum vídeo virou vencedor porque ainda não há compras. A conta de produção precisa de pelo menos um vencedor e da sua meia-vida.</div>
+<div class="kv"><span class="lbl">Enquanto isso</span><span style="font-size: 14px">8 dos 20 vídeos já rodaram fora do Brasil. Os 12 restantes estão prontos para teste, sem custo de produção.</span></div>
+</sc-if>
+</section>
+
+<section class="card c7" aria-label="Vencedores vivos e necessários">
+<div class="card-h"><h2>Vencedores vivos × necessários</h2><p>vencedor = CPA real abaixo de 14,50 com ≥ 100 compras, ainda dentro da meia-vida</p></div>
+<div class="row" style="gap: 12px 28px; align-items: flex-end">
+<div class="kv"><span class="lbl">Vivos</span><span class="num lg">{{v.vivos}}</span></div>
+<div class="kv"><span class="lbl">Passaram da meia-vida</span><span class="num lg">{{v.velhos}}</span></div>
+<div class="kv"><span class="lbl">Necessários para a meta</span><span class="num lg">{{v.nec}}</span></div>
+</div>
+<div class="pontos" role="img" aria-label="{{v.aria}}">
+<sc-for list="{{v.pontos}}" as="p" hint-placeholder-count="9"><i class="{{p}}"></i></sc-for>
+</div>
+<div class="leg"><span><i style="background: var(--tx)"></i>vencedor vivo</span><span><i class="vol"></i>vencedor além da meia-vida</span><span><i class="nunca"></i>falta produzir</span></div>
+<span class="dim" style="font-size: 13px">{{v.txt}}</span>
+</section>
+
+<section class="card c6" aria-label="Taxa de acerto por origem">
+<div class="card-h"><h2>Taxa de acerto por origem</h2><p>vídeos testados que viraram vencedores</p></div>
+<div class="col" style="gap: 14px">
+<sc-for list="{{acerto}}" as="a" hint-placeholder-count="4">
+<div class="col" style="gap: 5px">
+<div class="row" style="justify-content: space-between"><span><b>{{a.nome}}</b> <span class="dim3" style="font-size: 12px">{{a.desc}}</span></span><span class="mono" style="font-size: 12px">{{a.txt}}</span></div>
+<sc-if value="{{a.ok}}" hint-placeholder-val="{{ true }}"><div class="barra"><i style="width: {{a.pct}}%"></i></div></sc-if>
+<sc-if value="{{a.nd}}" hint-placeholder-val="{{ false }}"><span class="selo insuf" style="align-self: flex-start">{{a.ndTxt}}</span></sc-if>
+<span class="mono dim3" style="font-size: 11px">{{a.vida}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="card c6" aria-label="Fila sugerida">
+<div class="card-h"><h2>Fila sugerida</h2><p>{{filaSub}}</p></div>
+<div>
+<sc-for list="{{fila}}" as="q" hint-placeholder-count="5">
+<div class="alerta" style="grid-template-columns: auto minmax(0, 1fr) auto">
+<span class="mono dim3">{{q.n}}</span>
+<span class="col" style="gap: 3px"><span class="row" style="gap: 6px"><a class="ent" href="Ativos.dc.html">{{q.cr}}</a><span class="dim3">→</span><span class="tipo">{{q.tipo}}</span><b>{{q.alvo}}</b></span><span class="dim" style="font-size: 13px">{{q.pq}}</span></span>
+<a class="btn min" href="Teses.dc.html">virar tese</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  /* CPA duplo com intervalo plausível; abaixo de 3 compras ou US$ 30 = dado insuficiente */
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd', realT: 'insuf.', gerT: '—', intT: 'US$ ' + this.f(spend, 0) + ' · ' + compras + ' compras' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras), lo = real / (1 + e), hi = Math.min(24, real / (1 - Math.min(e, 0.7))); return { ok: true, ger, real, lo, hi, z: this.z(real), realT: this.f(real), gerT: this.f(ger), intT: this.f(lo) + '–' + this.f(hi), p: this.p(real), pLo: this.p(lo), pW: this.p(hi) - this.p(lo) }; }
+  base() {
+    const S = this.state || {}, estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    return { S, estado, tema, jan, ins, vals: { tema, estado, ins, ok: !ins, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje', sel: null }), setEscala: () => this.setState({ estado: 'escala', sel: null }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })) } };
+  }
+  /* Dados de exemplo: troque o retorno por consultas reais (types do briefing, seção 6). */
+  dados(estado) {
+    /* acerto[]: [origem, descrição, vencedores, testados, meia-vida média em dias] — deriva de Ativo.tipo + resultados agregados por cr */
+    if (estado === 'hoje') return { vivos: 0, velhos: 0, necessarios: null,
+      acerto: [['Dublagem regional', 'DUB', 0, 5, null], ['Avatar trocado', 'AVATAR', 0, 1, null], ['Original em espanhol', 'ORIGINAL', 0, 1, null], ['Adaptado do Brasil', 'DUB de PT-BR', 0, 3, null]],
+      fila: [['CR0009', 'DUB', 'rodar na Colômbia', 'Dublagem ES-CO pronta e nenhum anúncio no país do sotaque.'], ['CR0008', 'DUB', 'rodar no Chile', 'Dublagem ES-CL pronta, sem veiculação.'], ['CR0012', 'DUB', 'rodar no Peru', 'Dublagem ES-PE pronta; Peru já gasta com outros vídeos.'], ['CR0019', 'AVATAR', 'rodar na Colômbia', 'Avatar ES-CO pronto, nunca testado.']] };
+    return { vivos: 4, velhos: 1, necessarios: 9, meiaVida: 9,
+      acerto: [['Dublagem regional', 'DUB', 3, 8, 10], ['Avatar trocado', 'AVATAR', 1, 4, 7], ['Original em espanhol', 'ORIGINAL', 1, 4, 12], ['Adaptado do Brasil', 'DUB de PT-BR', 0, 3, null]],
+      fila: [['CR0017', 'AVATAR', 'Porto Rico', 'Vencedor na Rep. Dominicana (7,06). Porto Rico é país-irmão nunca testado; sem custo de produção.'], ['CR0011', 'DUB', 'ES-GT · Guatemala', 'Vencedor no México, já passou da meia-vida lá. Guatemala tem CPM 40% menor.'], ['CR0009', 'DUB', 'Bolívia', 'Vencedor na Colômbia (9,03). Mesmo grupo andino, leilão mais barato.'], ['CR0017', 'AVATAR', 'ES-MX · México', 'Avatar local rende −19% contra o original; o México ainda só tem dublagem.'], ['CR0001', 'TRADUCAO', 'TR · Turquia', 'Tese T019 em rascunho: primeiro idioma fora do espanhol.']] };
+  }
+  renderVals() {
+    const B = this.base(), S = B.S, f = this.f, ins = B.ins, D = this.dados(B.estado);
+    const A = D.acerto.map((a) => ({ nome: a[0], desc: a[1], v: a[2], n: a[3], vida: a[4], tx: a[3] ? a[2] / a[3] : 0 }));
+    const tv = A.reduce((s, a) => s + a.v, 0), tn = A.reduce((s, a) => s + a.n, 0), txG = tn ? tv / tn : 0, melhor = A.slice().sort((x, y) => y.tx - x.tx)[0];
+    const falt = D.necessarios == null ? 0 : Math.max(0, D.necessarios - D.vivos);
+    /* reposição semanal = vencedores necessários ÷ meia-vida (em semanas) ÷ taxa de acerto */
+    const semana = ins ? null : Math.ceil(D.necessarios / (D.meiaVida / 7) / txG);
+    const V = {
+      d: ins ? {} : { semana, prioridade: melhor.nome.toLowerCase(), necessarios: D.necessarios, meiaVida: D.meiaVida, acerto: f(txG * 100, 0) + '%', base: tn },
+      v: { vivos: D.vivos, velhos: D.velhos, nec: D.necessarios == null ? '—' : D.necessarios,
+        pontos: Array(D.vivos).fill('').concat(Array(D.velhos).fill('velho'), Array(falt).fill('falta')), aria: D.vivos + ' vencedores vivos, ' + D.velhos + ' além da meia-vida, faltam ' + falt,
+        txt: ins ? 'Sem vencedores ainda: a contagem começa na primeira família com ≥ 100 compras e CPA real abaixo de 14,50.' : 'Faltam ' + falt + ' vencedores para a meta. CR0011 ainda vende, mas já passou da meia-vida e não conta como vivo: precisa de substituto na família.' },
+      acerto: A.map((a) => ({ nome: a.nome, desc: a.desc, ok: !ins && a.n > 0, nd: ins, ndTxt: a.n + ' testado(s), nenhum com compras', pct: a.tx * 100, txt: ins ? a.n + ' em teste' : a.v + ' de ' + a.n + ' · ' + f(a.tx * 100, 0) + '%', vida: ins ? '' : (a.vida ? 'meia-vida média ' + a.vida + ' dias' : 'sem vencedor: meia-vida desconhecida') + (a.n < 5 ? ' · amostra pequena' : '') })),
+      fila: D.fila.map((q, i) => ({ n: (i + 1) + '.', cr: q[0], tipo: q[1], alvo: q[2], pq: q[3] })),
+      filaSub: ins ? 'vídeos prontos que ainda não rodaram no país do próprio sotaque' : 'vencedores ainda não adaptados para países-irmãos',
+    };
+    return { ...B.vals, ...V };
+  }
+}
+</script>
+</body>
+</html>

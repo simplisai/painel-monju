@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minha carteira</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.campo{font:inherit;font-family:var(--f-mo);font-size:14px;padding:8px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--s2);color:var(--tx);width:100%;box-sizing:border-box;min-width:0}
+.campo:focus{outline:2px solid var(--ac);outline-offset:1px}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}
+.form2 label{display:flex;flex-direction:column;gap:5px;min-width:0}
+.conta-lin{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(120px,200px);gap:10px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.conta-lin:first-child{border-top:0}
+.conta-lin input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac)}
+.faixa-lin{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:end}
+.preco-lin{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto auto;gap:6px 14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.mes-lin{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+@container mj (max-width:820px){.conta-lin{grid-template-columns:auto minmax(0,1fr)}.conta-lin .campo{grid-column:1 / -1}.faixa-lin{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="escala">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">{{escopo}}</div>
+</header>
+
+<div class="mj-bar">
+<div class="foco"><span class="lbl">Carteira de</span>
+<sc-for list="{{donos}}" as="d" hint-placeholder-count="1"><button type="button" class="{{d.cls}}" onClick="{{d.pick}}">{{d.nome}}</button></sc-for>
+</div>
+<span class="sp"></span>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Minha carteira</h1>
+<p>Quais contas geram receita para você, suas faixas de comissão e sua meta. Só você e o administrador veem.</p>
+<span class="sp"></span>
+<span class="mono dim3" style="font-size: 11px">{{salvoTxt}}</span>
+</div>
+
+<div class="g">
+
+<section class="card c7" aria-label="Contas com receita">
+<div class="card-h"><h2>Contas com receita</h2><p>todas as contas aparecem no painel; só as marcadas entram no seu lucro, meta e comissão</p></div>
+<div>
+<sc-for list="{{contas}}" as="c" hint-placeholder-count="3">
+<label class="conta-lin">
+<input type="checkbox" name="conta" value="{{c.id}}" checked="{{c.on}}">
+<span class="col" style="gap: 2px"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 11px">{{c.id}} · {{c.sub}}</span></span>
+<input class="campo" name="excluir_{{c.id}}" value="{{c.excluir}}" placeholder="excluir países (ex.: BR)" aria-label="Países excluídos de {{c.nome}}">
+</label>
+</sc-for>
+<sc-if value="{{semContas}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Nenhuma conta sincronizada ainda</b>Conecte um token da Meta e marque as contas Monju para que elas apareçam aqui.</div></sc-if>
+</div>
+</section>
+
+<section class="card c5" aria-label="Faixas de comissão">
+<div class="card-h"><h2>Faixas de comissão</h2><p>sobre o lucro líquido · medidas pelo CPA real da carteira</p></div>
+<div class="col" style="gap: 14px">
+<div class="faixa-lin"><span class="kv"><span class="lbl">CPA real abaixo de</span><input class="campo" name="f1_ate" inputmode="decimal" value="{{f.f1_ate}}"></span><span class="kv"><span class="lbl">comissão %</span><input class="campo" name="f1_pct" inputmode="decimal" value="{{f.f1_pct}}"></span><span class="zpip" data-z="15" style="align-self: center; justify-self: start">faixa 1</span></div>
+<div class="faixa-lin"><span class="kv"><span class="lbl">CPA real até</span><input class="campo" name="f2_ate" inputmode="decimal" value="{{f.f2_ate}}"></span><span class="kv"><span class="lbl">comissão %</span><input class="campo" name="f2_pct" inputmode="decimal" value="{{f.f2_pct}}"></span><span class="zpip" data-z="10" style="align-self: center; justify-self: start">faixa 2</span></div>
+<div class="faixa-lin"><span class="kv"><span class="lbl">acima disso</span><span class="mono dim" style="padding: 9px 0">—</span></span><span class="kv"><span class="lbl">comissão %</span><input class="campo" name="f3_pct" inputmode="decimal" value="{{f.f3_pct}}"></span><span class="zpip" data-z="0" style="align-self: center; justify-self: start">faixa 3</span></div>
+</div>
+<div class="regua mini" role="img" aria-label="{{reguaAria}}" style="margin-top: 6px">
+<div class="regua-zonas"><span data-z="15" style="flex: {{r.w1}}"></span><span data-z="10" style="flex: {{r.w2}}"></span><span data-z="0" style="flex: {{r.w3}}"></span><span data-z="p" style="flex: {{r.wp}}"></span></div>
+</div>
+<span class="dim3" style="font-size: 12px">{{equilibrioTxt}}</span>
+</section>
+
+<section class="card c7" aria-label="Meta">
+<div class="card-h"><h2>Meta de faturamento</h2><p>crescimento progressivo: o alvo diário sobe em linha reta até o ritmo cheio</p></div>
+<div class="form2">
+<label><span class="lbl">Meta mensal (US$)</span><input class="campo" name="meta_mes" inputmode="decimal" value="{{m.meta_mes}}"></label>
+<label><span class="lbl">Início da rampa</span><input class="campo" name="meta_inicio" type="date" value="{{m.meta_inicio}}"></label>
+<label><span class="lbl">Dias até o ritmo cheio</span><input class="campo" name="rampa_dias" inputmode="numeric" value="{{m.rampa_dias}}"></label>
+<label><span class="lbl">CPA real máximo (US$)</span><input class="campo" name="cpa_meta" inputmode="decimal" value="{{m.cpa_meta}}"></label>
+</div>
+<div class="col" style="gap: 8px">
+<span class="lbl">Meta por mês pela rampa</span>
+<sc-for list="{{meses}}" as="x" hint-placeholder-count="4">
+<div class="mes-lin"><span class="mono">{{x.mes}}</span><div class="barra"><i style="width: {{x.pct}}%"></i></div><span class="mono" style="font-size: 12px">US$ {{x.v}}</span></div>
+</sc-for>
+</div>
+<span class="dim3" style="font-size: 12px">{{metaTxt}}</span>
+</section>
+
+<section class="card c5" aria-label="Preço por país">
+<div class="card-h"><h2>Receita por venda</h2><p>média dos planos Anual 99 e 149 · câmbio do dia · menos 15% da loja</p></div>
+<div>
+<sc-for list="{{precos}}" as="p" hint-placeholder-count="5">
+<div class="preco-lin"><span><b>{{p.nome}}</b> <span class="dim3 mono" style="font-size: 11px">{{p.pais}}</span></span><span class="mono dim">{{p.local}}</span><span class="mono dim">bruto {{p.bruto}}</span><span class="mono"><b>{{p.liq}}</b></span></div>
+</sc-for>
+</div>
+<span class="dim3" style="font-size: 12px">{{precosTxt}}</span>
+</section>
+
+<div class="c12 row" style="justify-content: flex-end; gap: 10px">
+<span class="dim" style="font-size: 13px">{{avisoTxt}}</span>
+<button type="button" class="btn pri" onClick="{{salvar}}">salvar carteira</button>
+</div>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. No app: carteiras + carteira_contas + receita_pais (Supabase). */
+  dados() {
+    return {
+      escopo: 'carteira pessoal · só você e o admin veem',
+      donos: [{ id: 'eu', nome: 'Antônio' }], dono: 'eu',
+      contas: [
+        { id: 'act_1797648228154865', nome: 'Monju - Externo', sub: 'operação · US$ 304 no mês', on: true, excluir: 'BR' },
+        { id: 'act_5771998239692036', nome: 'Monju 4', sub: 'benchmark · US$ 6.201 no mês', on: false, excluir: '' },
+        { id: 'act_1453023023520818', nome: 'Lucas - Pessoal', sub: 'benchmark · US$ 26.981 no mês', on: false, excluir: '' }],
+      faixas: { f1_ate: 14.5, f1_pct: 15, f2_ate: 18.5, f2_pct: 10, f3_pct: 0 },
+      meta: { meta_mes: 200000, meta_inicio: '2026-11-26', rampa_dias: 60, cpa_meta: 14.5 },
+      equilibrio: 21.79,
+      precos: [['México', 'MX', 'MXN 499', 25.33, 21.53], ['Colômbia', 'CO', 'COP 109.900', 30.72, 26.11], ['Rep. Dominicana', 'DO', 'USD 24,99', 24.99, 21.24], ['Peru', 'PE', 'PEN 109,90', 31.67, 26.92], ['Chile', 'CL', 'CLP 28.990', 27.9, 23.72]],
+      salvo: 'salvo em 27/11 · 10:12',
+    };
+  }
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  renderVals() {
+    const S = this.state || {}, f = this.f, D = this.dados(), tema = S.tema || this.props.tema || 'escuro';
+    const F = D.faixas, M = D.meta, eq = D.equilibrio, max = Math.max(24, Math.ceil(eq * 1.15));
+    /* rampa: alvo diário = meta ÷ dias do mês × min(1, dia ÷ rampa) */
+    const meses = [];
+    if (M.meta_mes && M.meta_inicio && M.rampa_dias) {
+      const ini = new Date(M.meta_inicio + 'T12:00:00Z');
+      for (let k = 0; k < 4; k++) {
+        const a = ini.getUTCFullYear(), mm = ini.getUTCMonth() + k, dias = new Date(Date.UTC(a, mm + 1, 0)).getUTCDate();
+        let tot = 0;
+        for (let d = 1; d <= dias; d++) { const n = Math.round((Date.UTC(a, mm, d, 12) - ini) / 86400000) + 1; if (n >= 1) tot += M.meta_mes / dias * Math.min(1, n / M.rampa_dias); }
+        const dt = new Date(Date.UTC(a, mm, 1));
+        meses.push({ mes: dt.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit', timeZone: 'UTC' }), v: f(tot, 0), pct: tot / M.meta_mes * 100 });
+      }
+    }
+    const vendasDia = M.meta_mes ? M.meta_mes / 30 / (D.precoMedioBruto || 24) : null;
+    return {
+      tema, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      escopo: D.escopo, salvoTxt: D.salvo,
+      donos: D.donos.map((d) => ({ ...d, cls: 'chip' + (d.id === D.dono ? ' on' : ''), pick: () => this.setState({ dono: d.id }) })),
+      contas: D.contas, semContas: D.contas.length === 0,
+      f: F, m: M,
+      r: { w1: F.f1_ate, w2: Math.max(0.01, F.f2_ate - F.f1_ate), w3: Math.max(0.01, eq - F.f2_ate), wp: Math.max(0.01, max - eq) },
+      reguaAria: 'Faixas: ' + F.f1_pct + '% abaixo de ' + f(F.f1_ate) + ', ' + F.f2_pct + '% até ' + f(F.f2_ate) + ', ' + F.f3_pct + '% acima',
+      equilibrioTxt: 'Equilíbrio da carteira: US$ ' + f(eq) + ' por venda (receita líquida média dos países que venderam). Acima dele cada venda dá prejuízo.',
+      meses, metaTxt: vendasDia ? 'No ritmo cheio: ~' + f(vendasDia, 0) + ' vendas reais/dia' + (M.cpa_meta ? ' e até US$ ' + f(vendasDia * M.cpa_meta, 0) + ' de tráfego/dia.' : '.') : 'Sem meta definida.',
+      precos: D.precos.map((p) => ({ nome: p[0], pais: p[1], local: p[2], bruto: f(p[3]), liq: 'US$ ' + f(p[4]) })),
+      precosTxt: 'Países da carteira com gasto no mês. Países sem preço na tabela usam US$ 24 e aparecem marcados.',
+      avisoTxt: '', salvar: () => {},
+    };
+  }
+}
+</script>
+</body>
+</html>

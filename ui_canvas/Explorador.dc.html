@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Explorador de hipóteses</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.rel{display:grid;grid-template-columns:104px minmax(0,1fr) 148px;gap:12px;align-items:center}
+.rel .ent{justify-content:center}
+.elo{display:flex;align-items:center;gap:10px;color:var(--tx3);font-family:var(--f-mo);font-size:11px}
+.elo::before{content:"";width:18px;height:18px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0 0 0 6px;margin-top:-10px}
+.nucleo-card{border-color:var(--ac);background:color-mix(in oklab,var(--ac) 6%,var(--s1))}
+@container mj (max-width:820px){.rel{grid-template-columns:88px minmax(0,1fr)}.rel .cpa{grid-column:1 / -1}}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="on nucleo" href="Explorador.dc.html" aria-current="page">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span>
+<sc-for list="{{foco}}" as="c" hint-placeholder-count="2">
+<span class="chip"><i>{{c.tipo}}</i>{{c.rot}}<button type="button" aria-label="Remover do foco" onClick="{{c.rm}}">×</button></span>
+</sc-for>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><span class="chip add">operação inteira · escolha um ponto de partida</span></sc-if>
+</div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Explorador de hipóteses</h1>
+<p>“Deixa eu ver isso cruzado.” Escolha pontos de partida; as relações se montam sozinhas.</p>
+</div>
+
+<div class="g">
+
+<aside class="card c3" aria-label="Pontos de partida">
+<div class="card-h"><h2>Pontos de partida</h2><p>clique para somar ao foco (até 3)</p></div>
+<sc-for list="{{dims}}" as="d" hint-placeholder-count="6">
+<div class="col" style="gap: 8px">
+<span class="lbl">{{d.nome}}</span>
+<div class="row" style="gap: 6px">
+<sc-for list="{{d.itens}}" as="e" hint-placeholder-count="5">
+<button type="button" class="ent" onClick="{{e.add}}">{{e.rot}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</aside>
+
+<div class="c9 col" style="gap: 16px">
+
+<section class="card nucleo-card" aria-label="Foco atual">
+<div class="row" style="align-items: flex-end; gap: 16px 36px">
+<div class="kv"><span class="lbl">Analisando agora</span><span class="num lg">{{focoTitulo}}</span><span class="dim" style="font-size: 13px">{{focoSub}}</span></div>
+<div class="cpa xl" data-z="{{n.z}}"><span class="lbl">CPA real · gerenciador</span><div class="cpa-l"><span class="cpa-real">{{n.real}}</span><span class="cpa-ger">{{n.ger}}</span></div><span class="cpa-int">{{n.int}}</span></div>
+<div class="kv"><span class="lbl">Investimento</span><span class="num md"><small>US$</small>{{n.spend}}</span><span class="tend" data-t="{{n.t}}">{{n.tTxt}}</span></div>
+<div class="kv"><span class="lbl">{{n.antLbl}}</span><span class="num md">{{n.ant}}</span><span class="dim3 mono" style="font-size: 11px">{{n.antSub}}</span></div>
+<span class="sp"></span>
+<a class="btn pri" href="Teses.dc.html">virar tese</a>
+</div>
+</section>
+
+<div class="g">
+<sc-for list="{{paineis}}" as="p" hint-placeholder-count="4">
+<section class="card c6">
+<div class="elo">{{p.elo}}</div>
+<div class="card-h"><h2>{{p.titulo}}</h2><p>{{p.sub}}</p></div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{p.linhas}}" as="r" hint-placeholder-count="4">
+<div class="rel">
+<button type="button" class="ent" onClick="{{r.add}}">{{r.rot}}</button>
+<div class="regua mini" role="img" aria-label="{{r.aria}}">
+<div class="regua-zonas"><span data-z="15" style="flex: 14.5"></span><span data-z="10" style="flex: 4"></span><span data-z="0" style="flex: 1.9"></span><span data-z="p" style="flex: 3.6"></span></div>
+<sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}"><div class="regua-int" style="left: {{r.pLo}}%; width: {{r.pW}}%"></div><div class="regua-pt" style="left: {{r.p}}%"></div></sc-if>
+</div>
+<span class="cpa sm" data-z="{{r.z}}"><span class="cpa-l"><span class="cpa-real">{{r.real}}</span><span class="cpa-ger">{{r.ger}}</span></span><span class="cpa-int">{{r.sub}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+</div>
+
+<section class="card c12" aria-label="Matriz de cruzamento">
+<div class="card-h"><h2>Matriz de cruzamento · vídeo × país</h2><p>CPA real por célula; clique para focar no cruzamento</p><span class="sp"></span>
+<div class="leg"><span data-z="15"><i></i>15%</span><span data-z="10"><i></i>10%</span><span data-z="0"><i></i>0%</span><span data-z="p"><i></i>prejuízo</span><span><i class="vol"></i>testado sem volume</span><span><i class="nunca"></i>nunca testado</span></div>
+</div>
+<div class="rolar">
+<div class="matriz" style="grid-template-columns: 170px repeat(8, minmax(0, 1fr))">
+<sc-for list="{{celulas}}" as="c" hint-placeholder-count="27">
+<sc-if value="{{c.h}}" hint-placeholder-val="{{ false }}"><div class="{{c.cls}}">{{c.txt}}</div></sc-if>
+<sc-if value="{{c.c}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{c.cls}}" data-z="{{c.z}}" aria-label="{{c.aria}}" onClick="{{c.pick}}">{{c.txt}}<small>{{c.sub}}</small></button></sc-if>
+</sc-for>
+</div>
+</div>
+<div class="row" style="gap: 10px 20px; border-top: 1px solid var(--line); padding-top: 16px">
+<div class="kv" style="flex: 1 1 420px"><span class="lbl">{{sel.rot}}</span><span style="font-size: 14px">{{sel.txt}}</span></div>
+<a class="btn" href="Teses.dc.html">virar tese</a>
+<a class="btn" href="Ativos.dc.html">abrir família do vídeo</a>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. Cada linha é uma agregação de ResultadoDiario por ativo (cr), não por anúncio.
+     matriz[cr][pais] = [spend, compras] | undefined (nunca testado). */
+  dados(estado) {
+    const paises = ['MX', 'CO', 'DO', 'EC', 'PE', 'CL', 'CR', 'PA'];
+    const videos = [['CR0001', 'NADIE · ES · ORIGINAL'], ['CR0011', 'NADIE · ES-MX · DUB'], ['CR0009', 'NADIE · ES-CO · DUB'], ['CR0010', 'NADIE · ES-DO · DUB'], ['CR0017', 'NADIE · ES-DO · AVATAR'], ['CR0013', 'COLLAB-PRI · ES-EC · DUB'], ['CR0014', 'COLLAB-PRI · ES-MX · DUB'], ['CR0015', 'TRAFEGO-1 · ES-MX · DUB']];
+    const dims = [
+      ['País', 'país', ['México', 'Colômbia', 'Rep. Dominicana', 'Equador', 'Peru', 'Costa Rica']],
+      ['Vídeo', 'vídeo', ['CR0001', 'CR0011', 'CR0009', 'CR0017', 'CR0013']],
+      ['Família', 'família', ['NADIE', 'COLLAB-PRI', 'TRAFEGO-1', 'PANDA']],
+      ['Idade', 'idade', ['18-24', '25-34', '35-44', '45-54']],
+      ['Idioma / sotaque', 'idioma', ['ES neutro', 'ES-MX', 'ES-CO', 'ES-DO']],
+      ['Tese', 'tese', ['T014', 'T015', 'T017']]];
+    const paineis = [
+      ['por idade', 'onde o foco converte melhor', [['25-34', 1820, 191], ['35-44', 1410, 128], ['18-24', 960, 61], ['45-54', 620, 29]]],
+      ['por posicionamento', 'mesmo vídeo, superfícies diferentes', [['IG Reels', 2480, 262], ['IG Stories', 1120, 94], ['FB Reels', 790, 47], ['FB Feed', 420, 6]]],
+      ['na mesma família', 'irmãos do vídeo neste recorte', [['CR0001', 1240, 96], ['CR0011', 4810, 409], ['CR0016', 380, 21], ['CR0019', 44, 2]]],
+      ['em outros países', 'o vencedor viaja?', [['Colômbia', 2210, 204], ['Peru', 1380, 109], ['Equador', 940, 58], ['Chile', 610, 23]]]];
+    if (estado === 'hoje') return { paises, videos, dims, foco: [['país', 'Rep. Dominicana']], nucleo: { spend: 31, compras: 0, cliques: 238, impressoes: 13900, instalacoes: 10 },
+      paineis: paineis.map((p) => [p[0], p[1], p[2].map((l, i) => [l[0], [11.2, 8.4, 6.9, 4.5][i], 0, [3, 3, 2, 2][i], [2.1, 1.8, 1.5, 1.1][i]])]),
+      matriz: { CR0001: { DO: [6.2, 0], MX: [7.9, 0], EC: [5.1, 0], PE: [4.4, 0], CR: [4.9, 0], PA: [3.8, 0] }, CR0011: { MX: [9.6, 0] }, CR0009: { PA: [4.1, 0] }, CR0010: { DO: [11.3, 0] }, CR0017: { DO: [8.7, 0], CR: [5.6, 0] }, CR0013: { EC: [8.2, 0] }, CR0014: { MX: [7.4, 0] }, CR0015: { MX: [5.1, 0], PE: [6.3, 0] } } };
+    return { paises, videos, dims, foco: [['país', 'México'], ['vídeo', 'CR0011']], nucleo: { spend: 4810, compras: 409, cliques: 9120, impressoes: 412000, instalacoes: 2010 }, paineis,
+      matriz: { CR0001: { MX: [1240, 96], CO: [980, 71], DO: [760, 58], EC: [540, 31], PE: [610, 38], CL: [320, 11], CR: [44, 2] }, CR0011: { MX: [4810, 409], CO: [620, 39], PE: [410, 21] }, CR0009: { CO: [2210, 204], EC: [380, 27], PA: [52, 2] }, CR0010: { DO: [1680, 148], CR: [290, 14], PA: [240, 9] }, CR0017: { DO: [1320, 131], CO: [36, 1], CR: [410, 30] }, CR0013: { EC: [940, 58], PE: [330, 12], CO: [48, 2] }, CR0014: { MX: [1130, 46], CL: [280, 8] }, CR0015: { MX: [860, 31], PE: [38, 1] } } };
+  }
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras); return { ok: true, ger, real, lo: real / (1 + e), hi: Math.min(24, real / (1 - Math.min(e, 0.7))), z: this.z(real) }; }
+  renderVals() {
+    const S = this.state || {}, f = this.f;
+    const estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    const D = this.dados(estado);
+    const foco = S.foco && S.estadoFoco === estado ? S.foco : D.foco;
+    const setFoco = (v) => this.setState({ foco: v, estadoFoco: estado });
+    const add = (tipo, rot) => () => { if (foco.some((x) => x[1] === rot)) return; setFoco(foco.concat([[tipo, rot]]).slice(-3)); };
+    /* variação determinística por foco: simula a troca de recorte sem backend */
+    const chave = foco.map((x) => x[1]).join('+'), seed = chave.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7), k = (i) => 0.82 + ((seed * (i + 3)) % 37) / 100;
+    const padrao = chave === D.foco.map((x) => x[1]).join('+');
+    const linha = (rot, spend, compras, tipo, i, ant) => { const m = padrao ? 1 : k(i), c = this.cpa(spend * m, Math.round(compras * (padrao ? 1 : k(i + 5)))); return { rot, ok: c.ok, z: c.z, add: add(tipo, rot),
+      real: c.ok ? f(c.real) : 'insuf.', ger: c.ok ? f(c.ger) : '—', sub: c.ok ? f(c.lo) + '–' + f(c.hi) : (ant || 'US$ ' + f(spend * m, 0) + ' · ' + Math.round(compras * m) + ' compras'),
+      p: c.ok ? this.p(c.real) : 0, pLo: c.ok ? this.p(c.lo) : 0, pW: c.ok ? this.p(c.hi) - this.p(c.lo) : 0, aria: rot + (c.ok ? ': CPA real ' + f(c.real) : ': dado insuficiente') }; };
+    const tipos = ['idade', 'posic.', 'vídeo', 'país'];
+    const paineis = D.paineis.map((p, pi) => ({ titulo: (chave || 'Operação') + ' ' + p[0], sub: p[1], elo: 'relacionado a ' + (chave || 'operação inteira'),
+      linhas: p[2].map((l, i) => linha(l[0], l[1], l[2], tipos[pi], i + pi, ins ? 'CTR ' + f(l[4], 1) + '% · ' + l[3] + ' inst.' : null)) }));
+    const N = D.nucleo, nc = this.cpa(N.spend * (padrao ? 1 : k(1)), Math.round(N.compras * (padrao ? 1 : k(2))));
+    const selKey = S.sel && S.estadoFoco === estado ? S.sel : (ins ? 'CR0010|DO' : 'CR0009|PE');
+    const celulas = [{ h: true, cls: 'h l', txt: 'vídeo ↓ · país →' }].concat(D.paises.map((x) => ({ h: true, cls: 'h', txt: x })));
+    let sel = null;
+    D.videos.forEach((v) => {
+      celulas.push({ h: true, cls: 'h l', txt: v[0] + ' · ' + v[1].split(' · ').slice(1).join(' ') });
+      D.paises.forEach((pa) => {
+        const d = (D.matriz[v[0]] || {})[pa], key = v[0] + '|' + pa, on = key === selKey ? ' on' : '';
+        const pick = () => this.setState({ sel: key, foco: [['vídeo', v[0]], ['país', pa]], estadoFoco: estado });
+        let cel, txt;
+        if (!d) { cel = { cls: 'cel nunca' + on, z: 'nd', txt: '+', sub: '', aria: key + ' nunca testado' }; txt = 'Nunca testado: oportunidade. Países-irmãos onde este vídeo já rodou indicam o CPA esperado antes de gastar.'; }
+        else { const c = this.cpa(d[0], d[1]);
+          if (!c.ok) { cel = { cls: 'cel vol' + on, z: 'nd', txt: 'US$ ' + f(d[0], 0), sub: d[1] + ' compras', aria: key + ' testado sem volume' }; txt = 'Testado sem volume (US$ ' + f(d[0], d[0] < 30 ? 2 : 0) + ', ' + d[1] + ' compras): inconclusivo, não é ruim. Precisa de ≥ US$ 30 e ≥ 3 compras para ganhar cor.'; }
+          else { cel = { cls: 'cel' + on, z: c.z, txt: f(c.real), sub: f(c.lo, 1) + '–' + f(c.hi, 1), aria: key + ' CPA real ' + f(c.real) }; txt = 'CPA real ' + f(c.real) + ' · gerenciador ' + f(c.ger) + ' · provável ' + f(c.lo) + '–' + f(c.hi) + ' com ' + d[1] + ' compras. ' + (d[1] < 300 ? 'Abaixo de ~300 compras só diferenças grandes são confiáveis.' : 'Volume suficiente para comparar com vizinhos.'); } }
+        if (on) sel = { rot: v[0] + ' × ' + pa, txt };
+        celulas.push({ c: true, pick, ...cel });
+      });
+    });
+    return {
+      tema, estado, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje' }), setEscala: () => this.setState({ estado: 'escala' }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })),
+      foco: foco.map((c, i) => ({ tipo: c[0], rot: c[1], rm: () => setFoco(foco.filter((_, j) => j !== i)) })), semFoco: foco.length === 0,
+      focoTitulo: foco.length ? foco.map((x) => x[1]).join(' + ') : 'Operação inteira', focoSub: foco.length > 1 ? 'interseção de ' + foco.length + ' pontos de partida · todos os anúncios do ativo somados' : 'tudo que se relaciona com este ponto de partida',
+      dims: D.dims.map((d) => ({ nome: d[0], itens: d[2].map((r) => ({ rot: r, add: add(d[1], r) })) })),
+      n: { z: nc.z, real: nc.ok ? f(nc.real) : 'insuficiente', ger: nc.ok ? f(nc.ger) : '—', int: nc.ok ? 'provável ' + f(nc.lo) + '–' + f(nc.hi) : '0 compras · leia os indicadores antecipados',
+        spend: f(N.spend * (padrao ? 1 : k(1)), 0), t: ins ? 'nd' : 'queda', tTxt: ins ? 'sem dado suficiente' : 'em queda vs 7 dias',
+        antLbl: ins ? 'CTR único · antecipado' : 'Hook rate', ant: ins ? f(N.cliques / N.impressoes * 100) + '%' : '34%', antSub: ins ? 'CPI US$ ' + f(N.spend / N.instalacoes) + ' · ' + N.instalacoes + ' instalações' : 'CTR único ' + f(N.cliques / N.impressoes * 100) + '% · CPI ' + f(N.spend / N.instalacoes) },
+      paineis, celulas, sel: sel || { rot: 'Selecione uma célula', txt: 'Clique em qualquer cruzamento para ver o que se sabe dele.' },
+    };
+  }
+}
+</script>
+</body>
+</html>

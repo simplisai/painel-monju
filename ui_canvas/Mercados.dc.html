@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mercados</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.quad{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:var(--s2);overflow:hidden}
+.quad-z{position:absolute;left:0;right:0}
+.quad-z span{position:absolute;right:8px;top:6px;font-family:var(--f-mo);font-size:10px;color:var(--tx2)}
+.quad-v{position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--line2)}
+.quad-r{position:absolute;font-family:var(--f-hd);font-weight:600;font-size:13px;color:var(--tx2);letter-spacing:.04em;text-transform:uppercase}
+.bolha{position:absolute;transform:translate(-7px,50%);display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;font-family:var(--f-mo);font-size:12px;font-weight:700;color:var(--tx)}
+.bolha i{width:14px;height:14px;border-radius:50%;background:var(--zc);box-shadow:0 0 0 2px var(--s2)}
+.bolha.on i{box-shadow:0 0 0 2px var(--s2),0 0 0 4px var(--tx)}
+.bolha.nd i{background:none;border:1px dashed var(--tx3)}
+.bolha u{position:absolute;left:6px;width:2px;background:var(--tx);opacity:.35;text-decoration:none;transform:translateX(-50%)}
+.fat{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:10px 14px;align-items:center;font-size:13px}
+.irm{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--s2)}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a class="on" href="Mercados.dc.html" aria-current="page">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>país</i>{{sel.nome}}</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Mercados</h1>
+<p>Onde está o próximo país, e por que um país é caro?</p>
+</div>
+<div class="g">
+
+<section class="card c7" aria-label="Quadrante gasto por CPA">
+<div class="card-h"><h2>Quadrante · gasto × CPA real</h2><p>altura = CPA real com intervalo; posição horizontal = gasto em 7 dias</p></div>
+<div class="quad">
+<div class="quad-z" data-z="p" style="top: 0; height: 15%; background: color-mix(in oklab, var(--zc) 14%, transparent)"><span>prejuízo</span></div>
+<div class="quad-z" data-z="0" style="top: 15%; height: 7.9%; background: color-mix(in oklab, var(--zc) 14%, transparent)"><span>0%</span></div>
+<div class="quad-z" data-z="10" style="top: 22.9%; height: 16.7%; background: color-mix(in oklab, var(--zc) 14%, transparent)"><span>10%</span></div>
+<div class="quad-z" data-z="15" style="top: 39.6%; height: 60.4%; background: color-mix(in oklab, var(--zc) 8%, transparent)"><span>15%</span></div>
+<div class="quad-v"></div>
+<span class="quad-r" style="left: 12px; bottom: 10px">testar mais</span><span class="quad-r" style="right: 12px; bottom: 10px">escalar</span><span class="quad-r" style="left: 12px; top: 28px">otimizar ou sair</span><span class="quad-r" style="right: 12px; top: 28px">manter e corrigir</span>
+<sc-for list="{{bolhas}}" as="b" hint-placeholder-count="7">
+<button type="button" class="{{b.cls}}" data-z="{{b.z}}" style="left: {{b.x}}%; bottom: {{b.y}}%" aria-label="{{b.aria}}" onClick="{{b.pick}}"><i></i>{{b.cod}}</button>
+</sc-for>
+</div>
+<div class="leg"><span><i style="border-radius: 50%; background: var(--tx)"></i>país com CPA medido (cor = faixa)</span><span><i class="nunca" style="border-radius: 50%"></i>dado insuficiente: fica na base, sem altura</span><span>gasto em escala logarítmica →</span></div>
+</section>
+
+<section class="card c5 sel" aria-label="País em foco">
+<div class="row"><span class="num lg">{{sel.nome}}</span><span class="sp"></span><span class="zpip" data-z="{{sel.z}}">{{sel.acao}}</span></div>
+<div class="row" style="gap: 14px 32px; align-items: flex-start">
+<div class="cpa" data-z="{{sel.z}}"><span class="lbl">CPA real · gerenciador</span><div class="cpa-l"><span class="cpa-real">{{sel.realT}}</span><span class="cpa-ger">{{sel.gerT}}</span></div><span class="cpa-int">{{sel.intT}}</span></div>
+<div class="kv"><span class="lbl">Gasto 7 dias</span><span class="num md"><small>US$</small>{{sel.spendT}}</span></div>
+<div class="kv"><span class="lbl">CPM</span><span class="num md"><small>US$</small>{{sel.cpmT}}</span></div>
+</div>
+<hr class="sep">
+<div class="kv"><span class="lbl">Por que custa o que custa</span><span style="font-size: 15px; text-wrap: pretty">{{sel.diag}}</span></div>
+<div class="kv"><span class="lbl">Vídeos que rodam aqui</span><div class="row" style="gap: 6px"><sc-for list="{{sel.videos}}" as="v" hint-placeholder-count="3"><a class="ent" href="Ativos.dc.html">{{v}}</a></sc-for></div></div>
+<div class="row"><a class="btn pri" href="Explorador.dc.html">cruzar no Explorador</a><a class="btn" href="Fronteira.dc.html">ver curva de escala</a></div>
+</section>
+
+<section class="card c12" aria-label="Decomposição por país">
+<div class="card-h"><h2>Caro por leilão ou por conversão?</h2><p>cada fator contra a média da operação · à direita encarece, à esquerda barateia</p></div>
+<div class="rolar"><div class="fat" style="min-width: 860px">
+<span class="lbl">país</span><span class="lbl">leilão · CPM</span><span class="lbl">criativo · CTR único</span><span class="lbl">loja · clique→inst.</span><span class="lbl">app · inst.→compra</span><span class="lbl">o que fazer</span>
+<sc-for list="{{decomp}}" as="d" hint-placeholder-count="6">
+<a class="ent" href="Explorador.dc.html" style="justify-self: start">{{d.nome}}</a>
+<sc-for list="{{d.fs}}" as="x" hint-placeholder-count="4">
+<div class="col" style="gap: 3px"><sc-if value="{{x.ok}}" hint-placeholder-val="{{ true }}"><div class="diverg"><i class="e" style="width: {{x.e}}%"></i><i class="d" style="width: {{x.d}}%"></i></div></sc-if><span class="mono dim" style="font-size: 11px; text-align: center">{{x.v}}</span></div>
+</sc-for>
+<span class="dim" style="font-size: 12px">{{d.acao}}</span>
+</sc-for>
+</div></div>
+</section>
+
+<section class="card c7" aria-label="Países-irmãos">
+<div class="card-h"><h2>Países-irmãos</h2><p>grupos onde os mesmos vídeos performam parecido: vencedor em um prevê os outros</p></div>
+<div class="g" style="gap: 12px">
+<sc-for list="{{irmaos}}" as="g" hint-placeholder-count="3">
+<div class="irm c4">
+<div class="row" style="justify-content: space-between"><b>{{g.nome}}</b><span class="selo est">{{g.conf}}</span></div>
+<div class="row" style="gap: 6px"><sc-for list="{{g.testados}}" as="p" hint-placeholder-count="2"><a class="ent" href="Explorador.dc.html">{{p}}</a></sc-for><sc-for list="{{g.brancos}}" as="p" hint-placeholder-count="2"><span class="ent" style="border-style: dashed; background: none; color: var(--tx2)">{{p}}</span></sc-for></div>
+<span class="dim" style="font-size: 12px">{{g.obs}}</span>
+</div>
+</sc-for>
+</div>
+<div class="leg"><span><i style="background: var(--s3); border: 1px solid var(--line2)"></i>já testado</span><span><i class="nunca"></i>irmão nunca testado</span></div>
+</section>
+
+<section class="card c5" aria-label="Espaço em branco">
+<div class="card-h"><h2>Espaço em branco</h2><p>irmãos de vencedores onde nunca gastamos um dólar</p></div>
+<div>
+<sc-for list="{{brancos}}" as="b" hint-placeholder-count="4">
+<div class="alerta" style="grid-template-columns: minmax(0, 1fr) auto">
+<span class="col" style="gap: 2px"><b>{{b.pais}}</b><span class="dim" style="font-size: 13px">{{b.pq}}</span></span>
+<a class="btn min" href="Teses.dc.html">virar tese</a>
+</div>
+</sc-for>
+</div>
+<span class="dim3" style="font-size: 12px">Os 20% fixos de subatribuição podem variar por país: comparações finas de CPA entre países carregam esse erro até a fase 2.</span>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  /* CPA duplo com intervalo plausível; abaixo de 3 compras ou US$ 30 = dado insuficiente */
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd', realT: 'insuf.', gerT: '—', intT: 'US$ ' + this.f(spend, 0) + ' · ' + compras + ' compras' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras), lo = real / (1 + e), hi = Math.min(24, real / (1 - Math.min(e, 0.7))); return { ok: true, ger, real, lo, hi, z: this.z(real), realT: this.f(real), gerT: this.f(ger), intT: this.f(lo) + '–' + this.f(hi), p: this.p(real), pLo: this.p(lo), pW: this.p(hi) - this.p(lo) }; }
+  base() {
+    const S = this.state || {}, estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    return { S, estado, tema, jan, ins, vals: { tema, estado, ins, ok: !ins, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje', sel: null }), setEscala: () => this.setState({ estado: 'escala', sel: null }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })) } };
+  }
+  /* Dados de exemplo: troque o retorno por consultas reais (types do briefing, seção 6). */
+  dados(estado) {
+    /* Por país (ResultadoDiario com corte pais, 7 dias): spend, compras, cpm, ctr único %, clique→inst %, inst→compra % */
+    const P = estado === 'hoje' ? [
+      ['DO', 'Rep. Dominicana', 31, 0, 2.05, 1.84, 4.2, null, ['CR0010', 'CR0017', 'CR0001']], ['MX', 'México', 30, 0, 3.1, 1.9, 3.4, null, ['CR0011', 'CR0014', 'CR0015']], ['EC', 'Equador', 20, 0, 1.7, 1.6, 5.0, null, ['CR0013', 'CR0001']],
+      ['CR', 'Costa Rica', 17, 0, 3.6, 1.5, 3.1, null, ['CR0017', 'CR0001']], ['PE', 'Peru', 16, 0, 1.6, 1.4, 4.4, null, ['CR0015', 'CR0001']], ['PA', 'Panamá', 14, 0, 3.9, 1.3, 2.9, null, ['CR0009', 'CR0001']], ['UY', 'Uruguai', 10, 0, 4.4, 1.2, 2.6, null, ['CR0001']]] : [
+      ['MX', 'México', 6300, 536, 4.9, 2.31, 22.0, 20.1, ['CR0011', 'CR0014', 'CR0015', 'CR0001']], ['CO', 'Colômbia', 2940, 261, 3.2, 2.2, 21.5, 16.8, ['CR0009', 'CR0001', 'CR0011']], ['DO', 'Rep. Dominicana', 1820, 206, 2.6, 2.12, 23.0, 19.9, ['CR0010', 'CR0017', 'CR0001']],
+      ['EC', 'Equador', 980, 98, 2.2, 1.9, 24.1, 17.4, ['CR0013', 'CR0009', 'CR0001']], ['PE', 'Peru', 1410, 86, 2.4, 1.7, 19.0, 11.9, ['CR0011', 'CR0013', 'CR0001']], ['CL', 'Chile', 1180, 40, 7.8, 1.9, 20.2, 14.6, ['CR0001', 'CR0014']],
+      ['CR', 'Costa Rica', 350, 23, 5.1, 2.0, 21.0, 16.0, ['CR0017', 'CR0010']], ['PA', 'Panamá', 52, 2, 5.6, 1.8, 20.0, null, ['CR0009', 'CR0010']]];
+    return { paises: P, padrao: estado === 'hoje' ? 'DO' : 'CL',
+      irmaos: estado === 'hoje' ? [
+        ['Caribe hispânico', ['DO'], ['PR', 'PA'], 'hipótese', 'Agrupamento por idioma e sotaque; ainda sem vendas para confirmar.'], ['Andinos', ['EC', 'PE'], ['CO', 'BO'], 'hipótese', 'CPM baixo e CPI parecido entre os dois.'], ['México e América Central', ['MX', 'CR'], ['GT', 'HN'], 'hipótese', 'Mesma dublagem ES-MX serve como ponto de partida.']] : [
+        ['México e América Central', ['MX', 'CR'], ['GT', 'HN', 'SV'], 'correlação 0,81', 'CR0011 e CR0017 mantêm a ordem nos dois países. Guatemala tem CPM 40% menor que o México.'], ['Andinos', ['CO', 'EC', 'PE'], ['BO'], 'correlação 0,74', 'Dublagem ES-CO viaja bem para o Equador; Peru converte pior na loja.'], ['Caribe hispânico', ['DO', 'PA'], ['PR'], 'correlação 0,62', 'Avatar local (CR0017) é o melhor vídeo nos dois. Panamá ainda sem volume.']],
+      brancos: estado === 'hoje' ? [
+        ['Guatemala', 'Já tem conjunto criado na CAM0009 e nenhum gasto. CPM esperado abaixo do México.'], ['Colômbia', 'Dublagem ES-CO pronta (CR0009) e nenhum anúncio no país.'], ['Chile', 'Dublagem ES-CL pronta (CR0008) sem veiculação.']] : [
+        ['Guatemala', 'Irmã do México, onde CR0011 tem CPA real 9,40. CPM estimado 40% menor.'], ['Bolívia', 'Irmã dos andinos. CR0009 tem 9,01 na Colômbia; leilão mais barato do grupo.'], ['Porto Rico', 'Irmão da Rep. Dominicana (CR0017 a 7,07). Precisa confirmar preço do plano na loja local.'], ['El Salvador', 'Mesmo grupo do México; dublagem ES-MX reaproveitável sem custo de produção.']] };
+  }
+  renderVals() {
+    const B = this.base(), S = B.S, f = this.f, ins = B.ins, D = this.dados(B.estado);
+    const P = D.paises.map((r) => ({ cod: r[0], nome: r[1], spend: r[2], compras: r[3], cpm: r[4], ctr: r[5], ci: r[6], videos: r[8], c: this.cpa(r[2], r[3]) })).map((x) => ({ ...x, ic: x.c.ok ? x.cpm / (1000 * x.ctr / 100 * x.ci / 100 * x.c.ger) * 100 : null }));
+    const media = (k) => { const v = P.filter((x) => x[k] != null); return v.reduce((s, x) => s + x[k] * x.spend, 0) / v.reduce((s, x) => s + x.spend, 0); };
+    const M = { cpm: media('cpm'), ctr: media('ctr'), ci: media('ci'), ic: P.some((x) => x.ic != null) ? media('ic') : null };
+    /* contribuição de cada fator ao CPA contra a média: CPM encarece quando maior; taxas encarecem quando menores */
+    const fat = (x) => [['cpm', 1], ['ctr', -1], ['ci', -1], ['ic', -1]].map(([k, s]) => { if (x[k] == null || M[k] == null) return { ok: false, v: 'aguardando compras', pct: null }; const pct = Math.log(x[k] / M[k]) * s * 100; return { ok: true, pct, e: pct < 0 ? Math.min(100, -pct / 50 * 100) : 0, d: pct > 0 ? Math.min(100, pct / 50 * 100) : 0, v: (pct > 0 ? '+' : '−') + f(Math.abs(pct), 0) + '%' }; });
+    const nomesF = ['leilão', 'criativo', 'loja', 'app'];
+    const diag = (x) => { const fs = fat(x).map((q, i) => ({ ...q, n: nomesF[i] })).filter((q) => q.ok).sort((a, b) => b.pct - a.pct), pior = fs[0];
+      if (!pior || pior.pct < 8) return ['Nenhum fator destoa da média: o país acompanha a operação.', 'manter'];
+      return pior.n === 'leilão' ? ['Caro por leilão: o CPM está ' + f(pior.pct, 0) + '% acima da média. Criativo não resolve; vale testar um país-irmão com leilão mais barato.', 'trocar de país'] : pior.n === 'criativo' ? ['Caro por criativo: o CTR único puxa o CPA ' + f(pior.pct, 0) + '% para cima. Pede outro vídeo ou sotaque local.', 'trocar de vídeo'] : pior.n === 'loja' ? ['Perde na loja: clique → instalação ' + f(pior.pct, 0) + '% pior que a média. Conferir a página do app e o idioma da loja.', 'ver loja'] : ['Instala, mas não assina: instalação → compra ' + f(pior.pct, 0) + '% pior. Conferir preço local e paywall antes de gastar mais.', 'ver paywall']; };
+    const selCod = S.sel || D.padrao, sx = P.find((x) => x.cod === selCod) || P[0], sd = diag(sx);
+    const lg = (v) => Math.log10(v), xs = P.map((x) => lg(x.spend)), x0 = Math.min(...xs) - 0.15, x1 = Math.max(...xs) + 0.15;
+    const acao = (x) => !x.c.ok ? 'testar mais' : x.c.real < 14.5 ? (lg(x.spend) > (x0 + x1) / 2 ? 'escalar' : 'testar mais') : (lg(x.spend) > (x0 + x1) / 2 ? 'manter e corrigir' : 'otimizar ou sair');
+    const V = {
+      bolhas: P.map((x) => ({ cod: x.cod, z: x.c.z, cls: 'bolha' + (x.c.ok ? '' : ' nd') + (x.cod === selCod ? ' on' : ''), x: 6 + (lg(x.spend) - x0) / (x1 - x0) * 84, y: x.c.ok ? x.c.real / 24 * 100 : 4, aria: x.nome + (x.c.ok ? ': CPA real ' + x.c.realT : ': dado insuficiente'), pick: () => this.setState({ sel: x.cod }) })),
+      sel: { nome: sx.nome, z: sx.c.z, acao: acao(sx), realT: sx.c.ok ? sx.c.realT : 'insuficiente', gerT: sx.c.gerT, intT: sx.c.ok ? 'provável ' + sx.c.intT + ' · ' + sx.compras + ' compras' : '0 compras · CTR único ' + f(sx.ctr, 2) + '%', spendT: f(sx.spend, 0), cpmT: f(sx.cpm), diag: sd[0], videos: sx.videos },
+      decomp: P.map((x) => ({ nome: x.nome, fs: fat(x), acao: (x.c.ok ? '' : 'sinal fraco · ') + diag(x)[1] })),
+      irmaos: D.irmaos.map((g) => ({ nome: g[0], testados: g[1], brancos: g[2], conf: g[3], obs: g[4] })),
+      brancos: D.brancos.map((b) => ({ pais: b[0], pq: b[1] })),
+    };
+    return { ...B.vals, ...V };
+  }
+}
+</script>
+</body>
+</html>

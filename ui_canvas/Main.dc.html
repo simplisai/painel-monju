@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cockpit econômico</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a class="on" href="Main.dc.html" aria-current="page">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>escopo</i>Operação inteira</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Cockpit econômico</h1>
+<p>Quanto estou ganhando agora, em que faixa estou e quanta folga tenho?</p>
+<span class="sp"></span>
+<span class="mono dim3" style="font-size: 11px">sincronizado há 12 min · {{periodo}}</span>
+</div>
+
+<div class="g">
+
+<section class="card c5" aria-label="Lucro e comissão">
+<div class="card-h"><h2>Lucro e comissão</h2><p>receita líquida (US$ 20,40 por venda) − investimento</p></div>
+<div class="kv">
+<span class="lbl">Lucro hoje</span>
+<div class="row" style="align-items: baseline; gap: 8px 16px">
+<span class="{{lucroHojeCls}}"><small>US$</small>{{lucroHoje}}</span>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><span class="selo mat">maturando · fecha em ~{{lucroHojeProj}}</span></sc-if>
+</div>
+<span class="dim" style="font-size: 13px">{{lucroHojeSub}}</span>
+</div>
+<hr class="sep">
+<div class="row" style="align-items: flex-start; gap: 16px 32px">
+<div class="kv"><span class="lbl">Sua comissão hoje</span><span class="num lg"><small>US$</small>{{comHoje}}</span><span class="row"><span class="zpip" data-z="{{zOp}}">{{faixaTxt}}</span><span class="dim3 mono" style="font-size: 11px">{{comPorVenda}}</span></span></div>
+<div class="kv"><span class="lbl">Mês até agora</span><span class="num md"><small>US$</small>{{lucroMes}}</span><span class="dim mono" style="font-size: 12px">comissão {{comMes}}</span></div>
+<div class="kv"><span class="lbl">Projeção do mês</span><span class="num md"><small>US$</small>{{lucroProj}}</span><span class="dim mono" style="font-size: 12px">comissão {{comProj}}</span></div>
+</div>
+</section>
+
+<section class="card c7" aria-label="Posição na régua de faixas">
+<div class="card-h"><h2>Posição na régua de faixas</h2><p>CPA real da operação inteira · {{janLabel}}</p><span class="sp"></span><span class="tend" data-t="{{tendOp}}">{{tendOpTxt}}</span></div>
+<div class="row" style="align-items: flex-end; gap: 12px 28px">
+<div class="cpa xl" data-z="{{zOp}}">
+<span class="lbl">CPA real · CPA gerenciador</span>
+<div class="cpa-l"><span class="cpa-real">{{cpaReal}}</span><span class="cpa-ger">{{cpaGer}}</span></div>
+<span class="cpa-int">{{cpaInt}}</span>
+</div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="kv" style="padding-bottom: 4px"><span class="lbl">Folga até a faixa de 10%</span><span class="num md"><small>US$</small>{{folga}}</span><span class="dim3 mono" style="font-size: 11px">por venda, antes de cruzar 14,50</span></div>
+</sc-if>
+<sc-if value="{{ins}}" hint-placeholder-val="{{ false }}">
+<span class="selo insuf">dado insuficiente · 0 compras, US$ 137 investidos</span>
+</sc-if>
+</div>
+<div class="regua" role="img" aria-label="{{reguaAria}}">
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="regua-mk real" style="left: {{pReal}}%">real {{cpaReal}}</div>
+<div class="regua-mk ger" style="left: {{pGer}}%">ger. {{cpaGer}}</div>
+<div class="regua-int" style="left: {{pLo}}%; width: {{pW}}%"></div>
+</sc-if>
+<sc-if value="{{temProj}}" hint-placeholder-val="{{ false }}">
+<div class="regua-mk proj" style="left: {{pProj}}%">maduro {{cpaProj}}</div>
+</sc-if>
+<div class="regua-zonas"><span data-z="15" style="flex: 14.5">15% de comissão</span><span data-z="10" style="flex: 4">10%</span><span data-z="0" style="flex: 1.9">0%</span><span data-z="p" style="flex: 3.6">prejuízo</span></div>
+<div class="regua-esc"><span style="left: 0%; transform: none">0</span><span style="left: 35.4%">meta 8–9</span><span style="left: 60.4%">14,50</span><span style="left: 77.1%">18,50</span><span style="left: 85%">20,40</span></div>
+</div>
+<div class="janelas">
+<sc-for list="{{janelas}}" as="j" hint-placeholder-count="5">
+<button type="button" class="{{j.cls}}" data-z="{{j.z}}" data-mat="{{j.mat}}" onClick="{{j.pick}}">
+<span class="row" style="justify-content: space-between"><span class="lbl">{{j.k}}</span><span class="tend" data-t="{{j.t}}">{{j.tTxt}}</span></span>
+<span class="cpa sm" data-z="{{j.z}}"><span class="cpa-l"><span class="cpa-real">{{j.real}}</span><span class="cpa-ger">{{j.ger}}</span></span><span class="cpa-int">{{j.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div class="leg"><span><i class="ln"></i>CPA real</span><span><i class="ln" style="background: none; border-top: 2px dotted var(--tx2)"></i>gerenciador (real = ger. × 0,80)</span><span><i class="vol"></i>dias maturando, com valor projetado</span><span><i style="background: var(--tx); opacity: .35; height: 6px"></i>intervalo provável</span></div>
+</section>
+
+<section class="card c4" aria-label="Orçamento de CPA">
+<div class="card-h"><h2>Orçamento de CPA</h2><p>quanto dá para errar em testes e seguir em 15%</p></div>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<div class="kv"><span class="lbl">Pode gastar mais</span><span class="num lg"><small>US$</small>{{orcFolga}}</span><span class="dim" style="font-size: 13px">em testes sem nenhuma venda e o CPA real do período continua abaixo de 14,50.</span></div>
+<div class="col" style="gap: 6px">
+<div class="barra alta"><i class="z" data-z="15" style="width: {{orcPct}}%"></i><u style="left: 100%; margin-left: -2px; background: var(--z10)"></u></div>
+<div class="row mono dim3" style="font-size: 11px; justify-content: space-between"><span>gasto no período {{orcGasto}}</span><span>teto da faixa {{orcTeto}}</span></div>
+</div>
+<span class="dim3" style="font-size: 12px">Equivale a {{orcDias}} dias do gasto atual. Um teste de US$ 1.500 sem retorno move o CPA real para {{orcTeste}}.</span>
+</sc-if>
+<sc-if value="{{ins}}" hint-placeholder-val="{{ false }}">
+<div class="vazio"><b>Ainda sem folga para calcular</b>A folga nasce das vendas. Com 0 compras, todo gasto é investimento em aprendizado: US$ 137 até agora, em 14 anúncios. A partir de ~30 compras o teto da faixa passa a ser confiável.</div>
+</sc-if>
+</section>
+
+<section class="card c4" aria-label="Degrau de comissão">
+<div class="card-h"><h2>Degrau de comissão</h2><p>sua comissão por venda conforme o CPA real</p></div>
+<svg class="viz" viewBox="0 0 360 150" role="img" aria-label="Comissão por venda cai em degrau ao cruzar 14,50 e zera em 18,50">
+<rect class="zona" data-z="15" x="20" y="8" width="170" height="117"></rect>
+<rect class="zona" data-z="10" x="192" y="8" width="78" height="117"></rect>
+<rect class="zona" data-z="0" x="272" y="8" width="36" height="117"></rect>
+<rect class="zona" data-z="p" x="310" y="8" width="30" height="117"></rect>
+<path class="ax" d="M20 125H340"></path>
+<path class="ln" d="M20 17L190 80.8L190 95.5L270 115.5L270 125L340 125"></path>
+<circle class="pt" cx="190" cy="80.8" r="4"></circle>
+<circle class="pt" cx="190" cy="95.5" r="4"></circle>
+<text class="tx" x="184" y="72" text-anchor="end">14,49 → 0,89</text>
+<text class="tx" x="198" y="92">14,51 → 0,59</text>
+<text x="20" y="140">6</text><text x="190" y="140" text-anchor="middle">14,50</text><text x="270" y="140" text-anchor="middle">18,50</text><text x="340" y="140" text-anchor="end">22</text>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<path class="ln2" d="{{degLinha}}"></path>
+<circle class="ptz" data-z="{{zOp}}" cx="{{degX}}" cy="{{degY}}" r="6"></circle>
+<text class="tx" x="{{degTx}}" y="{{degTy}}">você: {{comVendaNum}}/venda</text>
+</sc-if>
+</svg>
+<span class="dim" style="font-size: 13px">Cruzar 14,50 custa <b>US$ 0,30 por venda</b> de uma vez (−34%). {{degrauTxt}}</span>
+</section>
+
+<section class="card c4" aria-label="Decomposição do CPA">
+<div class="card-h"><h2>Por que o CPA mudou</h2><p>{{decSub}}</p></div>
+<div class="col" style="gap: 14px">
+<sc-for list="{{fatores}}" as="f" hint-placeholder-count="4">
+<div class="col" style="gap: 5px">
+<div class="row" style="justify-content: space-between"><span><b>{{f.nome}}</b> <span class="dim3" style="font-size: 12px">{{f.sub}}</span></span><span class="mono" style="font-size: 12px">{{f.v}}</span></div>
+<sc-if value="{{f.bar}}" hint-placeholder-val="{{ true }}"><div class="diverg"><i class="e" style="width: {{f.e}}%"></i><i class="d" style="width: {{f.d}}%"></i></div></sc-if>
+<sc-if value="{{f.pend}}" hint-placeholder-val="{{ false }}"><span class="selo insuf" style="align-self: flex-start">aguardando a 1ª compra</span></sc-if>
+</div>
+</sc-for>
+</div>
+<span class="dim" style="font-size: 13px">{{decTxt}}</span>
+</section>
+
+<section class="card c7" aria-label="Progresso da meta">
+<div class="card-h"><h2>Meta de faturamento</h2><p>bruto do mês × ritmo necessário</p><span class="sp"></span><button type="button" class="btn min" onClick="{{toggleMoeda}}">ver em {{moedaOutra}}</button></div>
+<div class="row" style="align-items: baseline; gap: 6px 14px"><span class="num lg"><small>{{moeda}}</small>{{fat}}</span><span class="dim">de {{moeda}} {{metaV}} · {{fatPctTxt}}%</span></div>
+<div class="col" style="gap: 6px">
+<div class="barra alta"><i class="proj" style="width: {{projPct}}%"></i><i style="width: {{fatPct}}%"></i><u style="left: {{ritmoPct}}%"></u></div>
+<div class="leg"><span><i style="background: var(--tx)"></i>acumulado</span><span><i class="vol"></i>projeção de fechamento {{moeda}} {{projV}}</span><span><i style="background: var(--ac); width: 2px"></i>onde deveria estar hoje</span></div>
+</div>
+<div class="row" style="gap: 12px 32px; align-items: flex-start">
+<div class="kv"><span class="lbl">Ritmo atual</span><span class="num sm">{{moeda}} {{ritmoAtual}}/dia</span></div>
+<div class="kv"><span class="lbl">Ritmo necessário</span><span class="num sm">{{moeda}} {{ritmoNec}}/dia</span></div>
+<div class="kv"><span class="lbl">Para a meta com CPA 8–9</span><span class="num sm">{{metaExige}}</span></div>
+<span class="sp"></span>
+<a class="lnk" href="Fronteira.dc.html">A meta é possível? Ver fronteira de escala →</a>
+</div>
+</section>
+
+<section class="card c5" aria-label="Alertas que pedem ação">
+<div class="card-h"><h2>Pedem ação agora</h2><p>ordenado por impacto em US$</p><span class="sp"></span><a class="lnk" href="Alertas.dc.html">todos →</a></div>
+<div>
+<sc-for list="{{alertas}}" as="a" hint-placeholder-count="3">
+<div class="alerta">
+<span class="imp">{{a.imp}}<small>{{a.impSub}}</small></span>
+<span class="col" style="gap: 2px"><b>{{a.t}}</b><span class="dim" style="font-size: 13px">{{a.d}}</span></span>
+<a class="btn min" href="{{a.href}}">abrir no contexto</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. Troque por consultas reais: cada janela é a soma de ResultadoDiario
+     (pais="*", idade="*", posicionamento="*") da conta de operação, sem Brasil. */
+  dados(estado) {
+    const REGRAS = { preco: 24, liquida: 20.4, subatrib: 0.8, cambio: 5, meta: 200000, diasMes: 30 };
+    if (estado === 'hoje') return { REGRAS, periodo: '11/11 a 26/11/2026', diaDoMes: 16,
+      janelas: [
+        { k: '24h', spend: 9.4, compras: 0, instalacoes: 3, mat: 1 }, { k: '48h', spend: 18.9, compras: 0, instalacoes: 6, mat: 1 },
+        { k: '72h', spend: 27.6, compras: 0, instalacoes: 9 }, { k: '7d', spend: 63.2, compras: 0, instalacoes: 20 }, { k: 'geral', spend: 137, compras: 0, instalacoes: 42 }],
+      funil: { cpm: 2.23, ctr: 0.0171, cliqueInst: 0.04, instCompra: null },
+      alertas: [
+        { imp: '0 compras', impSub: 'em 42 instalações', t: 'Confirmar o evento de compra na Meta', d: 'Sem o evento, nenhuma tela sai de dado insuficiente. Taxa esperada de instalação→compra ainda desconhecida.', href: 'Alertas.dc.html' },
+        { imp: 'US$ 137', impSub: 'em 14 anúncios', t: 'Gasto pulverizado demais para aprender', d: 'Nenhum vídeo passou de US$ 30. Concentrar em 3–4 ativos encurta o caminho até o primeiro CPA.', href: 'Explorador.dc.html' }] };
+    return { REGRAS, periodo: '01/11 a 26/11/2026', diaDoMes: 26,
+      janelas: [
+        { k: '24h', spend: 2140, compras: 165, mat: 1, proj: 9.6 }, { k: '48h', spend: 4310, compras: 348, mat: 1, proj: 9.45 },
+        { k: '72h', spend: 6420, compras: 524 }, { k: '7d', spend: 14980, compras: 1291 }, { k: 'geral', spend: 41200, compras: 3380 }],
+      decomp: [
+        { nome: 'Leilão', sub: 'CPM', pct: 6.4 }, { nome: 'Criativo', sub: 'CTR único', pct: -1.9 },
+        { nome: 'Loja', sub: 'clique → instalação', pct: 1.6 }, { nome: 'App / paywall', sub: 'instalação → compra', pct: 5.7 }],
+      alertas: [
+        { imp: '− US$ 212', impSub: 'por dia', t: 'CPA marginal do MX · T014_25-54 passou de 20,40', d: 'Os últimos US$ 300/dia desse conjunto custam 22,10 por venda. O médio (9,40) esconde o prejuízo.', href: 'Fronteira.dc.html' },
+        { imp: '− US$ 140', impSub: 'por dia', t: 'CR0011 passou da meia-vida (11 de ~9 dias)', d: 'CPA real subiu 18% em 4 dias somando todos os anúncios. Há 2 variações prontas na família NADIE.', href: 'Ativos.dc.html' },
+        { imp: '+ US$ 95', impSub: 'por dia', t: 'T014 atingiu o critério de sucesso', d: 'Sotaque regional: CPA real 16% menor que o controle com 312 conversões por braço.', href: 'Teses.dc.html' }] };
+  }
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  renderVals() {
+    const S = this.state || {};
+    const estado = S.estado || this.props.estado || 'escala';
+    const tema = S.tema || this.props.tema || 'escuro';
+    const jan = S.jan || 'geral';
+    const brl = !!S.brl;
+    const D = this.dados(estado), R = D.REGRAS, f = this.f, ins = estado === 'hoje';
+    const calc = (j) => {
+      const reais = j.compras * 1.25, suf = j.compras >= 3 && j.spend >= 30;
+      const ger = suf ? j.spend / j.compras : null, real = suf ? ger * R.subatrib : null;
+      const e = suf ? 1.96 / Math.sqrt(j.compras) : null;
+      return { ...j, reais, ger, real, lo: suf ? real / (1 + e) : null, hi: suf ? real / (1 - e) : null, lucro: reais * R.liquida - j.spend };
+    };
+    const J = D.janelas.map(calc), ref7 = J.find((j) => j.k === '7d'), cur = J.find((j) => j.k === jan), dia = J[0], mes = J[4];
+    const tend = (j) => { if (j.real == null || ref7.real == null || j.k === '7d' || j.k === 'geral') return ['nd', j.k === '7d' ? 'referência' : '']; const d = (j.real - ref7.real) / ref7.real; return d > 0.1 ? ['queda', 'em queda'] : d < -0.1 ? ['alta', 'em alta'] : ['estavel', 'estável']; };
+    const taxa = (c) => c == null ? 0 : c < 14.5 ? 0.15 : c <= 18.5 ? 0.1 : 0;
+    const tx = taxa(mes.real), zOp = this.z(cur.real), tOp = tend(cur);
+    const janelas = J.map((j) => { const t = tend(j); return { k: j.k, z: this.z(j.real), mat: j.mat ? '1' : '0', t: t[0], tTxt: t[1], cls: 'janela' + (j.k === jan ? ' on' : ''),
+      real: j.real == null ? 'insuf.' : f(j.real), ger: j.real == null ? '—' : f(j.ger),
+      sub: j.real == null ? 'CPI ' + f(j.spend / j.instalacoes) + ' · ' + j.instalacoes + ' inst.' : (j.proj ? 'maduro ~' + f(j.proj) : f(j.lo) + '–' + f(j.hi)),
+      pick: () => this.setState({ jan: j.k }) }; });
+    const comVenda = cur.real == null ? null : (R.liquida - cur.real) * taxa(cur.real);
+    const degX = cur.real == null ? 0 : 20 + (Math.min(22, Math.max(6, cur.real)) - 6) * 20, degY = cur.real == null ? 0 : 125 - comVenda * 50;
+    const teto = mes.reais * 14.5, folgaOrc = teto - mes.spend;
+    const m = brl ? R.cambio : 1, fat = mes.reais * R.preco, proj = fat / D.diaDoMes * R.diasMes, rest = R.diasMes - D.diaDoMes;
+    const lucroProj = mes.lucro / D.diaDoMes * R.diasMes;
+    const fatores = ins ? [
+      { nome: 'Leilão', sub: 'CPM', v: 'US$ ' + f(D.funil.cpm) }, { nome: 'Criativo', sub: 'CTR único', v: f(D.funil.ctr * 100) + '%' },
+      { nome: 'Loja', sub: 'clique → instalação', v: f(D.funil.cliqueInst * 100, 1) + '%' }, { nome: 'App / paywall', sub: 'instalação → compra', v: '—', pend: true }]
+      : D.decomp.map((x) => ({ ...x, bar: true, v: (x.pct > 0 ? '+' : '−') + f(Math.abs(x.pct), 1) + '%', e: x.pct < 0 ? Math.min(100, -x.pct / 8 * 100) : 0, d: x.pct > 0 ? Math.min(100, x.pct / 8 * 100) : 0 }));
+    const maior = ins ? null : D.decomp.slice().sort((a, b) => b.pct - a.pct)[0];
+    return {
+      tema, estado, ins, ok: !ins, periodo: D.periodo, janLabel: jan === 'geral' ? 'mês de apuração' : 'últimas ' + jan.replace('d', ' dias'),
+      temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje' }), setEscala: () => this.setState({ estado: 'escala' }),
+      janBtns: J.map((j) => ({ k: j.k, cls: j.k === jan ? 'on' : '', pick: () => this.setState({ jan: j.k }) })), janelas,
+      lucroHoje: f(dia.lucro), lucroHojeCls: 'num xl' + (dia.lucro < 0 ? ' neg' : ''), lucroHojeProj: ins ? '' : 'US$ ' + f(dia.spend / dia.proj * R.liquida - dia.spend, 0),
+      lucroHojeSub: ins ? 'Sem compras registradas: o gasto de hoje é investimento em aprendizado, não prejuízo consolidado.' : f(dia.reais, 0) + ' vendas reais (' + dia.compras + ' no gerenciador × 1,25) · investimento US$ ' + f(dia.spend, 0),
+      comHoje: f(Math.max(0, dia.lucro) * tx), faixaTxt: ins ? 'faixa indefinida' : 'faixa ' + tx * 100 + '%', comPorVenda: comVenda == null ? 'sem vendas ainda' : 'US$ ' + f(comVenda) + ' por venda',
+      lucroMes: f(mes.lucro, 0), comMes: 'US$ ' + f(Math.max(0, mes.lucro) * tx, 0), lucroProj: ins ? '—' : f(lucroProj, 0), comProj: ins ? 'sem base' : 'US$ ' + f(lucroProj * tx, 0),
+      zOp, tendOp: tOp[0], tendOpTxt: tOp[1] || (ins ? 'sem dado suficiente' : 'base de comparação'),
+      cpaReal: cur.real == null ? 'insuficiente' : f(cur.real), cpaGer: cur.real == null ? '—' : f(cur.ger),
+      cpaInt: cur.real == null ? 'precisa de ≥ 3 compras e ≥ US$ 30 para posicionar' : 'provável ' + f(cur.lo) + '–' + f(cur.hi) + ' · ' + f(cur.reais, 0) + ' vendas reais',
+      folga: cur.real == null ? '' : f(14.5 - cur.real), pReal: this.p(cur.real || 0), pGer: this.p(cur.ger || 0), pLo: this.p(cur.lo || 0), pW: this.p(cur.hi || 0) - this.p(cur.lo || 0),
+      temProj: !!cur.proj, pProj: this.p(cur.proj || 0), cpaProj: f(cur.proj),
+      reguaAria: cur.real == null ? 'Régua de faixas sem posição: dado insuficiente' : 'CPA real ' + f(cur.real) + ', gerenciador ' + f(cur.ger) + ', na faixa de ' + (taxa(cur.real) * 100) + '%',
+      orcFolga: f(folgaOrc, 0), orcPct: ins ? 0 : mes.spend / teto * 100, orcGasto: 'US$ ' + f(mes.spend, 0), orcTeto: 'US$ ' + f(teto, 0), orcDias: ins ? '' : f(folgaOrc / dia.spend, 1), orcTeste: ins ? '' : f((mes.spend + 1500) / mes.reais),
+      degX, degY, degTx: degX + 10, degTy: degY - 8, degLinha: 'M' + degX + ' 125V' + degY, comVendaNum: f(comVenda),
+      degrauTxt: ins ? 'Sua posição aparece aqui quando houver vendas.' : 'Em ' + f(cur.real) + ' você está a US$ ' + f(14.5 - cur.real) + ' do degrau.',
+      fatores, decSub: ins ? 'fatores já medidos · geral' : 'hoje × 7 dias · CPA gerenciador ' + (dia.ger > ref7.ger ? '+' : '−') + f(Math.abs((dia.ger - ref7.ger) / ref7.ger * 100), 1) + '%',
+      decTxt: ins ? 'Três dos quatro fatores já têm leitura. O quarto decide o CPA e só existe depois da primeira compra.' : 'Maior peso: ' + maior.nome.toLowerCase() + ' (' + maior.sub + '). Barras à direita encarecem o CPA; à esquerda barateiam.',
+      moeda: brl ? 'R$' : 'US$', moedaOutra: brl ? 'US$' : 'R$', toggleMoeda: () => this.setState({ brl: !brl }),
+      fat: f(fat * m, 0), metaV: f(R.meta * m, 0), fatPct: fat / R.meta * 100, fatPctTxt: f(fat / R.meta * 100, 1), projPct: Math.min(100, proj / R.meta * 100), projV: f(proj * m, 0), ritmoPct: D.diaDoMes / R.diasMes * 100,
+      ritmoAtual: f(fat / D.diaDoMes * m, 0), ritmoNec: f((R.meta - fat) / rest * m, 0), metaExige: ins ? 'sem base ainda' : '~278 vendas reais/dia',
+      alertas: D.alertas,
+    };
+  }
+}
+</script>
+</body>
+</html>

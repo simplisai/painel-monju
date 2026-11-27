@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema visual Monju</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.sv{min-height:0;padding:32px 36px 40px;display:flex;flex-direction:column;gap:20px}
+.sw{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-width:0}
+.sw i{height:44px;border-radius:6px;border:1px solid var(--line)}
+</style>
+</helmet>
+<div>
+<sc-for list="{{temas}}" as="t" hint-placeholder-count="2">
+<section class="mj sv" data-tema="{{t.tema}}">
+<div class="mj-titulo"><h1>Sistema visual · tema {{t.tema}}</h1><p>{{t.nota}}</p></div>
+<div class="g">
+
+<div class="card c4">
+<div class="card-h"><h2>As quatro zonas</h2><p>o código visual do painel</p></div>
+<div class="row" style="flex-wrap: nowrap; gap: 8px">
+<div class="sw" data-z="15"><i style="background: var(--zc)"></i><b>15%</b><span class="mono dim3" style="font-size: 11px">&lt; 14,50</span></div>
+<div class="sw" data-z="10"><i style="background: var(--zc)"></i><b>10%</b><span class="mono dim3" style="font-size: 11px">14,50–18,50</span></div>
+<div class="sw" data-z="0"><i style="background: var(--zc)"></i><b>0%</b><span class="mono dim3" style="font-size: 11px">18,50–20,40</span></div>
+<div class="sw" data-z="p"><i style="background: var(--zc)"></i><b>prejuízo</b><span class="mono dim3" style="font-size: 11px">&gt; 20,40</span></div>
+</div>
+<div class="row" style="flex-wrap: nowrap; gap: 8px">
+<div class="sw"><i style="background: var(--bg)"></i><span class="mono dim3" style="font-size: 11px">fundo</span></div>
+<div class="sw"><i style="background: var(--s1)"></i><span class="mono dim3" style="font-size: 11px">cartão</span></div>
+<div class="sw"><i style="background: var(--s3)"></i><span class="mono dim3" style="font-size: 11px">trilho</span></div>
+<div class="sw"><i style="background: var(--tx)"></i><span class="mono dim3" style="font-size: 11px">dado</span></div>
+<div class="sw"><i style="background: var(--ac)"></i><span class="mono dim3" style="font-size: 11px">foco / ação</span></div>
+</div>
+<span class="dim" style="font-size: 12px">Cor só para faixa de CPA e foco. Todo o resto é tinta neutra. Zonas sempre com rótulo: nunca dependem só da cor.</span>
+</div>
+
+<div class="card c4">
+<div class="card-h"><h2>Tipografia</h2></div>
+<span class="num xl"><small>US$</small>2.068</span>
+<span class="dim" style="font-size: 12px">Space Grotesk 600 · números de destaque e títulos</span>
+<span style="font-size: 14px">Inter 400–700 · texto e rótulos de interface.</span>
+<span class="mono" style="font-size: 13px">CR0011_T014 · JetBrains Mono · códigos e valores</span>
+<span class="lbl">Rótulo de bloco · mono 11 caixa alta</span>
+</div>
+
+<div class="card c4">
+<div class="card-h"><h2>CPA duplo</h2><p>real em destaque, gerenciador ao lado, intervalo abaixo</p></div>
+<div class="row" style="gap: 14px 28px; align-items: flex-start">
+<div class="cpa" data-z="15"><div class="cpa-l"><span class="cpa-real">9,75</span><span class="cpa-ger">12,19</span></div><span class="cpa-int">provável 9,43–10,09</span></div>
+<div class="cpa" data-z="10"><div class="cpa-l"><span class="cpa-real">15,60</span><span class="cpa-ger">19,50</span></div><span class="cpa-int">provável 10,9–24,0</span></div>
+<div class="cpa" data-z="0"><div class="cpa-l"><span class="cpa-real">19,20</span><span class="cpa-ger">24,00</span></div><span class="cpa-int">provável 17,1–21,9</span></div>
+<div class="cpa" data-z="p"><div class="cpa-l"><span class="cpa-real">23,27</span><span class="cpa-ger">29,09</span></div><span class="cpa-int">provável 14,6–24,0</span></div>
+<div class="cpa" data-z="nd"><div class="cpa-l"><span class="cpa-real">insuf.</span><span class="cpa-ger">—</span></div><span class="cpa-int">US$ 36 · 1 compra</span></div>
+</div>
+<span class="dim" style="font-size: 12px">Abaixo de 3 compras ou US$ 30 o quadrado da faixa fica vazio e tracejado: não se pinta o que não se sabe.</span>
+</div>
+
+<div class="card c7">
+<div class="card-h"><h2>Régua de faixas</h2><p>posição atual, gerenciador, valor maduro projetado e intervalo</p></div>
+<div class="regua" role="img" aria-label="Exemplo de régua de faixas com CPA real 9,75">
+<div class="regua-mk real" style="left: 40.6%">real 9,75</div>
+<div class="regua-mk ger" style="left: 50.8%">ger. 12,19</div>
+<div class="regua-mk proj" style="left: 33%">maduro 9,60</div>
+<div class="regua-int" style="left: 39.3%; width: 2.7%"></div>
+<div class="regua-zonas"><span data-z="15" style="flex: 14.5">15% de comissão</span><span data-z="10" style="flex: 4">10%</span><span data-z="0" style="flex: 1.9">0%</span><span data-z="p" style="flex: 3.6">prejuízo</span></div>
+<div class="regua-esc"><span style="left: 0%; transform: none">0</span><span style="left: 60.4%">14,50</span><span style="left: 77.1%">18,50</span><span style="left: 85%">20,40</span></div>
+</div>
+<div class="lbl">Versão mínima, para linhas e listas</div>
+<div class="regua mini"><div class="regua-zonas"><span data-z="15" style="flex: 14.5"></span><span data-z="10" style="flex: 4"></span><span data-z="0" style="flex: 1.9"></span><span data-z="p" style="flex: 3.6"></span></div><div class="regua-int" style="left: 37%; width: 12%"></div><div class="regua-pt" style="left: 42%"></div></div>
+</div>
+
+<div class="card c5">
+<div class="card-h"><h2>Régua de janelas</h2><p>tendência de relance; hachura = dia maturando</p></div>
+<div class="janelas">
+<div class="janela" data-z="15" data-mat="1"><span class="lbl">24h</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">10,38</span></span><span class="cpa-int">maduro ~9,60</span></span></div>
+<div class="janela" data-z="15" data-mat="1"><span class="lbl">48h</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">9,91</span></span><span class="cpa-int">maduro ~9,45</span></span></div>
+<div class="janela" data-z="15"><span class="lbl">72h</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">9,80</span></span></span></div>
+<div class="janela on" data-z="15"><span class="lbl">7d</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">9,28</span></span></span></div>
+<div class="janela" data-z="15"><span class="lbl">geral</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">9,75</span></span></span></div>
+</div>
+<div class="lbl">Indicador de tendência</div>
+<div class="row" style="gap: 8px 20px"><span class="tend" data-t="alta">em alta</span><span class="tend" data-t="estavel">estável</span><span class="tend" data-t="queda">em queda</span><span class="tend" data-t="nd">sem dado suficiente</span></div>
+<span class="dim" style="font-size: 12px">Só aparece quando a janela curta difere mais de 10% dos 7 dias. Seta e palavra juntas.</span>
+</div>
+
+<div class="card c4">
+<div class="card-h"><h2>Selos de estado e chip de foco</h2></div>
+<div class="row"><span class="selo mat">maturando</span><span class="selo insuf">dado insuficiente</span><span class="selo semativo">sem ativo</span><span class="selo bench">benchmark</span><span class="selo est">estimativa</span></div>
+<div class="foco"><span class="chip"><i>país</i>México<button type="button" aria-label="Remover do foco">×</button></span><span class="chip"><i>vídeo</i>CR0011<button type="button" aria-label="Remover do foco">×</button></span><span class="chip add">+ somar ao foco</span></div>
+<div class="row"><span class="ent">CR0011</span><span class="ent">MX</span><span class="ent">T014</span><span class="dim3" style="font-size: 12px">entidade clicável: leva ao Explorador</span></div>
+<div class="row"><button type="button" class="btn pri">virar tese</button><button type="button" class="btn">abrir no contexto</button><div class="seg"><button type="button">24h</button><button type="button" class="on">7d</button><button type="button">geral</button></div></div>
+</div>
+
+<div class="card c4">
+<div class="card-h"><h2>Ficha de ativo e ficha de tese</h2><p>versões mínimas</p></div>
+<div class="ficha-ativo"><span class="thumb">CR0011</span><span class="col" style="gap: 5px; min-width: 0; flex: 1 1 0"><span class="row" style="gap: 6px; justify-content: space-between"><span class="mono" style="font-weight: 700">CR0011</span><span class="tipo">DUB</span></span><span class="dim" style="font-size: 12px">NADIE · ES-MX</span><span class="cpa sm" data-z="15"><span class="cpa-l"><span class="cpa-real">9,96</span><span class="cpa-ger">12,45</span></span><span class="cpa-int">9,13–10,96</span></span></span></div>
+<div class="ficha-tese"><span class="row" style="justify-content: space-between"><span class="mono" style="font-weight: 700">T015</span><span class="status" data-s="em_andamento">em andamento</span></span><span style="font-size: 13px; font-weight: 500">Protagonista local aumenta o hook rate na Rep. Dominicana</span><span class="barra"><i style="width: 37%"></i></span><span class="mono dim3" style="font-size: 11px">112 de 300 compras no menor braço</span></div>
+<div class="row" style="gap: 8px 16px"><span class="status" data-s="rascunho">rascunho</span><span class="status" data-s="confirmada">confirmada</span><span class="status" data-s="refutada">refutada</span><span class="status" data-s="inconclusiva">inconclusiva</span></div>
+</div>
+
+<div class="card c4">
+<div class="card-h"><h2>Matriz e estados de sistema</h2></div>
+<div class="row" style="flex-wrap: nowrap; gap: 3px">
+<span class="cel" data-z="15" style="flex: 1 1 0">9,40<small>8,6–10,4</small></span><span class="cel" data-z="10" style="flex: 1 1 0">15,6<small>10,9–24</small></span><span class="cel" data-z="p" style="flex: 1 1 0">23,3<small>14,6–24</small></span><span class="cel vol" style="flex: 1 1 0">US$ 44<small>2 compras</small></span><span class="cel nunca" style="flex: 1 1 0">+</span>
+</div>
+<span class="dim" style="font-size: 12px">Cor = faixa · hachura = testado sem volume · tracejado = nunca testado (oportunidade).</span>
+<div class="vazio"><b>Estado vazio</b>Diz o que falta para o bloco existir e o que dá para decidir enquanto isso.</div>
+<div class="col" style="gap: 8px"><div class="skel" style="height: 14px; width: 70%"></div><div class="skel" style="height: 14px; width: 45%"></div></div>
+<div class="erro"><b>Erro</b><span class="dim">Informa a hora do último dado bom e que nada foi alterado.</span></div>
+</div>
+
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { temas: [
+      { tema: 'escuro', nota: 'Principal. Instrumento de cockpit: fundo quase preto frio, dado em tinta clara, cor reservada às faixas.' },
+      { tema: 'claro', nota: 'Mesmos papéis, passos próprios para fundo claro (não é inversão automática).' }] };
+  }
+}
+</script>
+</body>
+</html>

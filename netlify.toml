@@ -1,0 +1,99 @@
+# Deploy do painel no Netlify. Sem Node: o build só gera app/config.js a partir das
+# variáveis SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY (Site configuration > Environment variables).
+# O publish é a raiz desta pasta porque o app carrega ../ui_canvas/*.dc.html.
+
+[build]
+  command = "sh scripts/gerar-config.sh"
+  publish = "."
+
+# Entrada: a raiz abre o app.
+[[redirects]]
+  from = "/"
+  to = "/app/"
+  status = 302
+
+# Material interno que não precisa ser servido (SQL, funções, agente, docs de trabalho).
+# Ao criar um novo .md na raiz, inclua uma linha aqui.
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/agente/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/app/servidor.py"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/REQUISITOS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/ESTRUTURA_TELAS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/BRIEFING_UIUX.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/CATALOGO_SIMPLIFICADO.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Cabeçalhos de segurança em tudo.
+# - 'unsafe-eval': app/runtime.js monta os componentes das telas com new Function.
+# - sha256: o script inline de app/index.html que cai para config.local.js. Se mudar
+#   esse script, recalcule o hash (o README explica como).
+# - 'unsafe-inline' em estilos: as telas do canvas usam style="" em todo lugar.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-+HyMNcuE9gxq49L4cSQi0h9XwnzlfNMD1DmIXZ+9rqk=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# Sem cache para o código e as telas: cada deploy aparece na hora.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/app/"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ativos criativos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.arv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 36px;align-items:center}
+.ramos{display:flex;flex-direction:column;gap:14px;position:relative}
+.ramos::before{content:"";position:absolute;left:-36px;top:50%;width:18px;border-top:1px solid var(--line2)}
+.ramo{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;border-left:1px solid var(--line2);margin-left:-18px;padding:6px 0 6px 18px;position:relative}
+.ramo::before{content:"";position:absolute;left:0;top:50%;width:12px;border-top:1px solid var(--line2)}
+.nos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.no{display:flex;flex-direction:column;gap:6px;background:var(--s2);border:1px solid var(--line);border-top:3px solid var(--zc);border-radius:6px;padding:8px 10px;text-align:left;min-width:0}
+.no:hover{border-color:var(--ac);border-top-color:var(--zc)}
+.no.on{box-shadow:0 0 0 2px var(--ac)}
+.no.raiz{padding:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+.ficha-ativo.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+@container mj (max-width:820px){.arv{grid-template-columns:minmax(0,1fr);gap:16px}.ramos::before{display:none}}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="{{estado}}">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a class="on" href="Ativos.dc.html" aria-current="page">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">operação · Monju - Externo · sem Brasil · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Janela</span>
+<div class="seg" role="group" aria-label="Janela de tempo">
+<sc-for list="{{janBtns}}" as="b" hint-placeholder-count="5">
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.k}}</button>
+</sc-for>
+</div>
+<div class="foco"><span class="lbl">Foco</span><span class="chip"><i>família</i>NADIE</span><span class="chip"><i>vídeo</i>{{s.cr}}</span></div>
+<span class="sp"></span>
+<div class="seg" role="group" aria-label="Estado dos dados">
+<button type="button" class="{{clsHoje}}" onClick="{{setHoje}}">pouco dado (hoje)</button>
+<button type="button" class="{{clsEscala}}" onClick="{{setEscala}}">em escala</button>
+</div>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Ativos criativos</h1>
+<p>Quanto um vídeo vale somando tudo onde ele roda, e as variações escalam?</p>
+</div>
+<div class="g">
+
+<section class="card c8" aria-label="Árvore da família">
+<div class="card-h"><h2>Árvore da família NADIE</h2><p>original → variações; a diferença só aparece em pares comparáveis (mesmo conjunto e período)</p></div>
+<div class="arv">
+<button type="button" class="{{raiz.cls}}" data-z="{{raiz.z}}" onClick="{{raiz.pick}}">
+<span class="row" style="justify-content: space-between"><span class="mono" style="font-weight: 700; font-size: 15px">{{raiz.cr}}</span><span class="tipo">ORIGINAL</span></span>
+<span class="dim" style="font-size: 12px">NADIE · ES neutro · 28,4 s</span>
+<span class="cpa" data-z="{{raiz.z}}"><span class="cpa-l"><span class="cpa-real">{{raiz.realT}}</span><span class="cpa-ger">{{raiz.gerT}}</span></span><span class="cpa-int">{{raiz.intT}}</span></span>
+<span class="lbl">referência da família</span>
+</button>
+<div class="ramos">
+<sc-for list="{{ramos}}" as="r" hint-placeholder-count="3">
+<div class="ramo">
+<div class="col" style="gap: 4px"><span class="tipo" style="align-self: flex-start">{{r.tipo}}</span><span class="dim3" style="font-size: 11px">{{r.desc}}</span></div>
+<div class="nos">
+<sc-for list="{{r.nos}}" as="n" hint-placeholder-count="4">
+<button type="button" class="{{n.cls}}" data-z="{{n.z}}" onClick="{{n.pick}}">
+<span class="row" style="justify-content: space-between; gap: 4px"><span class="mono" style="font-weight: 700">{{n.cr}}</span><span class="mono dim" style="font-size: 11px">{{n.idioma}}</span></span>
+<span class="cpa sm" data-z="{{n.z}}"><span class="cpa-l"><span class="cpa-real">{{n.realT}}</span><span class="cpa-ger">{{n.gerT}}</span></span></span>
+<span class="tend" data-t="{{n.t}}">{{n.d}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="leg"><span><span class="tend" data-t="alta">−16%</span> CPA real menor que o original</span><span><span class="tend" data-t="queda">+22%</span> pior</span><span><span class="tend" data-t="nd">sem par</span> nunca rodou ao lado do original</span><span>borda superior = faixa de comissão</span></div>
+</section>
+
+<section class="card c4 sel" aria-label="Ficha do ativo">
+<div class="row" style="align-items: stretch; gap: 16px; flex-wrap: nowrap">
+<div class="thumb" style="width: 104px">{{s.cr}}.mp4</div>
+<div class="col" style="gap: 8px; min-width: 0">
+<div class="row"><span class="num md mono">{{s.cr}}</span><span class="tipo">{{s.tipo}}</span></div>
+<span class="dim" style="font-size: 13px">{{s.familia}} · {{s.idioma}}{{s.origemTxt}}</span>
+<div class="cpa" data-z="{{s.z}}"><div class="cpa-l"><span class="cpa-real">{{s.realT}}</span><span class="cpa-ger">{{s.gerT}}</span></div><span class="cpa-int">{{s.intT}}</span></div>
+<span class="mono dim3" style="font-size: 11px">{{s.soma}}</span>
+</div>
+</div>
+<hr class="sep">
+<div class="col" style="gap: 6px">
+<div class="row" style="justify-content: space-between"><span class="lbl">Meia-vida</span><span class="mono" style="font-size: 12px">{{s.vidaTxt}}</span></div>
+<div class="barra alta"><i style="width: {{s.vidaPct}}%"></i><u style="left: 60%"></u></div>
+<span class="dim3" style="font-size: 12px">{{s.vidaObs}}</span>
+</div>
+<div class="row" style="gap: 12px 28px"><div class="kv"><span class="lbl">Hook rate</span><span class="num sm">{{s.hook}}</span></div><div class="kv"><span class="lbl">CTR único</span><span class="num sm">{{s.ctr}}</span></div><div class="kv"><span class="lbl">CPI</span><span class="num sm">{{s.cpi}}</span></div></div>
+<sc-if value="{{s.dup}}" hint-placeholder-val="{{ true }}"><div class="aviso">{{s.dup}}</div></sc-if>
+<div class="row"><a class="btn" href="Explorador.dc.html">cruzar no Explorador</a><a class="btn" href="Teses.dc.html">virar tese</a></div>
+</section>
+
+<section class="card c6" aria-label="Curvas de retenção">
+<div class="card-h"><h2>Retenção · original × {{s.cr}}</h2><p>% de quem passou dos 3 s e chegou a cada ponto do vídeo</p></div>
+<svg class="viz" viewBox="0 0 400 190" role="img" aria-label="Curvas de retenção sobrepostas do original e da variação selecionada">
+<path class="gr" d="M40 20H380M40 75H380M40 130H380"></path>
+<path class="ax" d="M40 160H380"></path>
+<text x="34" y="23" text-anchor="end">100%</text><text x="34" y="78" text-anchor="end">50%</text><text x="34" y="163" text-anchor="end">0</text>
+<text x="40" y="178" text-anchor="middle">3 s</text><text x="125" y="178" text-anchor="middle">25%</text><text x="210" y="178" text-anchor="middle">50%</text><text x="295" y="178" text-anchor="middle">75%</text><text x="380" y="178" text-anchor="middle">95%</text>
+<path class="ln2" d="{{retOrig}}"></path>
+<path class="ln" d="{{retSel}}"></path>
+<circle class="pt" cx="380" cy="{{retSelY}}" r="4"></circle>
+<text class="tx" x="376" y="{{retSelTy}}" text-anchor="end">{{s.cr}} · {{retSelFim}}</text>
+<text x="376" y="{{retOrigTy}}" text-anchor="end">CR0001 · {{retOrigFim}}</text>
+</svg>
+<span class="dim" style="font-size: 13px">{{retTxt}}</span>
+</section>
+
+<section class="card c6" aria-label="Prêmio de localização">
+<div class="card-h"><h2>Prêmio de localização</h2><p>sotaque regional × espanhol neutro, no mesmo país</p></div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{premio}}" as="p" hint-placeholder-count="5">
+<div class="lin"><span><b>{{p.pais}}</b> <span class="mono dim3" style="font-size: 11px">{{p.cr}}</span></span>
+<sc-if value="{{p.ok}}" hint-placeholder-val="{{ true }}"><div class="diverg"><i class="e" style="width: {{p.e}}%"></i><i class="d" style="width: {{p.d}}%"></i></div></sc-if>
+<sc-if value="{{p.nd}}" hint-placeholder-val="{{ false }}"><span class="selo insuf" style="justify-self: start">dado insuficiente · {{p.n}} compras</span></sc-if>
+<span class="v">{{p.v}}</span></div>
+</sc-for>
+</div>
+<span class="dim" style="font-size: 13px">{{premioTxt}}</span>
+</section>
+
+<section class="card c12" aria-label="Galeria por vídeo">
+<div class="card-h"><h2>Galeria por vídeo</h2><p>20 ativos em 6 famílias · cada ficha soma todos os anúncios e conjuntos do mesmo vídeo</p><span class="sp"></span><button type="button" class="btn pri">cadastrar ativo</button></div>
+<div class="gal">
+<sc-for list="{{galeria}}" as="g" hint-placeholder-count="12">
+<button type="button" class="{{g.cls}}" onClick="{{g.pick}}">
+<span class="thumb">{{g.cr}}</span>
+<span class="col" style="gap: 5px; min-width: 0; flex: 1 1 0">
+<span class="row" style="gap: 6px; justify-content: space-between"><span class="mono" style="font-weight: 700">{{g.cr}}</span><span class="tipo">{{g.tipo}}</span></span>
+<span class="dim" style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.familia}} · {{g.idioma}}</span>
+<span class="cpa sm" data-z="{{g.z}}"><span class="cpa-l"><span class="cpa-real">{{g.realT}}</span><span class="cpa-ger">{{g.gerT}}</span></span><span class="cpa-int">{{g.intT}}</span></span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["escala","hoje"],"default":"escala","section":"Dados"},"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  z(c) { return c == null ? 'nd' : c < 14.5 ? '15' : c <= 18.5 ? '10' : c <= 20.4 ? '0' : 'p'; }
+  p(c) { return Math.max(0, Math.min(100, c / 24 * 100)); }
+  /* CPA duplo com intervalo plausível; abaixo de 3 compras ou US$ 30 = dado insuficiente */
+  cpa(spend, compras) { const ok = compras >= 3 && spend >= 30; if (!ok) return { ok: false, z: 'nd', realT: 'insuf.', gerT: '—', intT: 'US$ ' + this.f(spend, 0) + ' · ' + compras + ' compras' }; const ger = spend / compras, real = ger * 0.8, e = 1.96 / Math.sqrt(compras), lo = real / (1 + e), hi = Math.min(24, real / (1 - Math.min(e, 0.7))); return { ok: true, ger, real, lo, hi, z: this.z(real), realT: this.f(real), gerT: this.f(ger), intT: this.f(lo) + '–' + this.f(hi), p: this.p(real), pLo: this.p(lo), pW: this.p(hi) - this.p(lo) }; }
+  base() {
+    const S = this.state || {}, estado = S.estado || this.props.estado || 'escala', tema = S.tema || this.props.tema || 'escuro', jan = S.jan || '7d', ins = estado === 'hoje';
+    return { S, estado, tema, jan, ins, vals: { tema, estado, ins, ok: !ins, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      clsHoje: ins ? 'on' : '', clsEscala: ins ? '' : 'on', setHoje: () => this.setState({ estado: 'hoje', sel: null }), setEscala: () => this.setState({ estado: 'escala', sel: null }),
+      janBtns: ['24h', '48h', '72h', '7d', 'geral'].map((x) => ({ k: x, cls: x === jan ? 'on' : '', pick: () => this.setState({ jan: x }) })) } };
+  }
+  /* Dados de exemplo: troque o retorno por consultas reais (types do briefing, seção 6). */
+  dados(estado) {
+    /* Ativo (seção 6) + agregados por cr: spend, compras, hook, ctr, cpi, ret [p25,p50,p75,p95 ÷ 3s],
+       delta = diferença de CPA real contra o original só em pares comparáveis (null = sem par),
+       dias = idade em veiculação, posts = meta_post_id distintos, ads = anúncios. */
+    const A = (cr, familia, origem_cr, tipo, idioma) => ({ cr, familia, origem_cr, tipo, idioma });
+    const ativos = [A('CR0001', 'NADIE', null, 'ORIGINAL', 'ES'), A('CR0002', 'CABELLO', null, 'ORIGINAL', 'ES'), A('CR0003', 'PANDA', null, 'ORIGINAL', 'ES'), A('CR0004', 'HOOK-ALTERNATIVO', null, 'ORIGINAL', 'ES'), A('CR0005', 'COLLAB-PRI', null, 'ORIGINAL', 'PT-BR'), A('CR0006', 'TRAFEGO-1', null, 'ORIGINAL', 'PT-BR'), A('CR0007', 'COLLAB-REBECA', 'CR0006', 'REEXPORT', 'PT-BR'),
+      A('CR0008', 'NADIE', 'CR0001', 'DUB', 'ES-CL'), A('CR0009', 'NADIE', 'CR0001', 'DUB', 'ES-CO'), A('CR0010', 'NADIE', 'CR0001', 'DUB', 'ES-DO'), A('CR0011', 'NADIE', 'CR0001', 'DUB', 'ES-MX'), A('CR0012', 'NADIE', 'CR0001', 'DUB', 'ES-PE'),
+      A('CR0013', 'COLLAB-PRI', 'CR0005', 'DUB', 'ES-EC'), A('CR0014', 'COLLAB-PRI', 'CR0005', 'DUB', 'ES-MX'), A('CR0015', 'TRAFEGO-1', 'CR0006', 'DUB', 'ES-MX'), A('CR0016', 'NADIE', 'CR0001', 'TARJA', 'ES'),
+      A('CR0017', 'NADIE', 'CR0001', 'AVATAR', 'ES-DO'), A('CR0018', 'NADIE', 'CR0001', 'AVATAR', 'ES-DO'), A('CR0019', 'NADIE', 'CR0001', 'AVATAR', 'ES-CO'), A('CR0020', 'NADIE', 'CR0001', 'AVATAR', 'ES-CR')];
+    const M = estado === 'hoje' ? {
+      CR0001: [32.3, 0, 27.5, 1.52, 3.6, [58, 36, 22, 12], null, 15, 1, 6], CR0010: [11.3, 0, 31.2, 1.84, 2.9, [61, 40, 26, 15], 3.7, 12, 1, 1], CR0011: [9.6, 0, 30.1, 1.9, 3.2, [60, 39, 24, 13], 2.6, 12, 1, 1], CR0009: [4.1, 0, 28.0, 1.4, 4.1, [57, 35, 21, 11], null, 9, 1, 1],
+      CR0017: [14.3, 0, 33.0, 1.71, 3.5, [63, 41, 27, 16], 5.5, 8, 1, 2], CR0013: [8.2, 0, 26.4, 1.6, 2.7, [55, 33, 19, 10], null, 12, 1, 1], CR0014: [7.4, 0, 25.1, 1.3, 3.7, [54, 31, 18, 9], null, 12, 1, 1], CR0015: [11.4, 0, 29.3, 1.75, 2.9, [59, 37, 23, 12], null, 10, 1, 1] } : {
+      CR0001: [4490, 307, 30.4, 1.92, 2.48, [58, 36, 22, 12], null, 26, 1, 9], CR0008: [320, 11, 29.1, 1.7, 3.1, [55, 33, 20, 10], 41, 14, 1, 1], CR0009: [2640, 233, 34.2, 2.2, 2.2, [63, 42, 27, 16], -14, 16, 1, 3], CR0010: [2210, 171, 33.0, 2.1, 2.3, [62, 40, 26, 15], -9, 18, 1, 3],
+      CR0011: [5840, 469, 35.1, 2.31, 2.05, [64, 43, 29, 17], -16, 11, 3, 5], CR0012: [410, 21, 31.0, 1.9, 2.6, [59, 37, 22, 12], null, 9, 1, 1], CR0016: [380, 21, 30.9, 1.98, 2.7, [58, 36, 23, 12], 3, 12, 1, 1],
+      CR0017: [1770, 162, 36.4, 2.12, 2.31, [66, 45, 30, 18], -19, 7, 1, 3], CR0018: [240, 9, 32.2, 1.8, 2.9, [60, 38, 22, 11], 22, 7, 1, 1], CR0019: [36, 1, 29.0, 1.6, 3.0, [57, 34, 20, 10], null, 3, 1, 1], CR0020: [410, 30, 33.1, 2.0, 2.5, [61, 39, 25, 14], -4, 6, 1, 1],
+      CR0002: [620, 31, 27.2, 1.5, 3.0, [50, 29, 16, 8], null, 20, 1, 2], CR0003: [540, 19, 38.0, 1.3, 3.8, [61, 30, 14, 6], null, 20, 1, 2], CR0004: [310, 12, 26.0, 1.4, 3.3, [52, 30, 17, 8], null, 18, 1, 1],
+      CR0013: [1318, 72, 29.4, 1.8, 2.6, [56, 34, 20, 10], null, 15, 1, 3], CR0014: [1410, 54, 27.9, 1.6, 2.9, [54, 32, 19, 9], null, 15, 1, 2], CR0015: [898, 32, 30.2, 1.9, 2.7, [57, 35, 21, 11], null, 13, 1, 2] };
+    return { ativos, M, meiaVida: 9, padrao: estado === 'hoje' ? 'CR0017' : 'CR0011',
+      premio: estado === 'hoje' ? [['Rep. Dominicana', 'CR0010', null, 0], ['México', 'CR0011', null, 0], ['Colômbia', 'CR0009', null, 0]] : [['México', 'CR0011', -16, 409], ['Colômbia', 'CR0009', -14, 204], ['Rep. Dominicana', 'CR0010', -9, 148], ['Peru', 'CR0012', null, 21], ['Chile', 'CR0008', null, 11]] };
+  }
+  renderVals() {
+    const B = this.base(), S = B.S, f = this.f, ins = B.ins, D = this.dados(B.estado);
+    const selCr = S.sel || D.padrao, pick = (cr) => () => this.setState({ sel: cr });
+    const m = (cr) => { const x = D.M[cr]; return x ? { spend: x[0], compras: x[1], hook: x[2], ctr: x[3], cpi: x[4], ret: x[5], delta: x[6], dias: x[7], posts: x[8], ads: x[9] } : null; };
+    const no = (a) => { const x = m(a.cr), c = x ? this.cpa(x.spend, x.compras) : { ok: false, z: 'nd', realT: 'sem veiculação', gerT: '—', intT: 'ainda sem anúncio com este CR' };
+      const d = x && x.delta != null ? (ins ? ['alta', 'hook +' + f(x.delta, 1) + ' pp'] : x.delta < -5 ? ['alta', '−' + f(-x.delta, 0) + '% CPA'] : x.delta > 5 ? ['queda', '+' + f(x.delta, 0) + '% CPA'] : ['estavel', (x.delta > 0 ? '+' : '−') + f(Math.abs(x.delta), 0) + '% CPA']) : ['nd', x ? 'sem par comparável' : 'sem veiculação'];
+      return { ...a, ...c, x, t: d[0], d: d[1], pick: pick(a.cr) }; };
+    const todos = D.ativos.map(no), fam = todos.filter((a) => a.familia === 'NADIE'), raiz = fam.find((a) => a.tipo === 'ORIGINAL');
+    const desc = { DUB: 'dublagem com sotaque regional', AVATAR: 'troca de protagonista', TARJA: 'tarja na abertura' };
+    const ramos = ['DUB', 'AVATAR', 'TARJA'].map((tipo) => ({ tipo, desc: desc[tipo], nos: fam.filter((a) => a.tipo === tipo).map((n) => ({ ...n, cls: 'no' + (n.cr === selCr ? ' on' : '') })) }));
+    const s = todos.find((a) => a.cr === selCr) || raiz, sx = s.x, orig = m('CR0001');
+    const curva = (r) => 'M40 20' + r.map((v, i) => 'L' + (125 + i * 85) + ' ' + (160 - v * 1.4)).join('');
+    const yFim = (r) => 160 - r[3] * 1.4, selR = sx ? sx.ret : orig.ret;
+    const V = {
+      raiz: { ...raiz, cls: 'no raiz' + (raiz.cr === selCr ? ' on' : '') }, ramos,
+      s: { cr: s.cr, tipo: s.tipo, familia: s.familia, idioma: s.idioma, origemTxt: s.origem_cr ? ' · deriva de ' + s.origem_cr : '', z: s.z, realT: s.ok ? s.realT : (sx ? 'insuficiente' : 'sem veiculação'), gerT: s.gerT, intT: s.ok ? 'provável ' + s.intT : s.intT,
+        soma: sx ? 'US$ ' + f(sx.spend, sx.spend < 100 ? 2 : 0) + ' somados em ' + sx.ads + ' anúncio(s)' : 'cadastrado, sem anúncio com este CR',
+        vidaTxt: !sx ? '—' : ins ? sx.dias + ' dias no ar · meia-vida ainda desconhecida' : sx.dias + ' de ~' + D.meiaVida + ' dias', vidaPct: sx ? Math.min(100, sx.dias / D.meiaVida * 60) : 0,
+        vidaObs: !sx ? 'Ainda sem anúncio com este CR.' : ins ? 'A meia-vida precisa de CPA diário; aparece quando houver vendas.' : sx.dias > D.meiaVida ? 'Passou da meia-vida média dos vencedores. CPA real tende a piorar: preparar substituto na família.' : 'Dentro da meia-vida média dos vencedores (marca azul).',
+        hook: sx ? f(sx.hook, 1) + '%' : '—', ctr: sx ? f(sx.ctr, 2) + '%' : '—', cpi: sx ? 'US$ ' + f(sx.cpi) : '—',
+        dup: sx && sx.posts > 1 ? 'Duplicação: o mesmo vídeo está em ' + sx.posts + ' posts diferentes. Curtidas e comentários ficam divididos; ao escalar, reutilize o post com mais prova social.' : '' },
+      retOrig: curva(orig.ret), retSel: curva(selR), retSelY: yFim(selR), retSelTy: yFim(selR) - 10, retOrigTy: yFim(orig.ret) + (yFim(orig.ret) >= yFim(selR) ? 16 : -10), retSelFim: selR[3] + '%', retOrigFim: orig.ret[3] + '%',
+      retTxt: s.cr === 'CR0001' ? 'Este é o original: selecione uma variação na árvore para sobrepor.' : selR[0] > orig.ret[0] ? 'A variação segura mais gente já no primeiro quarto (' + selR[0] + '% × ' + orig.ret[0] + '%): o ganho vem do começo do vídeo.' : 'A variação não segura mais que o original no primeiro quarto (' + selR[0] + '% × ' + orig.ret[0] + '%).',
+      premio: D.premio.map((p) => ({ pais: p[0], cr: p[1], n: p[3], ok: p[2] != null, nd: p[2] == null, e: p[2] < 0 ? Math.min(100, -p[2] / 25 * 100) : 0, d: p[2] > 0 ? Math.min(100, p[2] / 25 * 100) : 0, v: p[2] == null ? '—' : (p[2] > 0 ? '+' : '−') + f(Math.abs(p[2]), 0) + '% CPA' })),
+      premioTxt: ins ? 'Sem compras ainda. Pelo hook rate, as dublagens regionais estão 2,6 a 3,7 pontos acima do neutro: sinal a favor, sem prova.' : 'Vale produzir sotaque onde a barra vai para a esquerda: México, Colômbia e Rep. Dominicana. Peru e Chile precisam de volume antes de decidir.',
+      galeria: todos.slice().sort((a, b) => (b.x ? b.x.spend : -1) - (a.x ? a.x.spend : -1)).map((g) => ({ ...g, cls: 'ficha-ativo' + (g.cr === selCr ? ' on' : ''), realT: g.ok ? g.realT : (g.x ? 'insuf.' : 'sem veiculação'), intT: g.ok ? g.intT : g.x ? 'hook ' + f(g.x.hook, 1) + '% · CPI ' + f(g.x.cpi) : 'pronto para testar' })),
+    };
+    return { ...B.vals, ...V };
+  }
+}
+</script>
+</body>
+</html>
