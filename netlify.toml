@@ -12,6 +12,7 @@
   to = "/app/"
   status = 302
 
+
 # Material interno que não precisa ser servido (SQL, funções, agente, docs de trabalho).
 # Ao criar um novo .md na raiz, inclua uma linha aqui.
 [[redirects]]
@@ -26,6 +27,11 @@
   force = true
 [[redirects]]
   from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.gitignore"
   to = "/404.html"
   status = 404
   force = true
@@ -73,7 +79,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-+HyMNcuE9gxq49L4cSQi0h9XwnzlfNMD1DmIXZ+9rqk=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-+HyMNcuE9gxq49L4cSQi0h9XwnzlfNMD1DmIXZ+9rqk=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://*.fbcdn.net https://*.facebook.com; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -97,3 +103,20 @@
   for = "/app/"
   [headers.values]
     Cache-Control = "no-cache"
+
+# PWA: o service worker fica na raiz (escopo do site inteiro) e nunca vai para cache do navegador;
+# o manifesto com o tipo certo; os ícones podem ficar em cache.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Service-Worker-Allowed = "/"
+[[headers]]
+  for = "/app/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/app/icones/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

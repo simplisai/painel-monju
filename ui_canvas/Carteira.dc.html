@@ -55,7 +55,7 @@ body{margin:0}
 <h1>Minha carteira</h1>
 <p>Quais contas geram receita para você, suas faixas de comissão e sua meta. Só você e o administrador veem.</p>
 <span class="sp"></span>
-<span class="mono dim3" style="font-size: 11px">{{salvoTxt}}</span>
+<span class="mono dim3" style="font-size: 12px">{{salvoTxt}}</span>
 </div>
 
 <div class="g">
@@ -66,7 +66,7 @@ body{margin:0}
 <sc-for list="{{contas}}" as="c" hint-placeholder-count="3">
 <label class="conta-lin">
 <input type="checkbox" name="conta" value="{{c.id}}" checked="{{c.on}}">
-<span class="col" style="gap: 2px"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 11px">{{c.id}} · {{c.sub}}</span></span>
+<span class="col" style="gap: 2px"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 12px">{{c.id}} · {{c.sub}}</span></span>
 <input class="campo" name="excluir_{{c.id}}" value="{{c.excluir}}" placeholder="excluir países (ex.: BR)" aria-label="Países excluídos de {{c.nome}}">
 </label>
 </sc-for>
@@ -108,7 +108,7 @@ body{margin:0}
 <div class="card-h"><h2>Receita por venda</h2><p>média dos planos Anual 99 e 149 · câmbio do dia · menos 15% da loja</p></div>
 <div>
 <sc-for list="{{precos}}" as="p" hint-placeholder-count="5">
-<div class="preco-lin"><span><b>{{p.nome}}</b> <span class="dim3 mono" style="font-size: 11px">{{p.pais}}</span></span><span class="mono dim">{{p.local}}</span><span class="mono dim">bruto {{p.bruto}}</span><span class="mono"><b>{{p.liq}}</b></span></div>
+<div class="preco-lin"><span><b>{{p.nome}}</b> <span class="dim3 mono" style="font-size: 12px">{{p.pais}}</span></span><span class="mono dim">{{p.local}}</span><span class="mono dim">bruto {{p.bruto}}</span><span class="mono"><b>{{p.liq}}</b></span></div>
 </sc-for>
 </div>
 <span class="dim3" style="font-size: 12px">{{precosTxt}}</span>

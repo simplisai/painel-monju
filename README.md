@@ -76,6 +76,86 @@ python3 -c "import re,hashlib,base64;s=open('app/index.html').read();[print(base
 
 O estado "pouco dado" deixou de ser um botão: cada tela decide sozinha pela regra de suficiência (≥ 3 compras e ≥ US$ 30).
 
+## Multi-conta, carteiras e vínculos (27/11/2026)
+
+| Tela | O que faz |
+|---|---|
+| **Conexões** | Cada pessoa conecta o próprio token da Meta (Vault; nunca volta ao navegador), lista as contas que ele enxerga e marca quais são Monju (ou benchmark). Todo mundo vê todas as contas marcadas; qualquer um desmarca. |
+| **Minha carteira** | Contas que geram receita para você (com exclusão de países, ex.: BR), faixas de comissão, meta mensal com rampa e CPA máximo. Só você e o admin veem. |
+| **Vínculos** | Fila dos vídeos sem CR, do maior gasto para o menor. Decide se é o mesmo ativo, uma variação (cria CR derivado), um ativo novo ou se ignora. **sugerir com IA** usa a função `vinculo-ia` (Claude), que só sugere: uma pessoa confirma. |
+| **Seletor de escopo** (barra de todas as telas de dados) | Minha carteira · Operação externa · Monju geral · Benchmark · uma conta. Comissão e meta só aparecem em "Minha carteira". |
+
+**Receita:** média dos planos Anual 99 e 149 do país (`precos_pais`, 170 países) × câmbio do dia (`cambio`, função `cambio-diario` às 06:10 UTC) × 0,85. O equilíbrio da régua passa a ser a receita líquida média da carteira.
+
+**Sync:** fila `sync_estado` (cron a cada 5 min, até 4 passadas por vez). Conta nova traz 90 dias em blocos de 14. Pedido grande demais é dividido até 1 dia; limite da Meta espera 30 min; outros erros esperam 10, 20, 40… até 360 min.
+
+**Para a IA funcionar:** cadastre a chave da API Anthropic (você mesmo, fora do chat):
+
+```bash
+supabase secrets set ANTHROPIC_API_KEY=... --remote=ssgsjswcjakqcdxfqpui
+```
+
+**Novos membros:** convidar pelo Supabase Auth (Authentication → Users → Invite). O perfil é criado como `membro` no primeiro acesso; o admin é o Antônio (`perfis.papel`).
+
+## App no celular (PWA)
+
+- **Instalar:**
+  - iPhone: abra o site no Safari → Compartilhar → "Adicionar à Tela de Início".
+  - Android: menu do Chrome → "Instalar app".
+  O app abre sempre na Caixa, no escopo Minha carteira (`start_url` do manifesto).
+- **Atualizar:** o botão **atualizar** na barra limpa os dados em memória e os caches do service worker, busca a versão nova e recarrega na mesma tela.
+- **Service worker** (`/sw.js`, na raiz, escopo `/`):
+  - código e telas: rede primeiro (cada deploy aparece na hora); sem rede, a última cópia;
+  - miniaturas e bibliotecas de CDN: cache primeiro;
+  - dados e login do Supabase: nunca passam pelo cache.
+- **Arquivos:** `app/manifest.webmanifest`, `app/icones/` (192, 512, maskable e Apple), metatags de iPhone e área segura em `app/index.html`. O `netlify.toml` serve o `sw.js` sem cache (`Service-Worker-Allowed: /`), o manifesto como `application/manifest+json` e libera `worker-src` e `manifest-src` na CSP.
+- **Paginação:**
+  - fila de Vínculos: 30 por vez, buscando no Supabase;
+  - galeria de Ativos: 24 por vez;
+  - criativos de um lote no Método: 12 e "mostrar todos";
+  - o aviso de Ativos pede só a contagem.
+
+## Navegação e miniaturas (29/11/2026)
+
+**Menu principal (6):** Caixa · Método · Explorador · Mercados · Teses · Ativos criativos. **Minha conta** (na barra): Minha carteira e Conexões e sync.
+
+| Antes | Agora | Por quê |
+|---|---|---|
+| Cockpit | Seções da Caixa: "Pedem ação agora" no topo e "Faixa, CPA e meta" (régua, orçamento de CPA, degrau, decomposição, meta do ciclo). O card "Lucro e comissão" saiu, porque o placar da Caixa já mostra | Duas telas mostravam lucro, comissão e meta |
+| Fronteira de escala | Seção "Escala: onde pôr o próximo dólar" do Método | A meta e a escala eram calculadas em três lugares |
+| Alertas | O resumo vai para a Caixa ("todos →" abre a lista); o estado do sync vai para Conexões e sync | Alerta que não está na tela inicial não é visto |
+| Vínculos | Fora do menu; Ativos mostra no topo quantos vídeos com anúncio ativo estão sem mídia e abre a fila | É fila de manutenção do catálogo |
+| Minha carteira, Conexões | "Minha conta" na barra, em abas | Ajustes feitos uma vez não disputam o menu |
+
+As seções reaproveitam os cards e os cálculos das telas de origem (`app/secoes.js`): a página que recebe declara `secoes` no adaptador, e a tela de origem é desenhada com o próprio estado (a régua continua com seu seletor de janela). Os links antigos `#/Main` e `#/Fronteira` abrem a Caixa e o Método; `#/Alertas`, `#/Vinculos`, `#/Carteira` e `#/Conexoes` continuam abrindo.
+
+**Miniaturas:** a URL de miniatura da Meta expira em poucos dias (403). O `meta-sync` copia cada miniatura (até 60 por conta a cada passada, uma chamada por vídeo, porque a API v26 não aceita mais `?ids=`) para o bucket público `miniaturas` e grava a URL permanente em `midias.miniatura_arquivo`. Se o vídeo não devolve imagem, usa a do criativo do anúncio (360×640). Cada tentativa fica em `midias.miniatura_tentada_em`, e o vídeo sem imagem só é tentado de novo depois de 7 dias, para não travar a fila. O relatório de cada passada (tabela `auditoria`) traz `miniaturas` com o que foi achado, baixado e salvo. Criativo que nunca rodou na Meta recebe um quadro do arquivo no TG Drive (`ativos.miniatura`, bucket `miniaturas/cr/`). A view `ativo_miniatura` dá uma miniatura por CR. Aparecem na galeria e na ficha de Ativos, na lista por conta da Caixa, nos lotes e no funil do Método e no catálogo de Vínculos. O canal do Telegram é privado: o painel não embute o vídeo, só oferece o link "abrir no Telegram".
+
+## Caixa, Método e ciclo da Apple (29/11/2026)
+
+| Tela | O que faz |
+|---|---|
+| **Caixa** (abre primeiro) | Lucro de hoje, ontem, semana (domingo a sábado) e ciclo da Apple; previsto de hoje; árvore conta → campanha → conjunto → anúncio com estrutura, lance, orçamento, previsto, gasto, vendas, CPA real · ger. e lucro; fechamento diário por conta, com o lucro e a comissão da carteira em cada dia (ciclo atual ou anterior). |
+| **Método** (era Pipeline) | Gasto por estrutura (limite de lance, sem teto, vitalício) contra a divisão 50/20/30 do método; funil de criativos; lotes de limite de lance com o veredito de cada criativo, uso do orçamento ("o orçamento limita" ou "o lance limita") e se o CPA ficou abaixo do lance; vencedores vivos × necessários; acerto por origem; fila de vídeos prontos. |
+
+**Ciclo da Apple:** a Apple fecha por mês fiscal de 4 ou 5 semanas, de domingo a sábado, e paga cerca de 33 dias depois, numa quinta-feira; a página oficial diz "até 45 dias". Comissão, faixa e meta passam a ser apuradas no ciclo (tabela `ciclos_apple`, ano fiscal 2027; `pagamento_estimado` é estimativa e pode ser corrigido). O alvo diário da meta é `meta mensal × 12 ÷ 364 × rampa`.
+
+**Previsão de hoje:** gasto do conjunto = média dos últimos 3 dias completos com gasto, limitada ao orçamento (do conjunto ou da campanha). Conjunto sem histórico fica fora, sem número inventado. Vendas previstas = gasto previsto ÷ CPA real da conta de D-3 a D-9 (os 2 últimos dias ainda recebem vendas). O orçamento aparece ao lado só como teto: com limite de lance, o gasto real fica muito abaixo dele.
+
+**Lucro:** vendas reais (compras ÷ 0,80, estimativa) × receita líquida do país, pelo mix de países de cada anúncio em cada dia, menos o gasto. Quando o recorte por país de hoje ainda não chegou (ele atualiza a cada 60 min), usa a receita média da conta nos últimos 30 dias e avisa.
+
+| Objeto | Conteúdo |
+|---|---|
+| `financeiro(p_de, p_ate, p_nivel, p_escopo, p_carteira)` | Gasto, compras, vendas reais, receita e lucro. `p_nivel`: `anuncio`, `dia_conta` ou `anuncio_dia`. Na carteira, bate com `carteira_agg`. |
+| `conjuntos_hoje` (view) | Último snapshot de cada conjunto: estrutura (`limite`, `sem_teto`, `vitalicio`), lance atual e desde quando, orçamento, gasto médio de 3 dias, gasto previsto e uso do orçamento. |
+| `lote_criativos` (view) | Veredito de cada criativo nas campanhas de limite de lance (regras da `estrategista-monju`): `sinal_vencedor`, `validado`, `acima_teto`, `fraco`, `sem_veredito`, mais `em_escala` e `cansado`. O lote vem de `LOTE01` ou `L01` no nome da campanha. |
+| `ciclos_apple` | Ciclos fiscais da Apple com a data estimada de pagamento. |
+| `regras.teto_cpa` / `teto_cpa_br` | Teto de CPA real do gestor: 14,50 fora do Brasil e 16 no Brasil. |
+
+O sync passou a gravar o valor do lance, o orçamento vitalício, a data final, o lance e o orçamento da campanha (`snapshots_conjunto`), o fuso de cada conta (`contas.fuso`) e os anúncios ativos que ainda não entregaram. O histórico de lance começa em 29/11/2026: a Meta não guarda o anterior.
+
+**Preview dos criativos:** miniatura da Meta e o link "abrir no Telegram" (`ativos.arquivo_link`), que abre o vídeo para quem é membro do canal. O canal é privado; o vídeo não é embutido na página.
+
 ## Metas
 
 Gravadas na tabela `regras` em 26/11/2026:

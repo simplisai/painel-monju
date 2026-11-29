@@ -25,6 +25,9 @@ const niveis = (vals) => {
 
 export default {
   patches: [
+    // o seletor de janela do canvas não muda esta tela (a curva usa 60 dias): vira rótulo fixo
+    ["<span class=\"lbl\">Janela</span>\n<div class=\"seg\" role=\"group\" aria-label=\"Janela de tempo\">\n<sc-for list=\"{{janBtns}}\" as=\"b\" hint-placeholder-count=\"5\">\n<button type=\"button\" class=\"{{b.cls}}\" onClick=\"{{b.pick}}\">{{b.k}}</button>\n</sc-for>\n</div>", '<span class="lbl">Janela</span><span class="chip"><i>fixa</i>últimos 60 dias</span>'],
+
     ['const pontos = []; for (let i = 0; i < e.dias; i++) {',
      "const pontos = []; if (e.pts) e.pts.forEach((q, i) => pontos.push({ x: X(q[0]).toFixed(1), y: Y(q[1]).toFixed(1), cls: i >= e.pts.length - 2 ? 'ptm' : 'ptd' })); else for (let i = 0; i < e.dias; i++) {"],
     ['Hoje são 16 dias de gasto (US$ 137), 0 compras e um único nível de orçamento por conjunto.', '{{x_vazio}}'],

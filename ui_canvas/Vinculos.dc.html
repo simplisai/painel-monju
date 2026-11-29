@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vínculos de criativos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.campo{font:inherit;font-family:var(--f-mo);font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--s2);color:var(--tx);width:100%;box-sizing:border-box;min-width:0}
+.campo:focus{outline:2px solid var(--ac);outline-offset:1px}
+.fila{display:flex;flex-direction:column;gap:8px;max-height:760px;overflow-y:auto;padding-right:4px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:left;cursor:pointer;color:var(--tx);font:inherit}
+.item.on{box-shadow:0 0 0 2px var(--ac)}
+.item:hover{border-color:var(--line2)}
+.mini{width:64px;height:86px;border-radius:5px;object-fit:cover;background:var(--s3);display:block}
+.mini.g{width:100%;height:auto;max-height:360px;aspect-ratio:9/16;object-fit:cover}
+.mini.cat{width:56px;height:76px}
+.cat-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:12px}
+.sug{border:1px dashed var(--ac);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.acoes label{display:flex;flex-direction:column;gap:5px;min-width:0}
+.texto{font-size:13px;color:var(--tx2);white-space:pre-wrap;max-height:120px;overflow:auto}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="escala">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a href="Pipeline.dc.html">Pipeline</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">vídeos de todas as contas · vínculo vale para todo mundo</div>
+</header>
+
+<div class="mj-bar">
+<div class="foco"><span class="lbl">Conta</span>
+<sc-for list="{{filtros}}" as="f" hint-placeholder-count="3"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}">{{f.nome}}</button></sc-for>
+</div>
+<span class="sp"></span>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Vínculos de criativos</h1>
+<p>Qual ativo do catálogo é cada vídeo das outras contas? Ligar permite comparar o mesmo criativo em todas as contas.</p>
+<span class="sp"></span>
+<span class="mono dim3" style="font-size: 12px">{{resumo}}</span>
+</div>
+
+<div class="g">
+
+<section class="card c5" aria-label="Fila de vídeos sem vínculo">
+<div class="card-h"><h2>Sem vínculo</h2><p>do maior gasto para o menor · últimos 90 dias</p></div>
+<div class="fila">
+<sc-for list="{{fila}}" as="x" hint-placeholder-count="6">
+<button type="button" class="{{x.cls}}" onClick="{{x.pick}}">
+<img class="mini" src="{{x.miniatura}}" alt="" loading="lazy">
+<span class="col" style="gap: 3px; min-width: 0"><b style="font-size: 13px; overflow-wrap: anywhere">{{x.titulo}}</b><span class="dim3 mono" style="font-size: 12px">{{x.conta}} · {{x.anuncios}} anúncio(s)</span><span class="mono" style="font-size: 12px">US$ {{x.spend}} · {{x.compras}} compra(s)</span></span>
+<span class="selo {{x.seloCls}}">{{x.selo}}</span>
+</button>
+</sc-for>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="justify-content: center" onClick="{{mais}}">{{maisTxt}}</button></sc-if>
+<sc-if value="{{filaVazia}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Tudo vinculado</b>Nenhum vídeo desta seleção está sem ativo do catálogo.</div></sc-if>
+</div>
+</section>
+
+<section class="card c7 sel" aria-label="Vincular vídeo">
+<sc-if value="{{temSel}}" hint-placeholder-val="{{ true }}">
+<div class="row" style="align-items: flex-start; gap: 16px">
+<div style="flex: 0 0 180px; max-width: 40%"><img class="mini g" src="{{s.miniatura}}" alt="Miniatura do vídeo"></div>
+<div class="col" style="gap: 8px; flex: 1 1 240px; min-width: 0">
+<span class="lbl">{{s.conta}} · vídeo {{s.id}}</span>
+<b style="font-family: var(--f-hd); font-size: 18px; overflow-wrap: anywhere">{{s.titulo}}</b>
+<div class="texto">{{s.texto}}</div>
+<span class="mono dim" style="font-size: 12px">US$ {{s.spend}} · {{s.compras}} compra(s) · {{s.periodo}}</span>
+</div>
+</div>
+<sc-if value="{{s.temSug}}" hint-placeholder-val="{{ true }}">
+<div class="sug">
+<div class="row" style="justify-content: space-between; gap: 8px"><b>Sugestão da IA: {{s.sugTxt}}</b><span class="selo est">confiança {{s.sugConf}}</span></div>
+<span class="dim" style="font-size: 13px">{{s.sugMotivo}}</span>
+<div class="row" style="justify-content: flex-end"><button type="button" class="btn pri" onClick="{{aceitarSug}}">aceitar sugestão</button></div>
+</div>
+</sc-if>
+<div class="row" style="justify-content: space-between; gap: 10px"><span class="lbl">Decidir à mão</span><button type="button" class="btn min" onClick="{{sugerirIA}}">{{iaTxt}}</button></div>
+<div class="seg" role="group" aria-label="Tipo de vínculo">
+<sc-for list="{{relacoes}}" as="r" hint-placeholder-count="4"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}">{{r.nome}}</button></sc-for>
+</div>
+<div class="acoes">
+<sc-if value="{{pedeCr}}" hint-placeholder-val="{{ true }}"><label><span class="lbl">Ativo do catálogo</span><select class="campo" name="v_cr"><sc-for list="{{ativos}}" as="a" hint-placeholder-count="3"><option value="{{a.cr}}" selected="{{a.on}}">{{a.rot}}</option></sc-for></select></label></sc-if>
+<sc-if value="{{pedeTipo}}" hint-placeholder-val="{{ false }}"><label><span class="lbl">Tipo de variação</span><select class="campo" name="v_tipo"><sc-for list="{{tipos}}" as="t" hint-placeholder-count="3"><option value="{{t.v}}" selected="{{t.on}}">{{t.v}}</option></sc-for></select></label></sc-if>
+<sc-if value="{{pedeFamilia}}" hint-placeholder-val="{{ false }}"><label><span class="lbl">Família</span><input class="campo" name="v_familia" placeholder="ex.: NADIE"></label></sc-if>
+<sc-if value="{{pedeIdioma}}" hint-placeholder-val="{{ false }}"><label><span class="lbl">Idioma</span><input class="campo" name="v_idioma" placeholder="ex.: ES-MX"></label></sc-if>
+</div>
+<div class="row" style="justify-content: space-between; gap: 10px"><span class="dim3" style="font-size: 12px">{{acaoTxt}}</span><button type="button" class="btn pri" onClick="{{confirmar}}">{{confirmarTxt}}</button></div>
+<sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><div class="aviso">{{msg}}</div></sc-if>
+</sc-if>
+<sc-if value="{{semSel}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Escolha um vídeo na fila</b>Comece pelos de maior gasto: são os que mais mudam a comparação.</div></sc-if>
+</section>
+
+<section class="card c12" aria-label="Catálogo de referência">
+<div class="card-h"><h2>Catálogo</h2><p>miniatura da Meta quando o vídeo já rodou · o vídeo completo abre no Telegram</p></div>
+<div class="cat-grade">
+<sc-for list="{{catalogo}}" as="c" hint-placeholder-count="8">
+<div class="cat"><img class="mini cat" src="{{c.miniatura}}" alt="" loading="lazy"><span class="col" style="gap: 2px; min-width: 0"><b class="mono">{{c.cr}}</b><span class="dim3" style="font-size: 12px">{{c.desc}}</span><sc-if value="{{c.temTg}}" hint-placeholder-val="{{ false }}"><a class="lnk" href="{{c.tg}}" target="_blank" rel="noopener" style="font-size: 12px">abrir no Telegram</a></sc-if></span></div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. No app: midias_fila, ativos e ativo_videos (Supabase) e a função vinculo-ia. */
+  dados() {
+    const img = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160"><rect width="90" height="160" fill="#2a2f37"/></svg>');
+    return {
+      contas: [{ id: 'todas', nome: 'todas' }, { id: 'act_5771998239692036', nome: 'Monju 4' }],
+      fila: [
+        { id: '1209', conta: 'Monju 4', titulo: 'EU ACHAVA QUE ERA SÓ DIETA', texto: 'Descobri o app que organiza a caneta…', spend: 2140, compras: 0, anuncios: 6, miniatura: img, sug: { cr: 'CR0005', relacao: 'mesmo', confianca: 0.86, motivo: 'Mesma criadora, mesmo cenário e roteiro em português.' } },
+        { id: '1210', conta: 'Lucas - Pessoal', titulo: 'PRI VENCEDORES REPOST', texto: '', spend: 980, compras: 0, anuncios: 3, miniatura: img, sug: null }],
+      ativos: [{ cr: 'CR0001', familia: 'NADIE', tipo: 'ORIGINAL', idioma: 'ES' }, { cr: 'CR0005', familia: 'COLLAB-PRI', tipo: 'ORIGINAL', idioma: 'PT-BR' }],
+      catalogo: [{ cr: 'CR0001', desc: 'NADIE · ES · ORIGINAL', miniatura: img }, { cr: 'CR0005', desc: 'COLLAB-PRI · PT-BR · ORIGINAL', miniatura: img }],
+      total: 251, vinculados: 15,
+    };
+  }
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  renderVals() {
+    const S = this.state || {}, D = this.dados(), f = this.f, tema = S.tema || this.props.tema || 'escuro';
+    const restantes = Math.max(0, (D.total || 0) - (D.fila || []).length);
+    const paginacao = { temMais: restantes > 0, maisTxt: 'mostrar mais ' + Math.min(30, restantes) + ' (faltam ' + restantes + ')', mais: () => this.setState({ pag: (S.pag || 1) + 1 }) };
+    const conta = S.conta || 'todas', fila = D.fila.filter((x) => conta === 'todas' || x.contaId === conta);
+    const sel = D.fila.find((x) => x.id === S.sel) || fila[0] || null, rel = S.rel || (sel && sel.sug && sel.sug.relacao !== 'nenhum' ? sel.sug.relacao : 'mesmo');
+    const REL = [['mesmo', 'é este ativo'], ['variacao', 'é variação de'], ['novo', 'ativo novo'], ['ignorar', 'ignorar']];
+    const descRel = { mesmo: 'o mesmo vídeo', variacao: 'variação', nenhum: 'nenhum ativo' };
+    return { ...paginacao,
+      tema, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      resumo: f(D.total) + ' sem vínculo · ' + f(D.vinculados) + ' vinculados',
+      filtros: D.contas.map((c) => ({ nome: c.nome, cls: 'chip' + (c.id === conta ? ' on' : ''), pick: () => this.setState({ conta: c.id, sel: null }) })),
+      fila: fila.map((x) => ({ ...x, spend: f(x.spend), cls: 'item' + (sel && x.id === sel.id ? ' on' : ''), selo: x.sug ? 'IA: ' + (x.sug.cr || 'nenhum') : 'sem sugestão', seloCls: x.sug ? 'est' : 'insuf', pick: () => this.setState({ sel: x.id, rel: null }) })),
+      filaVazia: fila.length === 0, temSel: !!sel, semSel: !sel,
+      s: sel ? { ...sel, spend: f(sel.spend), periodo: sel.periodo || '', texto: sel.texto || 'sem texto', temSug: !!sel.sug, sugTxt: sel.sug ? (sel.sug.cr ? sel.sug.cr + ' · ' + descRel[sel.sug.relacao] + (sel.sug.tipo ? ' (' + sel.sug.tipo + ')' : '') : 'nenhum ativo do catálogo') : '', sugConf: sel.sug ? f(sel.sug.confianca * 100) + '%' : '', sugMotivo: sel.sug ? sel.sug.motivo : '' } : {},
+      relacoes: REL.map(([k, n]) => ({ nome: n, cls: k === rel ? 'on' : '', pick: () => this.setState({ rel: k }) })),
+      pedeCr: rel === 'mesmo' || rel === 'variacao', pedeTipo: rel === 'variacao', pedeFamilia: rel === 'novo', pedeIdioma: rel === 'variacao' || rel === 'novo',
+      ativos: D.ativos.map((a) => ({ cr: a.cr, rot: a.cr + ' · ' + a.familia + ' · ' + a.tipo + ' · ' + a.idioma, on: !!(sel && sel.sug && sel.sug.cr === a.cr) })),
+      tipos: ['DUB', 'AVATAR', 'TRADUCAO', 'CORTE', 'TARJA', 'REEXPORT'].map((v) => ({ v, on: !!(sel && sel.sug && sel.sug.tipo === v) })),
+      acaoTxt: { mesmo: 'O vídeo passa a contar como esse ativo em todas as telas.', variacao: 'Cria um CR novo derivado do ativo escolhido.', novo: 'Cria um ativo original novo no catálogo.', ignorar: 'Sai da fila (não é Monju ou não importa).' }[rel],
+      confirmarTxt: rel === 'ignorar' ? 'ignorar vídeo' : 'confirmar vínculo',
+      iaTxt: 'sugerir com IA', aceitarSug: () => {}, sugerirIA: () => {}, confirmar: () => {}, msg: '',
+      catalogo: D.catalogo,
+    };
+  }
+}
+</script>
+</body>
+</html>

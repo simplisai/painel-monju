@@ -5,6 +5,8 @@ const dataBr = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-d
 const estado = { lista: [], listaDe: '', conexaoLista: null, msg: '' };
 
 export default {
+  // estado do sync (antes na tela Alertas): fica onde se conserta token e conta
+  secoes: [{ id: 'sync', tela: 'Alertas', cards: [['Sincronização com a Meta', 'c12']] }],
   recarrega: ['papel'],
   async dados(ctx, state) {
     const { data: u } = await ctx.sb.auth.getUser();

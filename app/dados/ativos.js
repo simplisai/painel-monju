@@ -13,6 +13,8 @@ export const metricas = (r, ref) => ({
   posts: +r.posts || 1, ads: +r.anuncios || 0,
 });
 
+const galeriaLimite = { n: 24 };
+
 const CAMPOS = [
   ['cr', 'Código (CR####)'], ['familia', 'Família'], ['origem_cr', 'Origem (CR do original, se for variação)'],
   ['tipo', 'Tipo', 'select', ['ORIGINAL', 'DUB', 'AVATAR', 'TRADUCAO', 'CORTE', 'REEXPORT', 'TARJA']],
@@ -21,6 +23,13 @@ const CAMPOS = [
 
 export default {
   patches: [
+    ['</button>\n</sc-for>\n</div>\n</section>', '</button>\n</sc-for>\n</div>\n<sc-if value="{{x_galMais}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="align-self: center" onClick="{{x_galMaisFn}}">{{x_galMaisTxt}}</button></sc-if>\n</section>'],
+    // fila de vídeos sem mídia (antiga tela Vínculos, fora do menu): aviso no topo de Ativos
+    ['<p>Quanto um vídeo vale somando tudo onde ele roda, e as variações escalam?</p>\n</div>',
+     '<p>Quanto um vídeo vale somando tudo onde ele roda, e as variações escalam?</p>\n</div>\n<sc-if value="{{x_temFila}}" hint-placeholder-val="{{ false }}"><div class="aviso row" style="justify-content: space-between; gap: 8px 16px; margin-bottom: 16px"><span><b>{{x_filaN}} vídeos</b> · {{x_filaSub}}</span><a class="btn min" href="#/Vinculos">ligar vídeos às mídias</a></div></sc-if>'],
+    ['<span class="thumb">{{g.cr}}</span>', '<span class="thumb com-img" style="{{g.miniEstilo}}">{{g.cr}}</span>'],
+    // preview: link da mensagem do vídeo no Telegram (ativos.arquivo_link)
+    ['<div class="thumb" style="width: 104px">{{s.cr}}.mp4</div>', '<div class="col" style="gap: 6px; align-items: flex-start"><div class="thumb com-img" style="width: 104px; {{x_miniS}}">{{s.cr}}</div><sc-if value="{{x_temTg}}" hint-placeholder-val="{{ false }}"><a class="lnk" href="{{x_tg}}" target="_blank" rel="noopener" style="font-size: 12px">abrir no Telegram</a></sc-if></div>'],
     ["fam = todos.filter((a) => a.familia === 'NADIE'), raiz = fam.find((a) => a.tipo === 'ORIGINAL');",
      "famNome = ((D.ativos.find((a) => a.cr === selCr) || {}).familia || 'NADIE'), fam = todos.filter((a) => a.familia === famNome), raiz = fam.find((a) => a.tipo === 'ORIGINAL') || fam[0];"],
     ["const ramos = ['DUB', 'AVATAR', 'TARJA'].map(", "const ramos = ['DUB', 'AVATAR', 'TARJA', 'TRADUCAO', 'CORTE', 'REEXPORT'].filter((tp) => fam.some((a) => a.tipo === tp)).map("],
@@ -42,8 +51,14 @@ export default {
   async dados(ctx, state) {
     const R = await ctx.regras();
     const desde = state.jan && state.jan !== 'geral' ? desdeDaJanela(state.jan, ctx.ref) : null;
-    const [ativos, porCr, porCrConj, porCrPais] = await Promise.all([
-      ctx.tabela('ativos', 'cr,familia,origem_cr,tipo,idioma', (q) => q.order('cr')),
+    const [fila, minis, ativos, porCr, porCrConj, porCrPais] = await Promise.all([
+      // só as contagens (sem baixar a fila)
+      Promise.all([
+        ctx.sb.from('midias_fila').select('meta_video_id', { count: 'exact', head: true }),
+        ctx.sb.from('midias_fila').select('meta_video_id', { count: 'exact', head: true }).gt('anuncios_ativos', 0),
+      ]).then(([t, a]) => ({ total: t.count || 0, ativos: a.count || 0 })),
+      ctx.tabela('ativo_miniatura', 'cr,miniatura'),
+      ctx.tabela('ativos', 'cr,familia,origem_cr,tipo,idioma,arquivo_link', (q) => q.order('cr')),
       ctx.agg(['cr'], { desde }),
       ctx.agg(['cr', 'meta_adset_id'], { desde }),
       ctx.agg(['cr', 'pais'], { desde, nivel: 'pais' }),
@@ -87,11 +102,23 @@ export default {
     }
     const top = porCr.filter((x) => x.cr).sort((p, q) => q.spend - p.spend)[0]?.cr;
     const familias = new Set(ativos.map((a) => a.familia));
+    const M2 = Object.fromEntries(minis.map((m) => [m.cr, m.miniatura]));
     return {
       __estado: ins ? 'hoje' : 'escala',
       ativos, M, meiaVida: null, padrao: top || ativos[0]?.cr, premio,
       __extra: (v) => ({
         x_galSub: `${ativos.length} ativos em ${familias.size} famílias`,
+        // miniatura do vídeo no lugar do retângulo com o nome do arquivo
+        // galeria em páginas de 24 (cada ficha carrega uma imagem)
+        galeria: (v.galeria || []).slice(0, galeriaLimite.n).map((g) => ({ ...g, miniEstilo: M2[g.cr] ? `background-image: url('${M2[g.cr]}')` : '' })),
+        x_galMais: (v.galeria || []).length > galeriaLimite.n,
+        x_galMaisTxt: `mostrar mais (${(v.galeria || []).length - galeriaLimite.n} restantes)`,
+        x_galMaisFn: () => { galeriaLimite.n += 24; ctx.redesenhar && ctx.redesenhar(); },
+        // mídia antiga só importa com anúncio ativo (regra do gestor): o aviso conta os ativos
+        x_temFila: fila.ativos > 0, x_filaN: fila.ativos,
+        x_filaSub: `com anúncio ativo e sem mídia · ${fila.total} na fila no total · vincule ao CR do catálogo ou ignore`,
+        x_miniS: M2[v.s?.cr] ? `background-image: url('${M2[v.s.cr]}')` : '',
+        x_tg: ativos.find((a) => a.cr === v.s?.cr)?.arquivo_link || '', x_temTg: !!ativos.find((a) => a.cr === v.s?.cr)?.arquivo_link,
         premioTxt: premio.some((p) => p[2] != null)
           ? 'Barra à esquerda = a dublagem regional tem CPA real menor que o original no mesmo país.'
           : premio.length ? 'Ainda sem compras suficientes nos dois lados para comparar sotaque × original no mesmo país.' : 'Nenhuma dublagem regional rodou no país do sotaque ainda.',

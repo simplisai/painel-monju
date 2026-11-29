@@ -57,3 +57,56 @@
 /* Nomes longos sem espaço (ex.: nomes de anúncio da Meta) quebram linha em vez de alargar o cartão */
 .mj .card { overflow-wrap: anywhere; }
 .mj .alerta > * { min-width: 0; }
+
+/* ---- Legibilidade (29/11/2026): nenhum texto de conteúdo abaixo de 11px ---- */
+.mj .tipo, .mj .thumb, .mj .regua-esc { font-size: 11px; }
+.mj .cel small { font-size: 10px; }
+
+/* ---- Selos longos quebram linha em vez de vazar do card ---- */
+.mj .selo { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* ---- Celular e tablet: alvos de toque de pelo menos 40px e espaçamento entre eles ---- */
+@container mj (max-width: 820px) {
+  .mj .btn, .mj .seg button, .mj select.btn { min-height: 40px; }
+  .mj .btn.min { padding: 6px 12px; }
+  .mj .seg button { padding: 8px 14px; }
+  .mj .chip { min-height: 36px; }
+  .mj .foco { gap: 8px; }
+  .mj .ent { min-height: 34px; padding: 4px 10px; }
+  .mj a.lnk { display: inline-flex; align-items: center; min-height: 36px; }
+  .mj .alerta .btn.min { min-height: 36px; }
+  .mj-nav a { padding: 15px 12px 13px; }
+}
+@media (pointer: coarse) {
+  .mj button, .mj a, .mj select { touch-action: manipulation; }
+}
+
+/* Textos de apoio do sistema que ficavam em 9–10px */
+.mj .chip i, .mj .alerta .imp small, .mj .quad-z span, .mj .cel small { font-size: 11px; }
+.mj small { font-size: max(11px, .5em); }
+
+/* Tabelas e quadros largos rolam de lado dentro do card: sombra na borda mostra que há mais conteúdo */
+.mj .rolar {
+  background:
+    linear-gradient(to right, var(--s1) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--s1) 30%, transparent) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.35), transparent) left / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.35), transparent) right / 10px 100% no-repeat scroll;
+  -webkit-overflow-scrolling: touch;
+}
+
+@container mj (max-width: 820px) {
+  /* filtros e botões de lista (Alertas, Teses, Vínculos) também com alvo de toque confortável */
+  .mj .filtros button, .mj .card .row > button:not(.abre) { min-height: 36px; }
+  .mj .filtros { gap: 8px; flex-wrap: wrap; }
+  /* etiquetas de veredito quebram linha em vez de alargar a lista */
+  .mj .vtag { white-space: normal; }
+}
+
+/* Miniatura do vídeo dentro do retângulo .thumb (Ativos); o código do CR fica legível por cima */
+.mj .thumb.com-img { background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); font-weight: 700; }
+
+/* Título de seção dentro da página (cards que vieram de outra tela) */
+.mj .secao-tit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mj .secao-tit h2 { margin: 0; font-family: var(--f-hd); font-size: 18px; font-weight: 600; }
+.mj .secao-tit p { margin: 0; font-size: 13px; color: var(--tx3); }

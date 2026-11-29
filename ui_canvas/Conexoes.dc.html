@@ -61,7 +61,7 @@ textarea.campo{min-height:76px;resize:vertical}
 <div>
 <sc-for list="{{conexoes}}" as="x" hint-placeholder-count="1">
 <div class="cx-lin">
-<span class="col" style="gap: 3px"><span class="row" style="gap: 8px"><b>{{x.nome}}</b><span class="status" data-s="{{x.status}}">{{x.status}}</span></span><span class="mono dim3" style="font-size: 11px">{{x.sub}}</span></span>
+<span class="col" style="gap: 3px"><span class="row" style="gap: 8px"><b>{{x.nome}}</b><span class="status" data-s="{{x.status}}">{{x.status}}</span></span><span class="mono dim3" style="font-size: 12px">{{x.sub}}</span></span>
 <span class="row" style="gap: 6px"><button type="button" class="btn min" onClick="{{x.listar}}">ver contas</button><button type="button" class="btn min" onClick="{{x.remover}}">remover</button></span>
 </div>
 </sc-for>
@@ -83,7 +83,7 @@ textarea.campo{min-height:76px;resize:vertical}
 <sc-for list="{{lista}}" as="c" hint-placeholder-count="4">
 <label class="ct-lin">
 <input type="checkbox" name="marcar" value="{{c.id}}" checked="{{c.marcada}}">
-<span class="col" style="gap: 2px"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 11px">{{c.id}} · {{c.sub}}</span></span>
+<span class="col" style="gap: 2px"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 12px">{{c.id}} · {{c.sub}}</span></span>
 <span class="selo {{c.seloCls}}">{{c.selo}}</span>
 </label>
 </sc-for>
@@ -104,7 +104,7 @@ textarea.campo{min-height:76px;resize:vertical}
 <div class="tab-contas">
 <span class="h">conta</span><span class="h">papel</span><span class="h opc">marcada por</span><span class="h"></span>
 <sc-for list="{{contas}}" as="c" hint-placeholder-count="3">
-<span class="col" style="gap: 2px; padding: 8px 0"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 11px">{{c.id}}{{c.bm}}</span></span>
+<span class="col" style="gap: 2px; padding: 8px 0"><b>{{c.nome}}</b><span class="mono dim3" style="font-size: 12px">{{c.id}}{{c.bm}}</span></span>
 <span class="selo {{c.papelCls}}">{{c.papel}}</span>
 <span class="dim opc" style="font-size: 12px">{{c.quem}}</span>
 <span>{{c.acaoTxt}}<sc-if value="{{c.podeDesmarcar}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn min" onClick="{{c.desmarcar}}">desmarcar</button></sc-if></span>

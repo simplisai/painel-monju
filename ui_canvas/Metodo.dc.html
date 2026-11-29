@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Método</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.est-lin{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr) auto;gap:12px;align-items:center;font-size:13px}
+.est-bar{position:relative;height:14px;border-radius:4px;background:var(--s3);overflow:hidden}
+.est-bar i{position:absolute;inset:0 auto 0 0;background:var(--tx)}
+.est-bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ac)}
+.funil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.etapa{background:var(--s2);padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--zc);min-width:0}
+.etapa:first-child{border-radius:6px 0 0 6px}.etapa:last-child{border-radius:0 6px 6px 0}
+.etapa .nomes{font-family:var(--f-mo);font-size:12px;color:var(--tx2);overflow-wrap:anywhere}
+.conta-eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-family:var(--f-mo);font-size:13px;color:var(--tx2)}
+.conta-eq b{font-family:var(--f-hd);font-size:22px;color:var(--tx)}
+.lote{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.lote:first-child{border-top:0;padding-top:0}
+.fmt{display:grid;grid-template-columns:minmax(200px,2fr) 90px 120px 110px minmax(150px,1.4fr);gap:10px;align-items:center;font-size:13px;padding:6px 0}
+.fmt.h{font-family:var(--f-mo);font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;padding:0}
+.fmt .v{font-family:var(--f-mo);font-size:12px;white-space:nowrap}
+.fmt .nmf{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cri{display:grid;grid-template-columns:minmax(150px,1.4fr) 130px 80px 64px 120px 90px minmax(110px,1fr);gap:10px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+.cri.h{border-top:0;font-family:var(--f-mo);font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
+.cri .v{font-family:var(--f-mo);font-size:12px;white-space:nowrap;text-align:right}
+.vtag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mo);font-size:12px;white-space:nowrap}
+.vtag::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--zc);flex:none}
+.vtag[data-z="nd"]::before{background:none;border:1px dashed var(--tx3)}
+.pip{display:flex;flex-wrap:wrap;gap:6px}
+.mini{width:27px;height:48px;border-radius:3px;object-fit:cover;background:var(--s3);flex:none}
+.nmc{display:flex;align-items:center;gap:8px;min-width:0}
+.etapa .minis{display:flex;flex-wrap:wrap;gap:4px}
+.etapa .minis img{width:24px;height:42px;border-radius:3px;object-fit:cover;background:var(--s3)}
+@container mj (max-width:700px){
+.lote .rolar > div{min-width:0 !important}
+.fmt.h,.cri.h{display:none}
+.fmt{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.fmt .nmf{grid-column:1 / -1;white-space:normal;overflow-wrap:anywhere;font-weight:600}
+.fmt .lei{grid-column:1 / -1}
+.cri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:10px 0}
+.cri .nmc{grid-column:1 / span 2}
+.cri .v{text-align:left}
+.fmt .v,.cri .v{white-space:normal;overflow-wrap:anywhere}
+.cri > span:last-child{grid-column:1 / -1}
+.fmt [data-l]::before,.cri [data-l]::before{content:attr(data-l);display:flex;align-items:flex-end;min-height:26px;line-height:1.2;font-family:var(--f-mo);font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.est-lin{grid-template-columns:1fr auto}
+.est-lin .est-bar{grid-column:1 / -1;grid-row:2}
+.lote .btn.min{min-width:40px}
+}
+@container mj (max-width:820px){.funil{grid-template-columns:repeat(2,minmax(0,1fr))}.etapa:first-child,.etapa:last-child{border-radius:0}}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="escala">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Main.dc.html">Cockpit</a>
+<a class="nucleo" href="Explorador.dc.html">Explorador</a>
+<a href="Teses.dc.html">Teses</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+<a href="Fronteira.dc.html">Fronteira de escala</a>
+<a href="Mercados.dc.html">Mercados</a>
+<a class="on" aria-current="page" href="Metodo.dc.html">Método</a>
+<a href="Alertas.dc.html">Alertas</a>
+</nav>
+<div class="mj-escopo">{{escopo}}</div>
+</header>
+
+<div class="mj-bar">
+<div class="foco"><span class="lbl">Teto de CPA real</span><span class="chip"><i>fora do BR</i>{{tetoFora}}</span><span class="chip"><i>Brasil</i>{{tetoBr}}</span></div>
+<span class="sp"></span>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Método</h1>
+<p>O método está rodando como combinado? Limite de lance para validar, sem teto e vitalício para escalar, e o fluxo de criativos que sustenta a meta.</p>
+</div>
+<div class="g">
+
+<section class="card c5" aria-label="Gasto por estrutura">
+<div class="card-h"><h2>Gasto por estrutura</h2><p>últimos 7 dias · a marca azul é a divisão do método</p></div>
+<div class="col" style="gap: 12px">
+<sc-for list="{{estrut}}" as="e" hint-placeholder-count="3">
+<div class="est-lin"><span><b>{{e.nome}}</b></span><div class="est-bar" role="img" aria-label="{{e.aria}}"><i style="width: {{e.pct}}%"></i><b style="left: {{e.alvo}}%"></b></div><span class="mono" style="font-size: 12px">{{e.txt}}</span></div>
+</sc-for>
+</div>
+<span class="dim3" style="font-size: 12px">50 / 20 / 30 é a participação que o André observa: hipótese do método, ainda não testada no Monju. Estrutura lida da Meta (tipo de lance e orçamento), sem depender do nome.</span>
+</section>
+
+<section class="card c7" aria-label="Equação da escala">
+<div class="card-h"><h2>Vencedores vivos × necessários</h2><p>{{eq.sub}}</p></div>
+<div class="row" style="gap: 12px 28px; align-items: flex-end">
+<div class="kv"><span class="lbl">Vivos agora</span><span class="num lg">{{eq.vivos}}</span><span class="dim3" style="font-size: 12px">validados no lance, ainda rodando e sem cansar</span></div>
+<div class="kv"><span class="lbl">Necessários hoje</span><span class="num lg">{{eq.nec}}</span><span class="dim3" style="font-size: 12px">{{eq.necSub}}</span></div>
+<div class="kv"><span class="lbl">Testar por semana</span><span class="num lg">{{eq.semana}}</span><span class="dim3" style="font-size: 12px">{{eq.semanaSub}}</span></div>
+</div>
+<div class="conta-eq"><span><b>{{eq.novos}}</b> criativos novos em 7 dias</span><span>×</span><span><b>{{eq.acerto}}</b> de acerto</span><span>×</span><span><b>~1</b> semana de vida</span></div>
+<span class="dim3" style="font-size: 12px">{{eq.nota}}</span>
+</section>
+
+<section class="card c12" aria-label="Funil de criativos">
+<div class="card-h"><h2>Funil de criativos</h2><p>em campanhas de limite de lance · veredito pelas regras da estrategista</p></div>
+<div class="funil">
+<sc-for list="{{funil}}" as="x" hint-placeholder-count="5">
+<div class="etapa" data-z="{{x.z}}"><span class="lbl">{{x.t}}</span><span class="num lg">{{x.n}}</span><div class="minis"><sc-for list="{{x.minis}}" as="m" hint-placeholder-count="3"><img src="{{m.u}}" alt="{{m.t}}" title="{{m.t}}" loading="lazy"></sc-for></div><span class="nomes">{{x.nomes}}</span><span class="dim3" style="font-size: 12px">{{x.d}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="card c12" aria-label="Lotes de limite de lance">
+<div class="card-h"><h2>Lotes de limite de lance</h2><p>lote = LOTE01 ou L01 no nome da campanha · cada campanha é um formato do lote</p></div>
+<sc-for list="{{lotes}}" as="l" hint-placeholder-count="2">
+<div class="lote">
+<div class="row" style="gap: 8px 14px; flex-wrap: wrap">
+<button type="button" class="btn min" onClick="{{l.toggle}}" aria-label="{{l.aria}}">{{l.seta}}</button>
+<b style="font-family: var(--f-hd); font-size: 16px">{{l.nome}}</b>
+<span class="mono dim" style="font-size: 12px">{{l.conta}} · {{l.criativos}} criativos · dia {{l.idade}}</span>
+<span class="selo {{l.portaoCls}}">{{l.portao}}</span>
+<span class="sp"></span>
+<div class="pip"><sc-for list="{{l.contagem}}" as="c" hint-placeholder-count="4"><span class="vtag" data-z="{{c.z}}">{{c.n}} {{c.t}}</span></sc-for></div>
+</div>
+<div class="rolar">
+<div style="min-width: 720px">
+<div class="fmt h"><span>formato (campanha)</span><span>lance</span><span>uso do orçamento</span><span>CPA ger. × lance</span><span>leitura</span></div>
+<sc-for list="{{l.formatos}}" as="m" hint-placeholder-count="2">
+<div class="fmt"><span class="nmf" title="{{m.nome}}">{{m.nome}}</span><span class="v" data-l="lance">{{m.lance}}</span><span class="v" data-l="uso do orçamento">{{m.uso}}</span><span class="v" data-l="CPA ger. × lance">{{m.cpa}}</span><span class="dim lei" style="font-size: 12px">{{m.leitura}}</span></div>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{l.aberto}}" hint-placeholder-val="{{ false }}">
+<div class="rolar">
+<div style="min-width: 820px">
+<div class="cri h"><span>criativo</span><span>veredito</span><span style="text-align: right">gasto</span><span style="text-align: right">vendas</span><span style="text-align: right">CPA real · ger.</span><span style="text-align: right">até o dia 3</span><span>situação</span></div>
+<sc-for list="{{l.cri}}" as="c" hint-placeholder-count="4">
+<div class="cri"><span class="nmc"><sc-if value="{{c.temMini}}" hint-placeholder-val="{{ false }}"><img class="mini" src="{{c.mini}}" alt="" loading="lazy"></sc-if><b>{{c.nome}}</b> <span class="mono dim3" style="font-size: 12px">{{c.camp}}</span></span><span class="vtag" data-z="{{c.z}}">{{c.ver}}</span><span class="v" data-l="gasto">{{c.gasto}}</span><span class="v" data-l="vendas">{{c.vendas}}</span><span class="v" data-l="CPA real · ger.">{{c.cpa}}</span><span class="v" data-l="até o dia 3">{{c.d3}}</span><span class="dim" style="font-size: 12px">{{c.sit}}</span></div>
+</sc-for>
+<sc-if value="{{l.criMais}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn min" style="margin-top: 8px" onClick="{{l.verTodos}}">{{l.criMaisTxt}}</button></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{semLotes}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Nenhuma campanha de limite de lance neste escopo</b>Quando um conjunto com teto de lance rodar, o lote aparece aqui com o veredito de cada criativo.</div></sc-if>
+</section>
+
+<section class="card c6" aria-label="Taxa de acerto por origem">
+<div class="card-h"><h2>Taxa de acerto por origem</h2><p>criativos testados no limite de lance que viraram sinal de vencedor ou validados</p></div>
+<div class="col" style="gap: 14px">
+<sc-for list="{{acerto}}" as="a" hint-placeholder-count="4">
+<div class="col" style="gap: 5px">
+<div class="row" style="justify-content: space-between"><span><b>{{a.nome}}</b></span><span class="mono" style="font-size: 12px">{{a.txt}}</span></div>
+<div class="barra"><i style="width: {{a.pct}}%"></i></div>
+</div>
+</sc-for>
+<sc-if value="{{semAcerto}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Ainda sem criativo testado no limite de lance</b>A taxa aparece quando o primeiro lote der veredito.</div></sc-if>
+</div>
+</section>
+
+<section class="card c6" aria-label="Fila sugerida">
+<div class="card-h"><h2>Fila sugerida</h2><p>vídeos prontos que ainda não rodaram no país do próprio sotaque</p></div>
+<div>
+<sc-for list="{{fila}}" as="q" hint-placeholder-count="4">
+<div class="alerta" style="grid-template-columns: auto minmax(0, 1fr) auto">
+<span class="mono dim3">{{q.n}}</span>
+<span class="col" style="gap: 3px"><span class="row" style="gap: 6px"><a class="ent" href="Ativos.dc.html?cr={{q.cr}}">{{q.cr}}</a><span class="dim3">→</span><span class="tipo">{{q.tipo}}</span><b>{{q.alvo}}</b></span><span class="dim" style="font-size: 13px">{{q.pq}}</span></span>
+<a class="btn min" href="Teses.dc.html?nova={{q.cr}}">virar tese</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. No app: lote_criativos, conjuntos_hoje e financeiro() (Supabase). */
+  dados() {
+    const c = (lote, camp, criativo, veredito, spend, compras, compras_d3, spend_d3, extra) => ({ conta: 'act_6', lote, meta_campaign_id: camp, campanha_nome: camp, criativo, cr: criativo, veredito, spend, compras, compras_d3, spend_d3, idade: 3, teto_real: 16, teto_ger: 20, lance: 17, ativo: true, em_escala: false, cansado: false, tipo: 'AVATAR', ...extra });
+    return {
+      escopo: 'Monju geral · todas as contas Monju · somente leitura', sub: 0.8, teto: { fora: 14.5, br: 16 },
+      contas: { act_6: 'Monju 6' },
+      estrutura: { limite: 420, sem_teto: 980, vitalicio: 0 },
+      criativos: [
+        c('Lote 01', 'BR02-A · 1 POR CONJUNTO', 'CR0030', 'sinal_vencedor', 50.8, 6, 6, 50.8, { em_escala: true }),
+        c('Lote 01', 'BR02-A · 1 POR CONJUNTO', 'CR0023', 'sem_veredito', 9.9, 0, 0, 9.9),
+        c('Lote 01', 'BR02-B · 1 POR CONJUNTO', 'CR0024', 'fraco', 21.4, 0, 0, 21.4, { tipo: 'DUB' }),
+        c('Lote 01', 'BR01 · CBO · CONSOLIDADO', 'CR0025', 'validado', 31.2, 2, 1, 12, { lance: 16, tipo: 'DUB' }),
+        c('Lote 01', 'BR01 · CBO · CONSOLIDADO', 'CR0027', 'acima_teto', 44.0, 1, 1, 30, { lance: 16 })],
+      formatos: { 'BR02-A · 1 POR CONJUNTO': { lance: [17, 17], orc: 500, gasto: 61, cpaGer: 10.1, dias: 3 }, 'BR02-B · 1 POR CONJUNTO': { lance: [17, 17], orc: 400, gasto: 21, cpaGer: null }, 'BR01 · CBO · CONSOLIDADO': { lance: [16, 16], orc: 250, gasto: 75, cpaGer: 25, dias: 3 } },
+      metaDia: { trafego: 1450, fonte: 'rampa da sua carteira' }, gastoVencedor: { v: 126, fonte: 'referência da estrategista (US$ 95 a 157 por dia)' },
+      novos7: 34, fila: [['CR0009', 'DUB', 'rodar na Colômbia', 'Dublagem ES-CO pronta e nenhum anúncio no país do sotaque.']],
+    };
+  }
+  f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
+  renderVals() {
+    const S = this.state || {}, f = this.f.bind(this), D = this.dados(), tema = S.tema || this.props.tema || 'escuro', sub = D.sub || 0.8;
+    const V = { sinal_vencedor: ['sinal de vencedor', '15'], validado: ['validado', '15'], acima_teto: ['acima do teto', '0'], fraco: ['fraco', 'p'], sem_veredito: ['sem veredito', 'nd'] };
+    const cri = D.criativos || [];
+
+    /* Gasto por estrutura (7 dias) contra a divisão do método */
+    const E = D.estrutura || {}, totE = (E.limite || 0) + (E.sem_teto || 0) + (E.vitalicio || 0);
+    const estrut = [['limite', 'Limite de lance', 50], ['sem_teto', 'Sem teto (Advantage+)', 20], ['vitalicio', 'Vitalício com lance', 30]].map(([k, nome, alvo]) => {
+      const pct = totE ? (E[k] || 0) / totE * 100 : 0;
+      return { nome, pct, alvo, txt: 'US$ ' + f(E[k] || 0, 0) + ' · ' + f(pct, 0) + '%', aria: nome + ': ' + f(pct, 0) + '% do gasto, método sugere ' + alvo + '%' };
+    });
+
+    /* Funil */
+    const vivosL = cri.filter((c) => (c.veredito === 'sinal_vencedor' || c.veredito === 'validado') && (c.ativo || c.em_escala) && !c.cansado);
+    const crsUnicos = (l) => [...new Set(l.map((c) => c.criativo))];
+    const novos = cri.filter((c) => c.idade == null || c.idade <= 7);
+    const comVer = cri.filter((c) => c.veredito !== 'sem_veredito');
+    const valid = cri.filter((c) => c.veredito === 'sinal_vencedor' || c.veredito === 'validado');
+    const esc = cri.filter((c) => c.em_escala), cans = cri.filter((c) => c.cansado);
+    const nomes = (l) => { const u = crsUnicos(l); return u.slice(0, 8).join(' ') + (u.length > 8 ? ' +' + (u.length - 8) : ''); };
+    const funil = [
+      ['Entraram (7 dias)', novos, 'nd', 'lançados ou ainda sem gasto'],
+      ['Com veredito', comVer, '10', 'saíram do "sem veredito"'],
+      ['Validados', valid, '15', 'venderam dentro do teto'],
+      ['Em escala', esc, '15', 'rodando em sem teto ou vitalício'],
+      ['Cansados', cans, 'p', 'CPA real de 7 dias acima do teto'],
+    ].map(([t, l, z, d]) => { const vistos = new Set(), minis = []; for (const c of l) { if (c.mini && !vistos.has(c.criativo) && minis.length < 8) { vistos.add(c.criativo); minis.push({ u: c.mini, t: c.criativo }); } } return { t, n: crsUnicos(l).length, nomes: nomes(l) || '—', z, d, minis }; });
+
+    /* Equação da escala */
+    const testados = cri.filter((c) => c.idade != null && c.idade >= 3), acertos = testados.filter((c) => c.veredito === 'sinal_vencedor' || c.veredito === 'validado');
+    const tx = testados.length ? crsUnicos(acertos).length / crsUnicos(testados).length : null;
+    const gv = D.gastoVencedor, md = D.metaDia;
+    const nec = md && gv && gv.v ? Math.ceil(md.trafego / gv.v) : null;
+    const vivos = crsUnicos(vivosL).length;
+    const semana = nec != null && tx ? Math.ceil(Math.max(0, nec - vivos) / tx) : null;
+    const eq = {
+      sub: 'tráfego por dia = vencedores vivos × gasto que cada um sustenta',
+      vivos, nec: nec == null ? '—' : nec, necSub: md ? 'US$ ' + f(md.trafego, 0) + '/dia (' + md.fonte + ') ÷ US$ ' + f(gv.v, 0) + ' por vencedor' : 'sem meta de tráfego',
+      semana: semana == null ? '—' : semana, semanaSub: semana == null ? 'precisa de taxa de acerto' : 'para repor ' + Math.max(0, nec - vivos) + ' vencedores com ' + f(tx * 100, 0) + '% de acerto',
+      novos: D.novos7 != null ? D.novos7 : crsUnicos(novos).length, acerto: tx == null ? '—' : f(tx * 100, 0) + '%',
+      nota: 'Gasto por vencedor: ' + (gv ? gv.fonte : '—') + '. Acerto: criativos com 3 dias ou mais de vida que viraram sinal de vencedor ou validados (referência da estrategista: ~9%).',
+    };
+
+    /* Lotes */
+    const abertos = S.lotes || {};
+    const porLote = new Map();
+    for (const c of cri) { const k = c.conta + '|' + c.lote; if (!porLote.has(k)) porLote.set(k, []); porLote.get(k).push(c); }
+    const lotes = [...porLote.entries()].map(([k, l]) => {
+      const total = crsUnicos(l).length, ver = crsUnicos(l.filter((c) => c.veredito !== 'sem_veredito')).length;
+      const idade = Math.max(0, ...l.map((c) => c.idade || 0));
+      const passou = ver * 3 >= total;
+      const portao = idade <= 8 ? (passou ? 'portão cumprido · ' + ver + ' de ' + total + ' com veredito' : 'dia ' + idade + ' de 8 · ' + ver + ' de ' + total + ' com veredito (precisa de 1/3)') : passou ? 'portão cumprido' : 'portão falhou: menos de 1/3 com veredito em 8 dias';
+      /* cada criativo conta uma vez, pelo melhor veredito entre os formatos do lote */
+      const ordem = ['sinal_vencedor', 'validado', 'acima_teto', 'fraco', 'sem_veredito'], melhor = {};
+      for (const c of l) { const a = melhor[c.criativo]; if (a == null || ordem.indexOf(c.veredito) < ordem.indexOf(a)) melhor[c.criativo] = c.veredito; }
+      const cont = ordem.map((key) => ({ t: V[key][0], z: V[key][1], n: Object.values(melhor).filter((v) => v === key).length })).filter((x) => x.n > 0);
+      const camps = [...new Set(l.map((c) => c.campanha_nome))];
+      const formatos = camps.map((nome) => {
+        const m = (D.formatos || {})[nome] || {};
+        const lance = m.lance ? (m.lance[0] === m.lance[1] ? 'B' + f(m.lance[0], 0) : 'B' + f(m.lance[0], 0) + '–' + f(m.lance[1], 0)) : '—';
+        const uso = m.orc ? m.gasto / m.orc : null;
+        const segura = m.cpaGer != null && m.lance ? m.cpaGer <= m.lance[1] : null;
+        const leitura = uso == null ? 'sem histórico de gasto' : (m.dias || 0) < 2 ? 'pouco histórico: espere 2 dias no lance' : uso >= 0.8 ? 'o orçamento limita: dá para subir o degrau' : uso < 0.5 ? 'o lance limita: subir orçamento não adianta' : 'entre os dois';
+        return { nome, lance, uso: uso == null ? '—' : f(uso * 100, 0) + '% de US$ ' + f(m.orc, 0), cpa: m.cpaGer == null ? 'sem venda' : f(m.cpaGer) + (segura ? ' ≤ lance' : ' > lance'), leitura };
+      });
+      const criL = l.slice().sort((a, b) => b.spend - a.spend).map((c) => {
+        const [ver, z] = V[c.veredito] || ['—', 'nd'];
+        const sit = [c.ativo ? '' : 'pausado', c.em_escala ? 'em escala' : '', c.cansado ? 'cansado' : '', c.lance != null ? 'B' + f(c.lance, 0) : ''].filter(Boolean).join(' · ');
+        return { nome: c.criativo, camp: (c.campanha_nome || '').slice(0, 14), ver, z, mini: c.mini || '', temMini: !!c.mini, gasto: f(c.spend, 2), vendas: f(c.compras / sub, 1),
+          cpa: c.compras > 0 ? f(c.spend * sub / c.compras) + ' · ' + f(c.spend / c.compras) : '—', d3: c.compras_d3 + ' compras', sit };
+      });
+      return { nome: l[0].lote, conta: (D.contas || {})[l[0].conta] || l[0].conta, criativos: total, idade, portao, portaoCls: idade <= 8 && !passou ? 'est' : passou ? '' : 'semativo',
+        contagem: cont, formatos, aberto: !!abertos[k], seta: abertos[k] ? '▾' : '▸', aria: (abertos[k] ? 'fechar ' : 'abrir ') + l[0].lote, toggle: () => this.setState({ lotes: { ...abertos, [k]: !abertos[k] } }),
+        cri: (S.todos || {})[k] ? criL : criL.slice(0, 12), criMais: !(S.todos || {})[k] && criL.length > 12, criMaisTxt: 'mostrar todos os ' + criL.length,
+        verTodos: () => this.setState({ todos: { ...(S.todos || {}), [k]: true } }) };
+    }).sort((a, b) => a.idade - b.idade);
+
+    /* Acerto por origem (tipo do ativo) */
+    const tipos = [['DUB', 'Dublagem'], ['AVATAR', 'Avatar trocado'], ['ORIGINAL', 'Original'], ['RECAST', 'Recast'], [null, 'Outros']];
+    const acerto = tipos.map(([t, nome]) => {
+      const l = testados.filter((c) => (t ? c.tipo === t : !['DUB', 'AVATAR', 'ORIGINAL', 'RECAST'].includes(c.tipo)));
+      const n = crsUnicos(l).length, v = crsUnicos(l.filter((c) => c.veredito === 'sinal_vencedor' || c.veredito === 'validado')).length;
+      return { nome, n, txt: v + ' de ' + n + (n ? ' · ' + f(v / n * 100, 0) + '%' : '') + (n && n < 5 ? ' · amostra pequena' : ''), pct: n ? v / n * 100 : 0 };
+    }).filter((a) => a.n > 0);
+
+    return {
+      tema, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      escopo: D.escopo, tetoFora: f(D.teto.fora) + ' · ger. ' + f(D.teto.fora / sub), tetoBr: f(D.teto.br) + ' · ger. ' + f(D.teto.br / sub),
+      estrut, funil, eq, lotes, semLotes: lotes.length === 0, acerto, semAcerto: acerto.length === 0,
+      fila: (D.fila || []).map((q, i) => ({ n: (i + 1) + '.', cr: q[0], tipo: q[1], alvo: q[2], pq: q[3] })),
+    };
+  }
+}
+</script>
+</body>
+</html>

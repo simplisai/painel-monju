@@ -29,6 +29,7 @@ CONTAS = {
     "act_1797648228154865": "Monju - Externo (operação, leitura e escrita — este script só lê)",
     "act_5771998239692036": "Monju 4 (benchmark, somente leitura)",
     "act_1453023023520818": "Lucas - Pessoal (benchmark, somente leitura)",
+    "act_1843832756841638": "Monju 6 (Brasil, limite de lance; leitura e escrita desde 27/11/2026 — este script só lê)",
 }
 
 
