@@ -6,6 +6,12 @@
   command = "sh scripts/gerar-config.sh"
   publish = "."
 
+# A URL do projeto e a chave publicável são públicas por definição (o acesso é controlado por
+# login + RLS) e aparecem no app/config.js gerado. Sem isso o scanner de segredos do Netlify
+# derruba o build. A chave secreta continua bloqueada pelo próprio gerar-config.sh.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY"
+
 # Entrada: a raiz abre o app.
 [[redirects]]
   from = "/"
