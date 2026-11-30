@@ -1,6 +1,6 @@
 /* Monju · Painel estratégico — sistema visual compartilhado
    Tema escuro é o principal; claro via [data-tema="claro"].
-   Zonas de CPA real: 15 (<14,50) · 10 (14,50–18,50) · 0 (18,50–20,40) · p (>20,40). */
+   Zonas de CPA real (padrão, a carteira pode mudar): 15 (<16) · 10 (16–18,50) · 0 (18,50–20,40) · p (>20,40). */
 .mj{
   --bg:#0B0E11;--s1:#11151A;--s2:#171C23;--s3:#1F2630;--line:#252D38;--line2:#3A4656;
   --tx:#E9EDF2;--tx2:#A9B3C1;--tx3:#8590A0;--ac:#8FB4FF;--ink:#0B0E11;

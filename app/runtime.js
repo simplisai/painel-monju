@@ -80,9 +80,9 @@ function build(node, scope, out) {
 }
 
 // Faixas de comissão da carteira em uso. Os mocks trazem 14,50 / 18,50 / 20,40 e a escala
-// até 24 escritos no código; aqui eles passam a vir deste objeto (padrão = regra original).
+// até 24 escritos no código; aqui eles passam a vir deste objeto (padrão = regra vigente desde 29/11/2026: 16 / 18,50).
 export const F = {};
-export function definirFaixas({ f1 = 14.5, f2 = 18.5, eq = 20.4, p1 = 0.15, p2 = 0.1, p3 = 0 } = {}) {
+export function definirFaixas({ f1 = 16, f2 = 18.5, eq = 20.4, p1 = 0.15, p2 = 0.1, p3 = 0 } = {}) {
   const max = Math.max(24, Math.ceil(eq * 1.15));
   const pc = (v) => Math.round((v / max) * 1000) / 10;
   const br = (v) => v.toFixed(2).replace('.', ',');
@@ -92,6 +92,20 @@ export function definirFaixas({ f1 = 14.5, f2 = 18.5, eq = 20.4, p1 = 0.15, p2 =
     w15: f1, w10: Math.max(0.01, f2 - f1), w0: Math.max(0.01, eq - f2), wp: Math.max(0.01, max - eq),
     p15: pc(f1), p10: pc(f2), peq: pc(eq),
     f15T: br(f1), f10T: br(f2), eqT: br(eq),
+    // degrau: quanto a comissão por venda cai ao cruzar o limite da primeira faixa
+    degV: br((eq - f1) * (p1 - p2)), degP: p1 ? Math.round((p1 - p2) / p1 * 100) : 0,
+    // gráfico do degrau (Main): escala x de 6 a 22 (20 px por dólar), y = 125 − comissão × 50
+    ...(() => {
+      const X = (v) => Math.round((20 + (Math.min(22, Math.max(6, v)) - 6) * 20) * 10) / 10;
+      const Y = (c) => Math.round((125 - c * 50) * 10) / 10;
+      const x1 = X(f1), x2 = X(f2), xe = X(eq), y1 = Y((eq - f1) * p1), y2 = Y((eq - f1) * p2);
+      return {
+        gx1: x1, gx2: x2, gw15: x1 - 20, gx10: x1 + 2, gw10: Math.max(0, x2 - x1 - 2), gx0: x2 + 2, gw0: Math.max(0, xe - x2 - 2), gxp: xe + 2, gwp: Math.max(0, 340 - xe - 2),
+        gLinha: `M20 ${Y((eq - 6) * p1)}L${x1} ${y1}L${x1} ${y2}L${x2} ${Y((eq - f2) * p2)}L${x2} 125L340 125`,
+        gy1: y1, gy2: y2, gtx1: x1 - 6, gty1: Math.round(y1 - 8.8), gtx2: x1 + 8, gty2: Math.round(y2 - 3.5),
+        gt1: `${br(f1 - 0.01)} → ${br((eq - f1 + 0.01) * p1)}`, gt2: `${br(f1 + 0.01)} → ${br((eq - f1 - 0.01) * p2)}`,
+      };
+    })(),
     t1: `${pct(p1)} de comissão`, t1c: pct(p1), t2: pct(p2), t3: pct(p3),
     // Mercados: faixas do quadrante (de cima para baixo, em % da altura)
     qp: pc(max - eq) , q0t: pc(max - eq), q0h: pc(eq - f2), q10t: pc(max - f2), q10h: pc(f2 - f1), q15t: pc(max - f1), q15h: pc(f1),
@@ -108,6 +122,18 @@ function faixasDinamicas(txt) {
     .replace(/c \/ 24 \* 100/g, 'c / __F.max * 100').replace(/\/ 24 \* 100/g, '/ __F.max * 100')
     .replace('c < __F.f15 ? 0.15 : c <= __F.f10 ? 0.1 : 0', 'c < __F.f15 ? __F.p1 : c <= __F.f10 ? __F.p2 : __F.p3')
     .replace('(-neg + pos) * 0.15', '(-neg + pos) * __F.p1');
+  html = html.replace('<b>US$ 0,30 por venda</b> de uma vez (−34%)', '<b>US$ {{__F.degV}} por venda</b> de uma vez (−{{__F.degP}}%)');
+  html = html
+    .replace('<rect class="zona" data-z="15" x="20" y="8" width="170" height="117">', '<rect class="zona" data-z="15" x="20" y="8" width="{{__F.gw15}}" height="117">')
+    .replace('<rect class="zona" data-z="10" x="192" y="8" width="78" height="117">', '<rect class="zona" data-z="10" x="{{__F.gx10}}" y="8" width="{{__F.gw10}}" height="117">')
+    .replace('<rect class="zona" data-z="0" x="272" y="8" width="36" height="117">', '<rect class="zona" data-z="0" x="{{__F.gx0}}" y="8" width="{{__F.gw0}}" height="117">')
+    .replace('<rect class="zona" data-z="p" x="310" y="8" width="30" height="117">', '<rect class="zona" data-z="p" x="{{__F.gxp}}" y="8" width="{{__F.gwp}}" height="117">')
+    .replace('<path class="ln" d="M20 17L190 80.8L190 95.5L270 115.5L270 125L340 125">', '<path class="ln" d="{{__F.gLinha}}">')
+    .replace('<circle class="pt" cx="190" cy="80.8" r="4">', '<circle class="pt" cx="{{__F.gx1}}" cy="{{__F.gy1}}" r="4">')
+    .replace('<circle class="pt" cx="190" cy="95.5" r="4">', '<circle class="pt" cx="{{__F.gx1}}" cy="{{__F.gy2}}" r="4">')
+    .replace('<text class="tx" x="184" y="72" text-anchor="end">14,49 → 0,89</text>', '<text class="tx" x="{{__F.gtx1}}" y="{{__F.gty1}}" text-anchor="end">{{__F.gt1}}</text>')
+    .replace('<text class="tx" x="198" y="92">14,51 → 0,59</text>', '<text class="tx" x="{{__F.gtx2}}" y="{{__F.gty2}}">{{__F.gt2}}</text>')
+    .replace('<text x="190" y="140" text-anchor="middle">14,50</text><text x="270" y="140" text-anchor="middle">18,50</text>', '<text x="{{__F.gx1}}" y="140" text-anchor="middle">{{__F.f15T}}</text><text x="{{__F.gx2}}" y="140" text-anchor="middle">{{__F.f10T}}</text>');
   // régua de faixas
   html = html
     .replace(/data-z="15" style="flex: 14\.5">15% de comissão</g, 'data-z="15" style="flex: {{__F.w15}}">{{__F.t1}}<')

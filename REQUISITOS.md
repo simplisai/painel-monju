@@ -53,17 +53,17 @@ Lucro por venda = 20,40 − CPA real.
 
 **Renovações ficam fora** do faturamento, da meta e da comissão. O foco é a venda nova (primeira cobrança do plano anual). A renovação pode virar métrica futura, separada.
 
-### 2.2 Faixas de comissão (confirmado)
+### 2.2 Faixas de comissão (atualizado em 29/11/2026; antes o limite da primeira faixa era 14,50)
 
 As faixas são medidas pelo **CPA real** (já descontados os 20% de subatribuição).
 
 | CPA real | CPA gerenciador equivalente | Comissão sobre o lucro líquido | Lucro por venda |
 |---|---|---|---|
-| abaixo de US$ 14,50 | abaixo de US$ 18,13 | **15%** | acima de US$ 5,90 |
-| US$ 14,50 a 18,50 | US$ 18,13 a 23,13 | **10%** | US$ 1,90 a 5,90 |
+| abaixo de US$ 16 | abaixo de US$ 20 | **15%** | acima de US$ 4,40 |
+| US$ 16 a 18,50 | US$ 20 a 23,13 | **10%** | US$ 1,90 a 4,40 |
 | acima de US$ 18,50 | acima de US$ 23,13 | **0%** | abaixo de US$ 1,90 |
 
-Comissão por venda: com CPA real de US$ 8,50 → 15% × 11,90 = US$ 1,79; com US$ 14,50 → 10% × 5,90 = US$ 0,59.
+Comissão por venda: com CPA real de US$ 8,50 → 15% × 11,90 = US$ 1,79; com US$ 16 → 10% × 4,40 = US$ 0,44.
 
 Observação: entre CPA real de US$ 18,50 e 20,40 a operação ainda dá lucro, mas a comissão é zero.
 

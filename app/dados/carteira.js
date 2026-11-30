@@ -46,7 +46,7 @@ export default {
         id, nome: NOMES[id] || id, sub: id === 'act_1797648228154865' ? 'operação externa' : 'Monju', on: !!marc[id], excluir: (marc[id]?.excluir_paises || []).join(', '),
       })),
       faixas: {
-        f1_ate: cart ? +cart.f1_ate : 14.5, f1_pct: pctOuPadrao(cart?.f1_pct, 15),
+        f1_ate: cart ? +cart.f1_ate : 16, f1_pct: pctOuPadrao(cart?.f1_pct, 15),
         f2_ate: cart ? +cart.f2_ate : 18.5, f2_pct: pctOuPadrao(cart?.f2_pct, 10), f3_pct: pctOuPadrao(cart?.f3_pct, 0),
       },
       meta: { meta_mes: cart?.meta_mes == null ? '' : +cart.meta_mes, meta_inicio: cart?.meta_inicio || '', rampa_dias: cart?.rampa_dias ?? '', cpa_meta: cart?.cpa_meta == null ? '' : +cart.cpa_meta },

@@ -38,7 +38,7 @@ conversões reais   = conversões gerenciador × 1,25
 CPA real           = CPA gerenciador × 0,80
 receita líquida    = conversões reais × US$ 20,40   (US$ 24 − 15% Apple)
 lucro              = receita líquida − spend
-faixa              = CPA real blended < 14,50 → 15% | 14,50–18,50 → 10% | > 18,50 → 0%
+faixa              = CPA real blended < 16 → 15% | 16–18,50 → 10% | > 18,50 → 0%   (desde 29/11/2026)
 comissão           = lucro × faixa
 ```
 
@@ -59,7 +59,7 @@ comissão           = lucro × faixa
 | **Termômetro blended** | CPA real blended do período de apuração com as zonas 15% / 10% / 0% / prejuízo (> 20,40) e o CPA maduro projetado | Não calcula blended com correção nem maturação |
 | **Orçamento de CPA** | "Você pode gastar até US$ X em testes com CPA ruim e continuar na faixa 15%" | Conceito inexistente no Gerenciador |
 | **Decomposição do CPA** | Por que o CPA de hoje mudou contra 7d: quanto veio do **CPM** (leilão), do **CTR único** (criativo), de **clique → instalação** (loja) e de **instalação → assinatura** (paywall/onboarding) | O Gerenciador mostra as métricas soltas, não a contribuição de cada uma |
-| Degrau de comissão | Quanto a comissão cai se o blended passar de 14,50 (ex.: em 14,49 você ganha ~US$ 0,89 por venda; em 14,51, ~US$ 0,59) | — |
+| Degrau de comissão | Quanto a comissão cai se o blended passar de 16 (ex.: em 15,99 você ganha ~US$ 0,66 por venda; em 16,01, ~US$ 0,44) | — |
 
 **Lógica da decomposição:** CPA = CPM ÷ (1000 × CTR único × taxa clique→instalação × taxa instalação→assinatura). Compara o log de cada termo contra 7d e atribui a variação do CPA a cada um.
 

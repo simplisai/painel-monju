@@ -150,7 +150,7 @@ As seções reaproveitam os cards e os cálculos das telas de origem (`app/secoe
 | `conjuntos_hoje` (view) | Último snapshot de cada conjunto: estrutura (`limite`, `sem_teto`, `vitalicio`), lance atual e desde quando, orçamento, gasto médio de 3 dias, gasto previsto e uso do orçamento. |
 | `lote_criativos` (view) | Veredito de cada criativo nas campanhas de limite de lance (regras da `estrategista-monju`): `sinal_vencedor`, `validado`, `acima_teto`, `fraco`, `sem_veredito`, mais `em_escala` e `cansado`. O lote vem de `LOTE01` ou `L01` no nome da campanha. |
 | `ciclos_apple` | Ciclos fiscais da Apple com a data estimada de pagamento. |
-| `regras.teto_cpa` / `teto_cpa_br` | Teto de CPA real do gestor: 14,50 fora do Brasil e 16 no Brasil. |
+| `regras.teto_cpa` / `teto_cpa_br` | Teto de CPA real do gestor: 16 dentro e fora do Brasil (desde 29/11/2026; antes 14,50 fora do Brasil). |
 
 O sync passou a gravar o valor do lance, o orçamento vitalício, a data final, o lance e o orçamento da campanha (`snapshots_conjunto`), o fuso de cada conta (`contas.fuso`) e os anúncios ativos que ainda não entregaram. O histórico de lance começa em 29/11/2026: a Meta não guarda o anterior.
 
@@ -164,13 +164,13 @@ Gravadas na tabela `regras` em 26/11/2026:
 |---|---|
 | Faturamento mensal (ritmo cheio) | US$ 200.000 |
 | Ticket médio | US$ 24 |
-| CPA real máximo | US$ 14,50 |
+| CPA real máximo | US$ 16 |
 | Vendas/dia no ritmo cheio | 6.666,67 ÷ 24 ≈ 278 |
-| Tráfego/dia no ritmo cheio | 278 × 14,50 ≈ US$ 4.028 |
+| Tráfego/dia no ritmo cheio | 278 × 16 ≈ US$ 4.448 |
 
 Crescimento progressivo: o faturamento diário sobe em linha reta de 26/11/2026 até o ritmo cheio em 60 dias (24/01/2027). A partir daí, cada mês fecha US$ 200 mil. Pela rampa, novembro pede ~US$ 1,7 mil, dezembro ~US$ 70 mil e janeiro ~US$ 170 mil. O Cockpit mostra a meta do mês e a de hoje (vendas e tráfego). Para mudar a rampa, altere `meta_inicio`, `rampa_dias`, `meta_mes` ou `cpa_meta` em `regras`.
 
-CPA real máximo de US$ 14,50, definido pelo gestor em 26/11/2026 (antes era US$ 15). É o limite da faixa de 15%: a regra paga 15% só **abaixo** de 14,50; exatamente em 14,50 a faixa é 10%.
+Faixas de comissão desde 29/11/2026, pelo CPA real misturado do ciclo: **abaixo de 16 → 15%**, **16 a 18,50 → 10%**, **acima de 18,50 → 0%** (antes: 14,50 / 18,50). O CPA real máximo da meta é o limite da faixa de 15%: 16. Exatamente em 16 a faixa já é 10%. As faixas ficam em `carteiras` (tela Minha carteira) e em `regras`; as telas leem de lá e redesenham réguas, cores e o gráfico do degrau.
 
 ## Mapa de eventos da Meta
 
@@ -191,7 +191,7 @@ O painel só grava em `teses`, `ativos` e `regras`, com usuário logado. Cada gr
 - CPA maduro projetado (curva de atraso das conversões): por enquanto só o selo "maturando" em 24h e 48h.
 - Meia-vida dos vencedores e reposição semanal: dependem de vencedores (≥ 100 compras).
 - Fronteira: vira curva com 14 dias, 3 níveis de orçamento e 30 compras por conjunto.
-- As constantes dentro dos mocks (14,50 / 18,50 / 0,80 / 24) seguem fixas no código das telas. Mudar `regras` afeta os adaptadores, não esses números.
+- Os limites 14,50 / 18,50 / 20,40 escritos nos mocks das telas são trocados em memória pelas faixas da carteira (`app/runtime.js`, `faixasDinamicas`). As outras constantes dos mocks (0,80 / 24) seguem fixas.
 - Contas de benchmark e radar multi-conta: fora desta versão. O banco tem dados antigos de Monju 4 e Lucas - Pessoal, que o painel ignora.
 - Forma da rampa: hoje linear. Ajustar quando o plano de crescimento estiver definido.
 - Publicação fora do Mac: arquivos prontos (ver Publicar online); faltam o repositório, o site no Netlify e a tela de definir senha para convites.

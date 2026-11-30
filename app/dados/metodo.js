@@ -102,7 +102,7 @@ export default {
 
     return {
       __estado: 'escala',
-      sub: R.subatrib, teto: { fora: +reg.teto_cpa || 14.5, br: +reg.teto_cpa_br || 16 },
+      sub: R.subatrib, teto: { fora: +reg.teto_cpa || 16, br: +reg.teto_cpa_br || 16 },
       contas: Object.fromEntries(contas.map((c) => [c.act_id, c.nome])),
       estrutura, criativos: cri, formatos, metaDia, gastoVencedor, fila: fila.slice(0, 6),
     };
