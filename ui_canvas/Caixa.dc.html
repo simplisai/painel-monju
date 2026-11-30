@@ -13,50 +13,78 @@
 <style>
 body{margin:0}
 .pos{color:var(--z15)}
-.placar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-.pl{background:var(--s2);padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--zc);min-width:0}
-.pl{cursor:pointer;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
-.pl:hover{background:var(--s3)}
-.pl.on{background:var(--s3);box-shadow:inset 0 0 0 1px var(--line2)}
-.pl:first-child{border-radius:6px 0 0 6px}.pl:last-child{border-radius:0 6px 6px 0}
-.pl .foco-l{color:var(--ac)}
-.pl .op{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
-.pl .det{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--f-mo);font-size:12px;color:var(--tx2)}
-.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px}
-.arv{min-width:860px;display:flex;flex-direction:column}
-.arv-l{display:grid;grid-template-columns:minmax(220px,2.6fr) minmax(110px,1fr) minmax(120px,1fr) 84px 70px 112px 92px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
-.arv-l.h{border-top:0;padding-top:0;font-family:var(--f-mo);font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em}
-.arv-l .v{font-family:var(--f-mo);font-size:12px;text-align:right;white-space:nowrap}
+/* Resumo: números grandes, rótulo curto */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.kp{background:var(--s2);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kp:first-child{border-radius:6px 0 0 6px;background:color-mix(in oklab,var(--ac) 9%,var(--s2))}.kp:last-child{border-radius:0 6px 6px 0}
+.kp .num{white-space:nowrap}
+.kp .sub{font-family:var(--f-mo);font-size:12px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:2px 10px}
+/* Tabelas de demonstrativo (grade plana: uma célula por item) */
+.dre,.fd{display:grid;font-family:var(--f-mo);font-size:13px;font-variant-numeric:tabular-nums}
+.dre .c,.fd .c{padding:7px 10px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+.dre .c.l,.fd .c.l{text-align:left;font-family:var(--f-tx);color:var(--tx2);position:sticky;left:0;background:var(--s1);z-index:1}
+.dre .hd,.fd .hd{border-top:0;color:var(--tx3);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-bottom:9px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dre .hd.l,.fd .hd.l{align-items:flex-start}
+.dre .hd small,.fd .hd small{text-transform:none;letter-spacing:0;font-size:11px;color:var(--tx3);font-weight:400}
+.dre button.hd{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:11px;cursor:pointer;color:var(--tx3)}
+.dre button.hd:hover{color:var(--tx)}
+.dre button.hd.on{color:var(--tx);border-bottom-color:var(--ac)}
+.dre .c.sel{background:color-mix(in oklab,var(--ac) 6%,transparent)}
+.dre .c.prev{color:var(--tx2);font-style:italic}
+.dre .tot,.fd .tot{font-weight:700;color:var(--tx)}
+.dre .c.l.tot,.fd .c.l.tot{color:var(--tx)}
+.dre .c.l.ded{padding-left:22px}
+.dre .grp{border-top:1px solid var(--line2);padding-top:14px;color:var(--tx3);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.dre .c.l.grp{color:var(--tx3)}
+.dre .forte{font-size:15px}
+.dre .c.pos,.fd .c.pos{color:var(--z15)}.dre .c.neg,.fd .c.neg{color:var(--zp)}
+.dre .c.opt{border-top:1px solid var(--line2);font-weight:700}
+.dre .com{background:color-mix(in oklab,var(--ac) 8%,transparent)}
+.dre .c.l.com{background:color-mix(in oklab,var(--ac) 8%,var(--s1))}
+.fd .c.l{color:var(--tx)}
+.fd .c.ttl{background:var(--s2)}.fd .c.l.ttl{background:var(--s2)}
+.fd .fds{color:var(--tx3)}
+/* Árvore conta → anúncio */
+.arv{min-width:1240px;display:flex;flex-direction:column}
+.arv-l{display:grid;grid-template-columns:minmax(230px,2.6fr) 84px 58px 56px 112px 56px 56px 70px 88px 86px 64px 56px 92px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.arv-l.h{border-top:0;padding-top:0;font-family:var(--f-mo);font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;align-items:end}
+.arv-l.h span:not(:first-child){text-align:right}
+.arv-l.tt{background:var(--s2);border-radius:6px;padding:8px 12px;margin:0 -12px;border-top:0}
+.arv-l.tt .nm b{font-weight:700}
+.zq{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--zc);margin-right:6px;vertical-align:middle}
+.zq[data-z="nd"]{background:none;border:1px dashed var(--tx3)}
+.arv-l .v{font-family:var(--f-mo);font-size:12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .arv-l .nm{display:flex;align-items:center;gap:8px;min-width:0}
-.arv-l .nm b,.arv-l .nm span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arv-l[data-n="0"]{font-weight:600}
-.arv-l[data-n="0"] .nm b{font-family:var(--f-hd);font-size:14px}
+.arv-l .nm .tx{display:flex;flex-direction:column;min-width:0;gap:1px}
+.arv-l .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.arv-l .nm .est{font-family:var(--f-mo);font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arv-l[data-n="0"] .nm b{font-family:var(--f-hd);font-size:14px;font-weight:600}
+.arv-l[data-n="0"] .v{font-weight:700}
 .abre{border:1px solid var(--line2);background:var(--s2);color:var(--tx2);width:22px;height:22px;border-radius:5px;flex:none;font-family:var(--f-mo);font-size:11px;line-height:1;padding:0}
 .abre:hover{color:var(--tx);border-color:var(--tx2)}
 .abre.folha{visibility:hidden}
 .mini{width:27px;height:48px;border-radius:3px;object-fit:cover;flex:none;background:var(--s3)}
-.est{font-family:var(--f-mo);font-size:11px;color:var(--tx2);white-space:nowrap}
-.fech{display:grid;gap:2px;font-family:var(--f-mo);font-size:12px}
-.fech .c{padding:7px 8px;background:var(--s2);text-align:right;white-space:nowrap}
-.fech .c.l{text-align:left;font-family:var(--f-in, inherit);font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.fech .c.h{background:none;color:var(--tx3);font-size:11px}
-.fech .c.tot{background:var(--s3);font-weight:700}
-.fech .c.cart{background:color-mix(in oklab,var(--ac) 10%,var(--s2))}
+@container mj (max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kp:first-child,.kp:last-child{border-radius:0}}
 @container mj (max-width:700px){
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kp{padding:12px}
+.kp .num.lg{font-size:24px}
+.kp:first-child .num.lg{font-size:34px}
+.dre{--lw:138px;--cw:92px}
+.dre .c{padding:7px 8px}
+.kp:first-child{grid-column:1 / -1}
 .arv{min-width:0}
 .arv-l.h{display:none}
 .arv-l{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:12px 0}
 .arv-l .nm{grid-column:1 / -1}
-.arv-l .v,.arv-l .est{text-align:left;white-space:normal;overflow-wrap:anywhere}
-.arv-l [data-l]::before{content:attr(data-l);display:flex;align-items:flex-end;min-height:26px;line-height:1.2;font-family:var(--f-mo);font-size:11px;font-weight:400;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.arv-l .v{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.arv-l [data-l]::before{content:attr(data-l);display:block;font-family:var(--f-mo);font-size:11px;font-weight:400;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .arv-l[data-n="1"],.arv-l[data-n="2"],.arv-l[data-n="3"]{padding-left:12px;border-left:2px solid var(--line)}
 .arv-l .nm{padding-left:0 !important}
-.arv-l .o-luc{order:1}.arv-l [data-l="gasto"]{order:2}.arv-l [data-l="vendas"]{order:3}.arv-l .o-cpa{order:4}.arv-l .o-orc{order:5}.arv-l .est{order:6}.arv-l .nm{order:0}
-.arv-l .o-luc{font-weight:700;font-size:14px}
+.arv-l .o-luc{order:1;font-size:14px}.arv-l .o-gas{order:2}.arv-l .o-ven{order:3}.arv-l .o-cpa{order:4}.arv-l .o-rec{order:5}.arv-l .o-mar{order:6}.arv-l .o-roa{order:7}.arv-l .o-ins{order:8}.arv-l .o-cpi{order:9}.arv-l .o-cnv{order:10}.arv-l .o-par{order:11}.arv-l .o-orc{order:12}.arv-l .nm{order:0}
+.arv-l.tt{padding:12px;margin:0}
 .abre{width:32px;height:32px}
-.pl .det{gap:2px 10px}
 }
-@container mj (max-width:820px){.placar{grid-template-columns:repeat(2,minmax(0,1fr))}.pl:first-child,.pl:last-child{border-radius:0}}
 </style>
 </helmet>
 <div class="mj" data-tema="{{tema}}" data-estado="escala">
@@ -96,65 +124,37 @@ body{margin:0}
 <div class="g">
 
 <section class="card c12" aria-label="Placar">
-<div class="card-h"><h2>Sua comissão e o lucro da operação</h2><p>em destaque, a sua comissão (lucro da carteira × faixa do ciclo); embaixo, a operação inteira (todas as contas nossas) · clique num período para abrir a lista abaixo nele · vendas reais (compras ÷ {{subTxt}}) × receita líquida de cada país, menos o gasto · estimado</p></div>
-<div class="placar">
-<sc-for list="{{placar}}" as="p" hint-placeholder-count="4">
-<button type="button" class="{{p.cls2}}" data-z="{{p.z}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">
-<div class="row" style="gap: 8px"><span class="lbl">{{p.t}}</span><span class="mono dim3" style="font-size: 12px">{{p.sub}}</span></div>
-<span class="lbl foco-l">{{p.focoLbl}}</span>
-<span class="num lg {{p.focoCls}}"><small>US$</small>{{p.foco}}</span>
-<sc-if value="{{p.temCart}}" hint-placeholder-val="{{ true }}"><div class="det"><span>lucro da sua carteira US$ {{p.lucroCart}}</span><span>faixa {{p.faixa}}</span></div></sc-if>
-<div class="op">
-<div class="row" style="gap: 8px; justify-content: space-between"><span class="lbl">operação total</span><span class="mono {{p.cls}}" style="font-size: 15px; font-weight: 700">US$ {{p.lucro}}</span></div>
-<div class="det"><span>{{p.vendas}} vendas</span><span>gasto US$ {{p.gasto}}</span><span>receita US$ {{p.receita}}</span></div>
-<div class="cpa sm" data-z="{{p.cz}}"><div class="cpa-l"><span class="cpa-real">{{p.cpa}}</span><span class="cpa-ger">{{p.cpaG}}</span></div></div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div class="kp">
+<span class="lbl">{{k.t}}</span>
+<span class="num lg {{k.cls}}"><small>{{k.un}}</small>{{k.v}}</span>
+<span class="sub"><sc-for list="{{k.det}}" as="d" hint-placeholder-count="2"><span>{{d}}</span></sc-for></span>
 </div>
-<span class="dim3" style="font-size: 12px">{{p.nota}}</span>
-</button>
 </sc-for>
 </div>
 </section>
 
-<section class="card c6" aria-label="Previsto para hoje">
-<div class="card-h"><h2>Previsto para hoje</h2><p>gasto pela média dos últimos 3 dias completos · vendas pelo CPA real de D-3 a D-9</p></div>
-<div class="prev">
-<div class="kv"><span class="lbl">Orçamento ativo</span><span class="num md"><small>US$</small>{{prev.orc}}</span><span class="dim3" style="font-size: 12px">o que a Meta pode gastar</span></div>
-<div class="kv"><span class="lbl">Gasto previsto</span><span class="num md"><small>US$</small>{{prev.gasto}}</span><span class="dim3" style="font-size: 12px">{{prev.gastoSub}}</span></div>
-<div class="kv"><span class="lbl">Vendas previstas</span><span class="num md">{{prev.vendas}}</span><span class="dim3" style="font-size: 12px">{{prev.vendasSub}}</span></div>
-<div class="kv"><span class="lbl">Lucro previsto</span><span class="num md {{prev.cls}}"><small>US$</small>{{prev.lucro}}</span><span class="dim3" style="font-size: 12px">se o CPA se mantiver</span></div>
-</div>
-<div class="col" style="gap: 6px">
-<div class="row" style="justify-content: space-between"><span class="lbl">Realizado até agora</span><span class="mono" style="font-size: 12px">US$ {{prev.real}} de US$ {{prev.gasto}} · {{prev.realPct}}%</span></div>
-<div class="barra"><i style="width: {{prev.realW}}%"></i></div>
-</div>
-<span class="dim3" style="font-size: 12px">{{prev.nota}}</span>
-</section>
-
-<section class="card c6" aria-label="Comissão do ciclo">
-<div class="card-h"><h2>Comissão · ciclo Apple {{com.ciclo}}</h2><p>{{com.periodo}}</p></div>
-<div class="prev">
-<div class="kv"><span class="lbl">Lucro da carteira</span><span class="num md {{com.cls}}"><small>US$</small>{{com.lucro}}</span><span class="dim3" style="font-size: 12px">{{com.vendas}} vendas · gasto US$ {{com.gasto}}</span></div>
-<div class="kv"><span class="lbl">Faixa agora</span><span class="row" style="gap: 8px"><span class="zpip" data-z="{{com.z}}">{{com.faixa}}</span></span><span class="dim3" style="font-size: 12px">CPA real {{com.cpa}} · ger. {{com.cpaG}}</span></div>
-<div class="kv"><span class="lbl">Comissão se fechasse hoje</span><span class="num md"><small>US$</small>{{com.valor}}</span><span class="dim3" style="font-size: 12px">hoje {{com.hoje}} · provisória</span></div>
-<div class="kv"><span class="lbl">Pagamento da Apple</span><span class="num md">{{com.pag}}</span><span class="dim3" style="font-size: 12px">{{com.restam}}</span></div>
-</div>
-<span class="dim3" style="font-size: 12px">{{com.nota}}</span>
-</section>
-
 <section class="card c12" aria-label="Contas, campanhas, conjuntos e anúncios">
-<div class="card-h"><h2>Por conta, campanha, conjunto e anúncio</h2><p>{{arvSub}}</p></div>
+<div class="card-h"><h2>Análise por conta</h2><p>{{arvSub}}</p></div>
 <div class="rolar">
 <div class="arv">
-<div class="arv-l h"><span>nome</span><span>estrutura · lance</span><span style="text-align: right">orçamento · previsto</span><span style="text-align: right">gasto</span><span style="text-align: right">vendas</span><span style="text-align: right">CPA real · ger.</span><span style="text-align: right">lucro</span></div>
+<div class="arv-l h"><span>conta · campanha · conjunto · anúncio</span><span>gasto</span><span>% gasto</span><span>vendas</span><span>CPA real · ger.</span><span>instal.</span><span>CPI</span><span>instal. → venda</span><span>receita líq.</span><span>lucro</span><span>margem</span><span>ROAS</span><span>orç. · prev.</span></div>
 <sc-for list="{{linhas}}" as="r" hint-placeholder-count="6">
-<div class="arv-l" data-n="{{r.n}}">
-<span class="nm" style="padding-left: {{r.ind}}px"><button type="button" class="abre {{r.folha}}" onClick="{{r.toggle}}" aria-label="{{r.aria}}">{{r.seta}}</button><sc-if value="{{r.temMini}}" hint-placeholder-val="{{ false }}"><img class="mini" src="{{r.mini}}" alt="" loading="lazy"></sc-if><b title="{{r.nome}}">{{r.nome}}</b><sc-if value="{{r.temTg}}" hint-placeholder-val="{{ false }}"><a class="lnk" href="{{r.tg}}" target="_blank" rel="noopener" style="font-size: 12px">telegram</a></sc-if></span>
-<span class="est" data-l="{{r.estL}}">{{r.est}}</span>
-<span class="v o-orc" data-l="orç. · previsto">{{r.orc}}</span>
-<span class="v" data-l="gasto">{{r.gasto}}</span>
-<span class="v" data-l="vendas">{{r.vendas}}</span>
-<span class="v o-cpa" data-l="CPA real · ger.">{{r.cpa}}</span>
+<div class="arv-l {{r.tt}}" data-n="{{r.n}}">
+<span class="nm" style="padding-left: {{r.ind}}px"><button type="button" class="abre {{r.folha}}" onClick="{{r.toggle}}" aria-label="{{r.aria}}">{{r.seta}}</button><sc-if value="{{r.temMini}}" hint-placeholder-val="{{ false }}"><img class="mini" src="{{r.mini}}" alt="" loading="lazy"></sc-if><span class="tx"><b title="{{r.nome}}">{{r.nome}}</b><span class="est">{{r.est}}</span></span><sc-if value="{{r.temTg}}" hint-placeholder-val="{{ false }}"><a class="lnk" href="{{r.tg}}" target="_blank" rel="noopener" style="font-size: 12px">telegram</a></sc-if></span>
+<span class="v o-gas" data-l="gasto">{{r.gasto}}</span>
+<span class="v o-par" data-l="% gasto">{{r.par}}</span>
+<span class="v o-ven" data-l="vendas" title="compras na Meta">{{r.vendas}}</span>
+<span class="v o-cpa" data-l="CPA real · ger."><i class="zq" data-z="{{r.z}}"></i>{{r.cpa}}</span>
+<span class="v o-ins" data-l="instal.">{{r.ins}}</span>
+<span class="v o-cpi" data-l="CPI">{{r.cpi}}</span>
+<span class="v o-cnv" data-l="instal. → venda">{{r.cnv}}</span>
+<span class="v o-rec" data-l="receita líq.">{{r.rec}}</span>
 <span class="v o-luc {{r.cls}}" data-l="lucro">{{r.lucro}}</span>
+<span class="v o-mar {{r.cls}}" data-l="margem">{{r.margem}}</span>
+<span class="v o-roa" data-l="ROAS">{{r.roas}}</span>
+<span class="v o-orc" data-l="orç. · prev.">{{r.orc}}</span>
 </div>
 </sc-for>
 <sc-if value="{{semLinhas}}" hint-placeholder-val="{{ false }}"><div class="vazio" style="margin-top: 12px"><b>Nada rodou nesta janela</b>Escolha outra janela ou outro escopo.</div></sc-if>
@@ -162,18 +162,29 @@ body{margin:0}
 </div>
 </section>
 
+<section class="card c12" aria-label="Demonstrativo de resultado">
+<div class="card-h"><h2>Demonstrativo de resultado</h2><p>{{dreSub}}</p></div>
+<div class="rolar">
+<div class="dre" style="grid-template-columns: minmax(var(--lw,190px),1.7fr) repeat({{dreN}}, minmax(var(--cw,104px),1fr)); min-width: {{dreMin}}px">
+<span class="c hd l">US$</span>
+<sc-for list="{{dreCols}}" as="h" hint-placeholder-count="6"><button type="button" class="{{h.cls}}" onClick="{{h.pick}}" aria-pressed="{{h.on}}">{{h.t}}<small>{{h.sub}}</small></button></sc-for>
+<sc-for list="{{dreCels}}" as="x" hint-placeholder-count="60"><span class="{{x.cls}}" title="{{x.title}}">{{x.v}}</span></sc-for>
+</div>
+</div>
+<span class="dim3" style="font-size: 12px">{{dreNota}}</span>
+</section>
+
+
 <section class="card c12" aria-label="Fechamento diário">
 <div class="card-h"><h2>Fechamento diário · ciclo {{fech.nome}}</h2><p>{{fech.sub}}</p><span class="sp"></span>
+<div class="seg" role="group" aria-label="Conta do fechamento"><sc-for list="{{fech.contas}}" as="k" hint-placeholder-count="3"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.t}}</button></sc-for></div>
 <div class="seg" role="group" aria-label="Ciclo do fechamento"><sc-for list="{{fech.ciclos}}" as="k" hint-placeholder-count="2"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.t}}</button></sc-for></div></div>
 <div class="rolar">
-<div class="fech" style="grid-template-columns: minmax(110px,1.4fr) repeat({{fech.n}}, minmax(62px,1fr)) minmax(90px,1fr); min-width: {{fech.min}}px">
-<span class="c h l">conta</span>
-<sc-for list="{{fech.dias}}" as="d" hint-placeholder-count="7"><span class="c h">{{d}}</span></sc-for>
-<span class="c h">ciclo</span>
-<sc-for list="{{fech.cels}}" as="x" hint-placeholder-count="9"><span class="c {{x.cls}}" title="{{x.title}}">{{x.v}}</span></sc-for>
+<div class="fd" style="grid-template-columns: minmax(92px,1fr) repeat({{fech.n}}, minmax(84px,1fr)); min-width: {{fech.min}}px">
+<sc-for list="{{fech.hds}}" as="h" hint-placeholder-count="10"><span class="{{h.cls}}">{{h.t}}</span></sc-for>
+<sc-for list="{{fech.cels}}" as="x" hint-placeholder-count="40"><span class="{{x.cls}}" title="{{x.title}}">{{x.v}}</span></sc-for>
 </div>
 </div>
-<span class="dim3" style="font-size: 12px">{{fech.nota}}</span>
 </section>
 
 </div>
@@ -182,23 +193,26 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
-  /* Dados de exemplo. No app: financeiro(), conjuntos_hoje, carteira_agg e ciclos_apple (Supabase). */
+  /* Dados de exemplo. No app: financeiro() no dia de Brasília, conjuntos_hoje e ciclos_apple (Supabase). */
   dados() {
-    const ad = (conta, camp, cn, set, sn, id, nome, cr, s, c, rec) => ({ conta, meta_campaign_id: camp, campanha_nome: cn, meta_adset_id: set, conjunto_nome: sn, meta_ad_id: id, anuncio_nome: nome, cr, spend: s, compras: c, vendas: c / 0.8, receita: rec, lucro: rec - s });
+    const ad = (conta, camp, cn, set, sn, id, nome, cr, s, c, rec) => ({ conta, meta_campaign_id: camp, campanha_nome: cn, meta_adset_id: set, conjunto_nome: sn, meta_ad_id: id, anuncio_nome: nome, cr, spend: s, compras: c, instalacoes: Math.round(s / 3.4), vendas: c / 0.8, receita: rec, lucro: rec - s });
     const hoje = [
       ad('act_1', 'c1', 'CAM0009 · C2 · TESTE', 's1', 'MX · CR0012', 'a1', 'CR0012 · MX', 'CR0012', 42.2, 3, 80.4),
       ad('act_1', 'c1', 'CAM0009 · C2 · TESTE', 's2', 'CO · CR0018', 'a2', 'CR0018 · CO', 'CR0018', 31.0, 1, 32.6),
       ad('act_6', 'c6', 'BR02-A · LOTE01 · LIMITE DE LANCE', 's6', 'BR02 · CR0030 · B17', 'a6', 'CR0030', 'CR0030', 45.7, 5, 118.8),
       ad('act_6', 'c7', 'BR01 · CBO · LOTE01', 's7', 'TODOS OS CRIATIVOS · B16', 'a7', 'CR0025', 'CR0025', 3.8, 0, 0)];
+    const dias = [['2026-11-29', 'act_1', 150, 6, 140], ['2026-11-29', 'act_6', 60, 4, 95], ['2026-11-30', 'act_1', 160, 8, 190], ['2026-11-30', 'act_6', 70, 3, 72],
+      ['2026-12-01', 'act_1', 170, 7, 165], ['2026-12-01', 'act_6', 80, 5, 118], ['2026-12-02', 'act_1', 155, 5, 121], ['2026-12-02', 'act_6', 75, 4, 95],
+      ['2026-12-03', 'act_1', 73, 4, 113], ['2026-12-03', 'act_6', 50, 5, 119], ['2026-11-20', 'act_1', 140, 7, 160], ['2026-11-21', 'act_1', 150, 6, 130]]
+      .map(([dia, conta, spend, compras, receita]) => ({ dia, conta, spend, compras, vendas: compras / 0.8, receita, lucro: receita - spend, vendas_receita_media: 0 }));
+    const porDia = {};
+    for (const r of dias) { const x = (porDia[r.dia] ||= [0, 0, 0]); x[0] += r.spend; x[1] += r.receita; x[2] += r.compras; }
     return {
-      escopo: 'Monju geral · todas as contas Monju · somente leitura', sync: 'sincronizado há 12 min', sub: 0.8,
+      escopo: 'Monju geral · todas as contas Monju · somente leitura', escopoK: 'carteira', sync: 'sincronizado há 12 min', sub: 0.8, taxa: 0.15,
       contas: { act_1: { nome: 'Monju - Externo', fuso: 'America/Sao_Paulo' }, act_6: { nome: 'Monju 6', fuso: 'America/Los_Angeles' } },
       ciclo: { nome: 'dez/2026', inicio: '2026-11-29', fim: '2026-12-26', pagamento_estimado: '2027-01-28', dias: 28 },
       cicloAnt: { nome: 'nov/2026', inicio: '2026-11-01', fim: '2026-11-28', pagamento_estimado: '2026-12-31', dias: 28 },
-      ref: '2026-12-03',
-      dias: [['2026-11-29', 'act_1', 150, 6, 140], ['2026-11-29', 'act_6', 60, 4, 95], ['2026-11-30', 'act_1', 160, 8, 190], ['2026-11-30', 'act_6', 70, 3, 72],
-        ['2026-12-01', 'act_1', 170, 7, 165], ['2026-12-01', 'act_6', 80, 5, 118], ['2026-12-02', 'act_1', 155, 5, 121], ['2026-12-02', 'act_6', 75, 4, 95],
-        ['2026-12-03', 'act_1', 73, 4, 113], ['2026-12-03', 'act_6', 50, 5, 119]].map(([dia, conta, spend, compras, receita]) => ({ dia, conta, spend, compras, vendas: compras / 0.8, receita, lucro: receita - spend, vendas_receita_media: 0 })),
+      ref: '2026-12-03', dias, diasOp: dias,
       arvore: { hoje, ontem: hoje, semana: hoje, ciclo: hoje },
       conjuntos: [
         { meta_adset_id: 's1', meta_campaign_id: 'c1', conta: 'act_1', estrutura: 'sem_teto', lance_valor: null, orcamento_diario: 50, campanha_orc_diario: null, gasto_previsto: 44, dias_historico: 3, ativo: true },
@@ -206,120 +220,164 @@ class Component extends DCLogic {
         { meta_adset_id: 's6', meta_campaign_id: 'c6', conta: 'act_6', estrutura: 'limite', lance_valor: 17, orcamento_diario: 100, campanha_orc_diario: null, gasto_previsto: 46, dias_historico: 3, ativo: true },
         { meta_adset_id: 's7', meta_campaign_id: 'c7', conta: 'act_6', estrutura: 'limite', lance_valor: 16, orcamento_diario: null, campanha_orc_diario: 250, gasto_previsto: 8, dias_historico: 2, ativo: true }],
       cpaBase: { act_1: { spend: 980, compras: 46, receita: 1050 }, act_6: { spend: 380, compras: 22, receita: 520 } },
-      carteira: { spend: 708, compras: 30, receita: 729, porDia: { '2026-11-29': [150, 140, 6], '2026-11-30': [160, 190, 8], '2026-12-01': [170, 165, 7], '2026-12-02': [155, 121, 5], '2026-12-03': [73, 113, 4] }, contas: ['act_1'], f1: 14.5, f2: 18.5, p1: 0.15, p2: 0.10, p3: 0 },
+      carteira: { porDia, f1: 16, f2: 18.5, p1: 0.15, p2: 0.10, p3: 0 },
       midias: {}, links: { CR0030: 'https://t.me/c/0/1' },
     };
   }
   f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
   br(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
   menos(iso, n) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }
-  somar(rows) {
-    const o = { spend: 0, compras: 0, vendas: 0, receita: 0, rm: 0 };
-    for (const r of rows) { o.spend += +r.spend || 0; o.compras += +r.compras || 0; o.vendas += +r.vendas || 0; o.receita += +r.receita || 0; o.rm += +r.vendas_receita_media || 0; }
+  /* Dinheiro em centavos inteiros: o banco já entrega cada anúncio × dia arredondado no centavo,
+     então toda soma é exata e a soma das partes bate com o total em qualquer quadro. */
+  ct(v) { return Math.round((+v || 0) * 100); }
+  /* Soma linhas dia × conta. Venda real é inteira: compras ÷ subatribuição, arredondada em cada dia de cada conta. */
+  somar(rows, sub) {
+    const o = { spend: 0, compras: 0, receita: 0, vr: 0 };
+    for (const r of rows) { o.spend += this.ct(r.spend); o.compras += +r.compras || 0; o.receita += this.ct(r.receita); o.vr += Math.round((+r.compras || 0) / sub); }
     o.lucro = o.receita - o.spend; return o;
   }
   renderVals() {
     const S = this.state || {}, f = this.f.bind(this), br = this.br.bind(this), D = this.dados(), tema = S.tema || this.props.tema || 'escuro';
-    const sub = D.sub || 0.8, ref = D.ref, ontem = this.menos(ref, 1);
-    const dow = new Date(ref + 'T12:00:00Z').getUTCDay(), semIni = this.menos(ref, dow), C = D.ciclo;
-    const zL = (v) => (v > 0.005 ? '15' : v < -0.005 ? 'p' : 'nd'), clsL = (v) => (v > 0.005 ? 'pos' : v < -0.005 ? 'neg' : '');
-    const cpaR = (s, c) => (c > 0 ? s * sub / c : null);
+    const sub = D.sub || 0.8, taxa = D.taxa == null ? 0.15 : D.taxa, ref = D.ref, ontem = this.menos(ref, 1);
+    const dow = new Date(ref + 'T12:00:00Z').getUTCDay(), semIni = this.menos(ref, dow), C = D.ciclo, CA = D.cicloAnt;
+    const DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    /* c = centavos inteiros */
+    const cls = (c) => (c == null ? '' : c > 0 ? 'pos' : c < 0 ? 'neg' : '');
+    const m = (c, d) => (c == null || !isFinite(c) ? '—' : (c < 0 ? '−' : '') + f(Math.abs(c) / 100, d == null ? 2 : d));
+    const pct = (v) => (v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '') + f(Math.abs(v * 100), 1) + '%');
+    const cpaR = (sC, n) => (n > 0 ? sC / 100 * sub / n : null);
+    const brutaDe = (liqC) => Math.round(liqC / (1 - taxa));
     const Cart = D.carteira;
-    const zC = (cpa) => (cpa == null || !Cart ? 'nd' : cpa < Cart.f1 ? '15' : cpa <= Cart.f2 ? '10' : '0');
-    const lucroTxt = (v) => (v == null ? '—' : (v < 0 ? '−' : '') + f(Math.abs(v), 0));
+    const jan = S.janArv || 'hoje';
 
-    /* Placar: hoje, ontem, semana (domingo a sábado), ciclo da Apple */
-    const janP = [
-      { k: 'hoje', t: 'Hoje', de: ref, ate: ref, sub: br(ref) },
-      { k: 'ontem', t: 'Ontem', de: ontem, ate: ontem, sub: br(ontem) },
-      { k: 'semana', t: 'Semana', de: semIni, ate: ref, sub: br(semIni) + ' a ' + br(ref) },
-      { k: 'ciclo', t: 'Ciclo Apple', de: C.inicio, ate: ref, sub: (C.nome || '') + ' · ' + br(C.inicio) + ' a ' + br(C.fim) },
-    ];
-    /* Comissão por janela: lucro da carteira de cada dia × faixa do ciclo daquele dia */
-    const faixaDe = (ini, fim) => {
-      if (!Cart) return 0; let sp = 0, cp = 0;
-      for (const [d, x] of Object.entries(Cart.porDia)) if (d >= ini && d <= fim) { sp += x[0]; cp += x[2] || 0; }
-      const c = cpaR(sp, cp); return c == null ? 0 : c < Cart.f1 ? Cart.p1 : c <= Cart.f2 ? Cart.p2 : Cart.p3;
+    /* Comissão da carteira. Faixa: CPA real misturado do ciclo inteiro (até hoje).
+       Comissão acumulada no dia d = max(0, lucro acumulado do ciclo até d) × faixa, em centavos;
+       a de um período é a variação da acumulada. Assim a soma dos dias é exatamente a do ciclo. */
+    const pd = {};
+    if (Cart) for (const [d, x] of Object.entries(Cart.porDia)) pd[d] = { s: this.ct(x[0]), r: this.ct(x[1]), c: +x[2] || 0 };
+    const somaCart = (de, ate) => { const o = { s: 0, r: 0, c: 0 }; for (const [d, x] of Object.entries(pd)) if (d >= de && d <= ate) { o.s += x.s; o.r += x.r; o.c += x.c; } o.l = o.r - o.s; return o; };
+    const taxaDe = (k) => { const c = cpaR(k.s, k.c); return c == null || !Cart ? 0 : c < Cart.f1 ? Cart.p1 : c <= Cart.f2 ? Cart.p2 : Cart.p3; };
+    const kAt = somaCart(C.inicio, C.fim), txAt = taxaDe(kAt), kAn = CA ? somaCart(CA.inicio, CA.fim) : null, txAn = kAn ? taxaDe(kAn) : 0;
+    const acum = {}, delta = {}; // dia → comissão acumulada no ciclo daquele dia e variação no dia (centavos)
+    for (const [K, tx] of [[CA, txAn], [C, txAt]]) {
+      if (!K) continue;
+      let l = 0, ant = 0;
+      for (let d = K.inicio; d <= K.fim && d <= ref; d = this.menos(d, -1)) {
+        l += (pd[d] ? pd[d].r - pd[d].s : 0); acum[d] = Math.round(Math.max(0, l) * tx); delta[d] = acum[d] - ant; ant = acum[d];
+      }
+    }
+    const comDe = (de, ate) => {
+      if (!Cart) return null;
+      const k = somaCart(de, ate); let com = 0;
+      for (const [d, v] of Object.entries(delta)) if (d >= de && d <= ate) com += v;
+      return { l: k.l, com, tx: de >= C.inicio ? txAt : ate < C.inicio ? txAn : null };
     };
-    const txAtual = faixaDe(C.inicio, C.fim), txAnt = D.cicloAnt ? faixaDe(D.cicloAnt.inicio, D.cicloAnt.fim) : 0;
-    const comJan = (de, ate, ciclo) => {
-      let l = 0, com = 0;
-      for (const [d, x] of Object.entries(Cart.porDia)) if (d >= de && d <= ate) { const lu = x[1] - x[0]; l += lu; com += lu * (d >= C.inicio ? txAtual : txAnt); }
-      if (ciclo) com = Math.max(0, l) * txAtual;
-      return { l, com, tx: de >= C.inicio ? txAtual : ate < C.inicio ? txAnt : null };
-    };
-    const diasOp = D.diasOp || D.dias;
-    const placar = janP.map((j) => {
-      const s = this.somar(diasOp.filter((r) => r.dia >= j.de && r.dia <= j.ate));
-      const cj = Cart ? comJan(j.de, j.ate, j.k === 'ciclo') : null;
-      const cpa = cpaR(s.spend, s.compras);
-      const foco = cj ? cj.com : s.lucro;
-      return { t: j.t, sub: j.sub, z: zL(foco),
-        focoLbl: cj ? 'sua comissão' : 'lucro da operação', foco: cj ? (foco < 0 ? '−' : '') + f(Math.abs(foco), 2) : lucroTxt(foco), focoCls: clsL(foco), temCart: !!cj,
-        lucroCart: cj ? lucroTxt(cj.l) : '', faixa: cj ? (cj.tx == null ? 'do ciclo de cada dia' : f(cj.tx * 100, 0) + '%') + (j.k === 'ciclo' ? '' : ' · provisória') : '', cls2: 'pl' + (j.k === (S.janArv || 'hoje') ? ' on' : ''), on: j.k === (S.janArv || 'hoje') ? 'true' : 'false', pick: () => this.setState({ janArv: j.k }), cls: clsL(s.lucro), lucro: lucroTxt(s.lucro), vendas: f(s.vendas, 1), gasto: f(s.spend, 0), receita: f(s.receita, 0),
-        cz: zC(cpa), cpa: cpa == null ? 'sem venda' : f(cpa), cpaG: s.compras > 0 ? f(s.spend / s.compras) : '—',
-        nota: s.rm > 0.01 ? f(s.rm, 1) + ' vendas com receita média (país ainda não chegou)' : j.k === 'hoje' ? 'o dia ainda está aberto' : '' };
-    });
 
-    /* Previsto para hoje (conjuntos ativos) */
+    /* Previsto do dia: gasto pela média dos 3 últimos dias completos de cada conjunto; vendas pelo CPA real de D-3 a D-9 */
     const ativos = D.conjuntos.filter((c) => c.ativo);
-    const campOrc = {};
-    let orc = 0;
+    const campOrc = {}; let orc = 0;
     for (const c of ativos) {
       if (c.orcamento_diario != null) orc += +c.orcamento_diario;
       else if (c.campanha_orc_diario != null && !campOrc[c.meta_campaign_id]) { campOrc[c.meta_campaign_id] = 1; orc += +c.campanha_orc_diario; }
     }
     const prevConta = {};
     for (const c of ativos) if (c.gasto_previsto != null) prevConta[c.conta] = (prevConta[c.conta] || 0) + +c.gasto_previsto;
-    const semHist = ativos.filter((c) => c.gasto_previsto == null).length, pouco = ativos.filter((c) => c.gasto_previsto != null && c.dias_historico < 3).length;
-    const base = D.cpaBase || {}, geral = this.somar(Object.values(base));
+    const semHist = ativos.filter((c) => c.gasto_previsto == null).length;
+    const base = D.cpaBase || {}, geral = { spend: 0, compras: 0, receita: 0 };
+    for (const b of Object.values(base)) { geral.spend += +b.spend; geral.compras += +b.compras; geral.receita += +b.receita; }
     let pGasto = 0, pVendas = 0, pRec = 0, baixa = false;
     for (const [conta, g] of Object.entries(prevConta)) {
-      const b = base[conta] && base[conta].compras >= 3 ? base[conta] : geral;
-      if (!(base[conta] && base[conta].compras >= 3)) baixa = true;
-      if (!(b.compras > 0)) { pGasto += g; baixa = true; continue; }
-      const v = g / (b.spend * sub / b.compras), liq = b.receita / (b.compras / sub);
-      pGasto += g; pVendas += v; pRec += v * liq;
+      const ok = base[conta] && base[conta].compras >= 3, b = ok ? base[conta] : geral;
+      if (!ok) baixa = true;
+      pGasto += g;
+      if (!(b.compras > 0)) continue;
+      const v = g / (b.spend * sub / b.compras); pVendas += v; pRec += v * (b.receita / (b.compras / sub));
     }
-    const realHoje = this.somar(D.dias.filter((r) => r.dia === ref)).spend;
-    const prev = {
-      orc: f(orc, 0), gasto: f(pGasto, 0), vendas: f(pVendas, 1), lucro: lucroTxt(pRec - pGasto), cls: clsL(pRec - pGasto),
-      gastoSub: orc > 0 ? f(pGasto / orc * 100, 0) + '% do orçamento' : '',
-      vendasSub: baixa ? 'confiança baixa: pouca venda na base' : 'pelo CPA real de cada conta',
-      real: f(realHoje, 0), realPct: pGasto > 0 ? f(realHoje / pGasto * 100, 0) : '—', realW: pGasto > 0 ? Math.min(100, realHoje / pGasto * 100) : 0,
-      nota: [semHist ? semHist + ' conjunto(s) ativos sem histórico ficam fora do previsto' : '', pouco ? pouco + ' com menos de 3 dias de histórico' : ''].filter(Boolean).join(' · ') || 'Todos os conjuntos ativos têm 3 dias de histórico.',
-    };
+    const pGastoC = Math.round(pGasto * 100), pRecC = Math.round(pRec * 100), orcC = Math.round(orc * 100);
 
-    /* Comissão do ciclo (carteira) */
-    let com;
+    /* Demonstrativo: colunas */
+    const sem = (de, ate) => this.somar(D.dias.filter((r) => r.dia >= de && r.dia <= ate), sub);
+    const cols = [
+      { k: 'hoje', t: 'Hoje', sub: DS[dow] + ' ' + br(ref), de: ref, ate: ref, pick: 'hoje' },
+      { k: 'prev', t: 'Previsto', sub: 'fecha o dia' },
+      { k: 'ontem', t: 'Ontem', sub: br(ontem), de: ontem, ate: ontem, pick: 'ontem' },
+      { k: 'semana', t: 'Semana', sub: br(semIni) + '–' + br(ref), de: semIni, ate: ref, pick: 'semana' },
+      { k: 'ciclo', t: 'Ciclo ' + (C.nome || ''), sub: br(C.inicio) + '–' + br(C.fim), de: C.inicio, ate: ref, pick: 'ciclo' },
+    ];
+    if (CA) cols.push({ k: 'ant', t: 'Ciclo ' + (CA.nome || ''), sub: br(CA.inicio) + '–' + br(CA.fim), de: CA.inicio, ate: CA.fim });
+    for (const c of cols) {
+      if (c.k === 'prev') c.a = { spend: pGastoC, compras: pVendas * sub, receita: pRecC, vr: Math.round(pVendas), lucro: pRecC - pGastoC, prev: true };
+      else c.a = sem(c.de, c.ate);
+      c.com = c.k === 'prev' ? (Cart && D.escopoK === 'carteira' ? { l: c.a.lucro, com: Math.round(c.a.lucro * txAt), tx: txAt } : null) : comDe(c.de, c.ate);
+      c.op = c.k === 'prev' ? null : this.somar((D.diasOp || D.dias).filter((r) => r.dia >= c.de && r.dia <= c.ate), sub).lucro;
+    }
+    const linhasDre = [
+      ['Vendas na Meta', '', (a) => f(a.prev ? Math.round(a.compras) : a.compras, 0)],
+      ['Vendas reais', '', (a) => f(a.vr, 0), 'compras na Meta ÷ ' + f(sub, 2) + ' (a Meta não atribui ~20% das vendas), arredondado por dia e conta'],
+      ['Receita bruta', 'tot', (a) => m(brutaDe(a.receita)), 'preço de loja estimado: receita líquida ÷ ' + f(1 - taxa, 2)],
+      ['(−) Taxa Apple ' + f(taxa * 100, 0) + '%', 'ded', (a) => m(-(brutaDe(a.receita) - a.receita))],
+      ['(=) Receita líquida', 'tot', (a) => m(a.receita)],
+      ['(−) Mídia Meta', 'ded', (a) => m(-a.spend)],
+      ['(=) Lucro operacional', 'tot forte', (a) => m(a.lucro), null, (a) => cls(a.lucro)],
+      ['Margem líquida', '', (a) => (a.receita > 0 ? pct(a.lucro / a.receita) : '—'), 'lucro ÷ receita líquida', (a) => cls(a.lucro)],
+      ['ROAS', '', (a) => (a.spend > 0 ? f(brutaDe(a.receita) / a.spend, 2) + '×' : '—'), 'receita bruta ÷ mídia'],
+      ['CPA real · ger.', '', (a) => (a.compras > 0 ? f(cpaR(a.spend, a.compras)) + ' · ' + f(a.spend / 100 / a.compras) : '—')],
+      ['Lucro por venda', '', (a) => (a.vr > 0 ? m(Math.round(a.lucro / a.vr)) : '—'), 'lucro operacional ÷ vendas reais', (a) => cls(a.lucro)],
+    ];
+    const dreCels = [];
+    const sel = (c) => (c.k === jan ? ' sel' : '') + (c.k === 'prev' ? ' prev' : '');
+    for (const [t, k, fn, title, cf] of linhasDre) {
+      dreCels.push({ v: t, cls: 'c l ' + k, title: title || '' });
+      for (const c of cols) dreCels.push({ v: fn(c.a), cls: 'c ' + k + (cf ? ' ' + cf(c.a) : '') + sel(c), title: '' });
+    }
     if (Cart) {
-      const cpa = cpaR(Cart.spend, Cart.compras), lucro = Cart.receita - Cart.spend;
-      const taxa = cpa == null ? 0 : cpa < Cart.f1 ? Cart.p1 : cpa <= Cart.f2 ? Cart.p2 : Cart.p3;
-      const h = Cart.porDia[ref] || [0, 0], lucroHoje = h[1] - h[0];
-      const restam = Math.round((new Date(C.fim + 'T12:00:00Z') - new Date(ref + 'T12:00:00Z')) / 86400000);
-      com = { ciclo: C.nome || '', periodo: br(C.inicio) + ' a ' + br(C.fim) + ' · ' + C.dias + ' dias', lucro: lucroTxt(lucro), cls: clsL(lucro), vendas: f(Cart.compras / sub, 1), gasto: f(Cart.spend, 0),
-        z: zC(cpa), faixa: cpa == null ? 'sem venda' : f(taxa * 100, 0) + '%', cpa: cpa == null ? '—' : f(cpa), cpaG: Cart.compras > 0 ? f(Cart.spend / Cart.compras) : '—',
-        valor: f(Math.max(0, lucro) * taxa, 0), hoje: 'US$ ' + lucroTxt(lucroHoje * taxa),
-        pag: C.pagamento_estimado ? br(C.pagamento_estimado) + '/' + C.pagamento_estimado.slice(0, 4) : '—', restam: restam > 0 ? 'faltam ' + restam + ' dias para fechar o ciclo · data estimada' : 'último dia do ciclo · data estimada',
-        nota: 'A faixa sai do CPA real misturado do ciclo inteiro e pode mudar até o fechamento (' + br(C.fim) + ').', taxa };
-    } else {
-      com = { ciclo: C.nome || '', periodo: br(C.inicio) + ' a ' + br(C.fim), lucro: '—', cls: '', vendas: '—', gasto: '—', z: 'nd', faixa: 'sem carteira', cpa: '—', cpaG: '—', valor: '—', hoje: '—',
-        pag: C.pagamento_estimado ? br(C.pagamento_estimado) : '—', restam: '', nota: 'Monte sua carteira (Minha carteira) para ver faixa e comissão.', taxa: 0 };
+      dreCels.push({ v: 'Sua comissão', cls: 'c l grp', title: 'carteira de quem vê; faixa pelo CPA real misturado do ciclo inteiro' });
+      for (const c of cols) dreCels.push({ v: '', cls: 'c grp' + sel(c), title: '' });
+      const comL = [
+        ['Lucro da carteira', '', (k) => m(k.l), (k) => cls(k.l), ''],
+        ['Faixa', '', (k) => (k.tx == null ? 'por ciclo' : f(k.tx * 100, 0) + '%'), null, ''],
+        ['(=) Comissão', 'tot forte com', (k) => m(k.com), (k) => cls(k.com), 'max(0, lucro acumulado do ciclo) × faixa; num período, a variação dessa conta'],
+      ];
+      for (const [t, k, fn, cf, title] of comL) {
+        dreCels.push({ v: t, cls: 'c l ' + k, title });
+        for (const c of cols) dreCels.push({ v: c.com ? fn(c.com) : '—', cls: 'c ' + k + (c.com && cf ? ' ' + cf(c.com) : '') + sel(c), title: '' });
+      }
     }
+    dreCels.push({ v: 'Lucro da operação total', cls: 'c l opt', title: 'todas as contas nossas (operação e Monju), sem benchmark' });
+    for (const c of cols) dreCels.push({ v: c.op == null ? '—' : m(c.op), cls: 'c opt ' + cls(c.op) + sel(c), title: '' });
 
-    /* Árvore conta → campanha → conjunto → anúncio na janela escolhida */
-    const jan = S.janArv || 'hoje', abertos = S.abertos || {};
+    /* Resumo */
+    const cH = cols[0], cP = cols[1], cO = cols[2], cC = cols[4];
+    const restam = Math.round((new Date(C.fim + 'T12:00:00Z') - new Date(ref + 'T12:00:00Z')) / 86400000);
+    const cpaCiclo = cpaR(kAt.s, kAt.c);
+    const kpis = [
+      Cart ? { t: 'Sua comissão · ciclo', un: 'US$', v: m(cC.com.com), cls: cls(cC.com.com), det: ['faixa ' + f(txAt * 100, 0) + '%', 'CPA real ' + (cpaCiclo == null ? '—' : f(cpaCiclo))] }
+        : { t: 'Lucro · ciclo', un: 'US$', v: m(cC.a.lucro), cls: cls(cC.a.lucro), det: ['sem carteira'] },
+      { t: 'Lucro hoje', un: 'US$', v: m(cH.a.lucro), cls: cls(cH.a.lucro), det: [f(cH.a.vr, 0) + ' vendas', 'ontem ' + m(cO.a.lucro)] },
+      { t: 'Previsto hoje', un: 'US$', v: m(cP.a.lucro), cls: cls(cP.a.lucro), det: ['gasto ' + m(pGastoC, 0) + ' de ' + m(orcC, 0), 'feito ' + (pGastoC > 0 ? f(cH.a.spend / pGastoC * 100, 0) + '%' : '—')] },
+      { t: 'Lucro · ciclo', un: 'US$', v: m(cC.a.lucro), cls: cls(cC.a.lucro), det: [f(cC.a.vr, 0) + ' vendas', 'margem ' + (cC.a.receita > 0 ? pct(cC.a.lucro / cC.a.receita) : '—')] },
+      { t: 'Pagamento Apple', un: '', v: C.pagamento_estimado ? br(C.pagamento_estimado) : '—', cls: '', det: [restam > 0 ? 'ciclo fecha em ' + restam + ' d' : 'último dia', 'estimado'] },
+    ];
+
+    /* Árvore conta → campanha → conjunto → anúncio, na janela do período */
+    const abertos = S.abertos || {};
     const rows = (D.arvore && D.arvore[jan]) || [];
     const cj = Object.fromEntries(D.conjuntos.map((c) => [c.meta_adset_id, c]));
-    const grupo = (lista, chave) => { const m = new Map(); for (const r of lista) { const k = chave(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return m; };
-    const estTxt = { limite: 'limite', sem_teto: 'sem teto', vitalicio: 'vitalício', desconhecida: '—' };
+    const grupo = (lista, chave) => { const g = new Map(); for (const r of lista) { const k = chave(r); if (!g.has(k)) g.set(k, []); g.get(k).push(r); } return g; };
+    const soma = (lista) => { const o = { spend: 0, compras: 0, receita: 0, ins: 0 }; for (const r of lista) { o.spend += this.ct(r.spend); o.compras += +r.compras || 0; o.receita += this.ct(r.receita); o.ins += +r.instalacoes || 0; } o.lucro = o.receita - o.spend; return o; };
+    const totJ = soma(rows);
+    const f1 = Cart ? Cart.f1 : 16, f2 = Cart ? Cart.f2 : 18.5;
+    const zDe = (c, s) => (c == null ? 'nd' : c < f1 ? '15' : c <= f2 ? '10' : s.lucro >= 0 ? '0' : 'p');
+    const estTxt = { limite: 'limite de lance', sem_teto: 'sem teto', vitalicio: 'vitalício', desconhecida: '' };
     const linhas = [];
     const toggle = (id) => () => this.setState({ abertos: { ...abertos, [id]: !abertos[id] } });
-    const push = (n, id, nome, s, extra) => {
-      const cpa = cpaR(s.spend, s.compras);
-      linhas.push({ n, ind: n * 22, nome, estL: n === 0 ? 'fuso' : 'estrutura', folha: extra.folha ? 'folha' : '', seta: abertos[id] ? '▾' : '▸', toggle: extra.folha ? () => {} : toggle(id), aria: (abertos[id] ? 'fechar ' : 'abrir ') + nome,
-        est: extra.est || '', orc: extra.orc || '', gasto: f(s.spend, 2), vendas: f(s.vendas, 1), cpa: cpa == null ? '—' : f(cpa) + ' · ' + f(s.spend / s.compras), lucro: lucroTxt(s.lucro), cls: clsL(s.lucro),
-        temMini: !!extra.mini, mini: extra.mini || '', temTg: !!extra.tg, tg: extra.tg || '' });
+    const push = (n, id, nome, s, x) => {
+      const c = cpaR(s.spend, s.compras);
+      linhas.push({ n, ind: n * 20, nome, est: x.est || '', folha: x.folha ? 'folha' : '', seta: abertos[id] ? '▾' : '▸', toggle: x.folha ? () => {} : toggle(id), aria: (abertos[id] ? 'fechar ' : 'abrir ') + nome, tt: x.tt ? 'tt' : '',
+        gasto: m(s.spend), par: totJ.spend > 0 ? pct(s.spend / totJ.spend) : '—', vendas: f(s.compras, 0), z: zDe(c, s),
+        cpa: c == null ? '—' : f(c) + ' · ' + f(s.spend / 100 / s.compras), ins: f(s.ins, 0), cpi: s.ins > 0 ? f(s.spend / 100 / s.ins) : '—', cnv: s.ins > 0 ? pct(s.compras / s.ins) : '—',
+        rec: m(s.receita), lucro: m(s.lucro), cls: cls(s.lucro), margem: s.receita > 0 ? pct(s.lucro / s.receita) : '—', roas: s.spend > 0 ? f(brutaDe(s.receita) / s.spend, 2) + '×' : '—',
+        orc: x.orc || '', temMini: !!x.mini, mini: x.mini || '', temTg: !!x.tg, tg: x.tg || '' });
     };
     const orcTxt = (sets) => {
       let o = 0, p = 0, temP = false; const camp = {};
@@ -328,77 +386,76 @@ class Component extends DCLogic {
         if (c.orcamento_diario != null) o += +c.orcamento_diario; else if (c.campanha_orc_diario != null && !camp[c.meta_campaign_id]) { camp[c.meta_campaign_id] = 1; o += +c.campanha_orc_diario; }
         if (c.gasto_previsto != null) { p += +c.gasto_previsto; temP = true; }
       }
-      return o || temP ? f(o, 0) + ' · ' + (temP ? f(p, 0) : 's/ hist.') : 'pausado';
+      return o || temP ? f(o, 0) + ' · ' + (temP ? f(p, 0) : '—') : 'pausado';
     };
-    const estDe = (sets) => { const e = [...new Set(sets.filter(Boolean).map((c) => estTxt[c.estrutura] || '—'))]; return e.join(' + '); };
-    const porConta = grupo(rows, (r) => r.conta);
-    const contasOrd = [...porConta.entries()].sort((a, b) => this.somar(b[1]).spend - this.somar(a[1]).spend);
-    for (const [conta, rc] of contasOrd) {
+    const estDe = (sets) => [...new Set(sets.filter(Boolean).map((c) => estTxt[c.estrutura] || '').filter(Boolean))].join(' + ');
+    const ord = (g) => [...g.entries()].sort((a, b) => soma(b[1]).spend - soma(a[1]).spend);
+    if (rows.length) push(0, '__tot', 'Total', totJ, { folha: true, tt: true, est: (D.escopoK === 'carteira' ? 'sua carteira' : 'escopo da barra') + ' · ' + (cols.find((c) => c.k === jan) || cols[0]).t.toLowerCase(), orc: orcTxt(D.conjuntos) });
+    for (const [conta, rc] of ord(grupo(rows, (r) => r.conta))) {
       const info = (D.contas || {})[conta] || {};
-      const setsConta = D.conjuntos.filter((c) => c.conta === conta);
-      push(0, conta, info.nome || conta, this.somar(rc), { est: info.fuso ? info.fuso.replace('America/', '').replace('_', ' ') : '', orc: orcTxt(setsConta) });
+      push(0, conta, info.nome || conta, soma(rc), { est: info.fuso && info.fuso !== 'America/Sao_Paulo' ? 'Meta em ' + info.fuso.replace('America/', '').replace('_', ' ') + ' · dia contado em Brasília' : 'dia de Brasília', orc: orcTxt(D.conjuntos.filter((c) => c.conta === conta)) });
       if (!abertos[conta]) continue;
-      for (const [camp, rk] of [...grupo(rc, (r) => r.meta_campaign_id).entries()].sort((a, b) => this.somar(b[1]).spend - this.somar(a[1]).spend)) {
+      for (const [camp, rk] of ord(grupo(rc, (r) => r.meta_campaign_id))) {
         const setsC = D.conjuntos.filter((c) => c.meta_campaign_id === camp);
-        push(1, camp, rk[0].campanha_nome || camp, this.somar(rk), { est: estDe(setsC), orc: orcTxt(setsC) });
+        push(1, camp, rk[0].campanha_nome || camp, soma(rk), { est: estDe(setsC), orc: orcTxt(setsC) });
         if (!abertos[camp]) continue;
-        for (const [set, rs] of [...grupo(rk, (r) => r.meta_adset_id).entries()].sort((a, b) => this.somar(b[1]).spend - this.somar(a[1]).spend)) {
+        for (const [set, rs] of ord(grupo(rk, (r) => r.meta_adset_id))) {
           const c = cj[set];
-          push(2, set, rs[0].conjunto_nome || set, this.somar(rs), { est: c ? (estTxt[c.estrutura] || '—') + (c.lance_valor != null ? ' · B' + f(+c.lance_valor, 0) : '') : '', orc: orcTxt([c]) });
+          push(2, set, rs[0].conjunto_nome || set, soma(rs), { est: c ? [estTxt[c.estrutura], c.lance_valor != null ? 'lance ' + f(+c.lance_valor, 2) : ''].filter(Boolean).join(' · ') : '', orc: orcTxt([c]) });
           if (!abertos[set]) continue;
           for (const a of rs.sort((x, y) => y.spend - x.spend)) {
-            push(3, a.meta_ad_id, a.cr ? a.cr + ' · ' + (a.anuncio_nome || '') : a.anuncio_nome || a.meta_ad_id, this.somar([a]),
+            push(3, a.meta_ad_id, a.cr ? a.cr + ' · ' + (a.anuncio_nome || '') : a.anuncio_nome || a.meta_ad_id, soma([a]),
               { folha: true, est: a.status && a.status !== 'ACTIVE' ? a.status.toLowerCase() : '', mini: (D.midias || {})[a.meta_video_id] || (a.cr ? (D.minisCr || {})[a.cr] : null), tg: a.cr ? (D.links || {})[a.cr] : null });
           }
         }
       }
     }
 
-    /* Fechamento diário: dia × conta + carteira (lucro e comissão), do ciclo atual ou do anterior */
-    const fechK = S.fechC === 'anterior' && D.cicloAnt ? 'anterior' : 'atual', FC = fechK === 'anterior' ? D.cicloAnt : C;
+    /* Fechamento diário: um dia por linha, do ciclo atual ou do anterior */
+    const fechK = S.fechC === 'anterior' && CA ? 'anterior' : 'atual', FC = fechK === 'anterior' ? CA : C;
+    const contasF = [...new Set(D.dias.map((r) => r.conta))];
+    const fc = contasF.includes(S.fechConta) ? S.fechConta : 'todas';
     const diasC = []; for (let d = FC.inicio; d <= FC.fim && d <= ref; d = this.menos(d, -1)) diasC.push(d);
-    let taxaF = com.taxa, cartF = Cart ? { spend: Cart.spend, receita: Cart.receita } : null;
-    if (Cart && fechK === 'anterior') {
-      let sp = 0, rc = 0, cp = 0;
-      for (const d of diasC) { const x = Cart.porDia[d]; if (x) { sp += x[0]; rc += x[1]; cp += x[2] || 0; } }
-      const cpa = cpaR(sp, cp);
-      taxaF = cpa == null ? 0 : cpa < Cart.f1 ? Cart.p1 : cpa <= Cart.f2 ? Cart.p2 : Cart.p3;
-      cartF = { spend: sp, receita: rc };
+    const comCol = !!Cart && fc === 'todas', txF = fechK === 'anterior' ? txAn : txAt;
+    const hds = ['dia', 'gasto', 'vendas Meta', 'vendas reais', 'receita líq.', 'lucro', 'margem', 'CPA real · ger.'].concat(comCol ? ['comissão'] : [], ['lucro acum.']);
+    const filtro = (r) => fc === 'todas' || r.conta === fc;
+    let lAc = 0, comAnt = 0; const linF = [];
+    for (const d of diasC) {
+      const s = this.somar(D.dias.filter((r) => r.dia === d && filtro(r)), sub); lAc += s.lucro;
+      linF.push({ d, s, acum: lAc, com: delta[d] || 0 }); comAnt += delta[d] || 0;
     }
-    const cels = [], contasF = [...new Set(D.dias.map((r) => r.conta))];
-    for (const conta of contasF) {
-      cels.push({ v: ((D.contas || {})[conta] || {}).nome || conta, cls: 'l', title: conta });
-      let tot = 0;
-      for (const d of diasC) { const s = this.somar(D.dias.filter((r) => r.dia === d && r.conta === conta)); tot += s.lucro; cels.push({ v: s.spend || s.compras ? lucroTxt(s.lucro) : '', cls: clsL(s.lucro), title: br(d) + ' · gasto US$ ' + f(s.spend, 0) + ' · ' + f(s.vendas, 1) + ' vendas' }); }
-      cels.push({ v: lucroTxt(tot), cls: 'tot ' + clsL(tot), title: 'lucro no ciclo' });
-    }
-    if (contasF.length > 1) {
-      cels.push({ v: 'todas', cls: 'l tot', title: '' });
-      let tot = 0;
-      for (const d of diasC) { const s = this.somar(D.dias.filter((r) => r.dia === d)); tot += s.lucro; cels.push({ v: s.spend || s.compras ? lucroTxt(s.lucro) : '', cls: 'tot ' + clsL(s.lucro), title: '' }); }
-      cels.push({ v: lucroTxt(tot), cls: 'tot ' + clsL(tot), title: '' });
-    }
-    if (Cart) {
-      for (const [rot, fn] of [['carteira · lucro', (l) => l], ['carteira · comissão', (l) => l * taxaF]]) {
-        cels.push({ v: rot, cls: 'l cart', title: 'contas da sua carteira, com os recortes de país' });
-        let tot = 0;
-        for (const d of diasC) { const x = Cart.porDia[d] || [0, 0], v = fn(x[1] - x[0]); tot += v; cels.push({ v: x[0] ? lucroTxt(v) : '', cls: 'cart ' + clsL(v), title: '' }); }
-        cels.push({ v: lucroTxt(rot.includes('comissão') ? Math.max(0, cartF.receita - cartF.spend) * taxaF : tot), cls: 'tot cart ' + clsL(tot), title: rot.includes('comissão') ? 'faixa ' + this.f(taxaF * 100, 0) + '% no ciclo' : '' });
-      }
+    const tot = this.somar(D.dias.filter((r) => r.dia >= FC.inicio && r.dia <= FC.fim && filtro(r)), sub);
+    const linhaF = (rot, s, com, ac, k, title) => {
+      const c = cpaR(s.spend, s.compras);
+      const out = [{ v: rot, cls: 'c l ' + k, title: title || '' }, { v: m(s.spend), cls: 'c ' + k }, { v: f(s.compras, 0), cls: 'c ' + k }, { v: f(s.vr, 0), cls: 'c ' + k },
+        { v: m(s.receita), cls: 'c ' + k }, { v: m(s.lucro), cls: 'c ' + k + ' ' + cls(s.lucro) }, { v: s.receita > 0 ? pct(s.lucro / s.receita) : '—', cls: 'c ' + k + ' ' + cls(s.lucro) },
+        { v: c == null ? '—' : f(c) + ' · ' + f(s.spend / 100 / s.compras), cls: 'c ' + k }];
+      if (comCol) out.push({ v: m(com), cls: 'c ' + k + ' ' + cls(com) });
+      out.push({ v: ac == null ? '' : m(ac), cls: 'c ' + k + ' ' + cls(ac) });
+      return out.map((o) => ({ title: '', ...o }));
+    };
+    const fcels = linhaF('total', tot, comAnt, null, 'tot ttl', 'total do ciclo até hoje');
+    for (const r of linF.slice().reverse()) {
+      const w = new Date(r.d + 'T12:00:00Z').getUTCDay();
+      fcels.push(...linhaF(DS[w] + ' ' + br(r.d), r.s, r.com, r.acum, w === 0 || w === 6 ? 'fds' : '', ''));
     }
 
     return {
       tema, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
-      escopo: D.escopo, syncTxt: D.sync, subTxt: f(sub, 2),
-      tituloSub: 'Quanto está entrando e saindo hoje, na semana e no ciclo da Apple, por conta até o anúncio. Hoje é ' + br(ref) + '; o ciclo ' + (C.nome || '') + ' fecha em ' + br(C.fim) + '.',
-      placar, prev, com,
+      escopo: D.escopo, syncTxt: D.sync,
+      tituloSub: DS[dow] + ' ' + br(ref) + ' · dia no horário de Brasília · ciclo Apple ' + (C.nome || '') + ' ' + br(C.inicio) + ' a ' + br(C.fim),
+      kpis,
+      dreCols: cols.map((c) => ({ t: c.t, sub: c.sub, cls: 'c hd' + (c.k === jan ? ' on' : ''), on: c.k === jan ? 'true' : 'false', pick: () => c.pick && this.setState({ janArv: c.pick }) })),
+      dreCels, dreN: cols.length, dreMin: 190 + cols.length * 104,
+      dreSub: 'estimado · receita pelo país de cada venda · clique numa coluna para abrir a lista por conta nela',
+      dreNota: [semHist ? semHist + ' conjunto(s) ativos sem histórico fora do previsto' : '', baixa ? 'previsto com confiança baixa: pouca venda na base' : ''].filter(Boolean).join(' · '),
       janelasArv: [['hoje', 'hoje'], ['ontem', 'ontem'], ['semana', 'semana'], ['ciclo', 'ciclo']].map(([k, t]) => ({ t, cls: k === jan ? 'on' : '', pick: () => this.setState({ janArv: k }) })),
-      arvSub: 'abra cada linha para descer · orçamento e previsto são de hoje · gasto, vendas e lucro da janela "' + jan + '"',
+      arvSub: (cols.find((c) => c.k === jan) || cols[0]).t + ' · abra cada linha para descer · vendas na Meta · CPI = gasto ÷ instalação · orçamento e previsto de hoje',
       linhas, semLinhas: linhas.length === 0,
-      fech: { n: diasC.length, min: diasC.length > 2 ? 150 + diasC.length * 64 + 90 : 0, dias: diasC.map(br), cels,
-        nome: FC.nome || '', sub: br(FC.inicio) + ' a ' + br(FC.fim) + (FC.pagamento_estimado ? ' · pagamento estimado ' + br(FC.pagamento_estimado) : '') + ' · comissão do dia pela faixa do ciclo' + (fechK === 'atual' ? ' até agora' : ''),
-        ciclos: [['atual', 'ciclo atual'], ['anterior', 'ciclo anterior']].map(([k, t]) => ({ t, cls: k === fechK ? 'on' : '', pick: () => this.setState({ fechC: k }) })),
-        nota: 'Passe o mouse num dia para ver gasto e vendas. Lucro estimado: vendas reais × receita líquida do país − gasto.' },
+      fech: { n: hds.length - 1, min: 92 + (hds.length - 1) * 88, hds: hds.map((t, i) => ({ t, cls: 'c hd' + (i === 0 ? ' l' : '') })), cels: fcels,
+        nome: FC.nome || '', sub: br(FC.inicio) + ' a ' + br(FC.fim) + (FC.pagamento_estimado ? ' · pagamento ' + br(FC.pagamento_estimado) : '') + (comCol ? ' · comissão a ' + f(txF * 100, 0) + '%' : ''),
+        contas: [['todas', 'todas']].concat(contasF.map((c) => [c, ((D.contas || {})[c] || {}).nome || c])).map(([k, t]) => ({ t, cls: k === fc ? 'on' : '', pick: () => this.setState({ fechConta: k }) })),
+        ciclos: [['atual', 'atual'], ['anterior', 'anterior']].map(([k, t]) => ({ t, cls: k === fechK ? 'on' : '', pick: () => this.setState({ fechC: k }) })) },
     };
   }
 }

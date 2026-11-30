@@ -11,7 +11,10 @@ const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SYNC_KEY = Deno.env.get("META_SYNC_KEY");
 const RECENTE = 3;       // dias sempre recoletados (conversões ainda chegando)
 const BLOCO = 14;        // dias de histórico por chamada
-const INTERVALO = { base: 30, pais: 60, idade: 60, posicionamento: 60 } as Record<string, number>;
+const INTERVALO = { base: 15, hora: 15, pais: 60, idade: 60, posicionamento: 60 } as Record<string, number>;
+// passada `hora`: só contas fora do fuso de Brasília; histórico por hora a partir desta data, em blocos de 7 dias
+const HORA_DESDE = "2026-10-01";
+const BLOCO_HORA = 7;
 
 type Row = Record<string, unknown>;
 class LimiteMeta extends Error {}
@@ -85,9 +88,9 @@ const val = (list: unknown, types: string[]) => {
 const vid = (list: unknown) => act(list, ["video_view"]);
 
 const INSTALLS = ["omni_app_install", "mobile_app_install", "app_install"];
-// Venda = assinatura do app. A Meta entrega no campo `conversions`, não em `actions`.
+// Venda = assinatura do app (subscribe), no campo `conversions`. Compra do pixel do site (`purchase`) NÃO é venda:
+// em 12 e 13/11/2026 ela entrou como venda por engano (2 vendas a mais na Externo).
 const SUBSCRIBES = ["subscribe_mobile_app", "subscribe_total"];
-const PURCHASES = ["omni_purchase", "app_custom_event.fb_mobile_purchase", "purchase", "offsite_conversion.fb_pixel_purchase"];
 const INSIGHT_FIELDS = [
   "ad_id", "spend", "impressions", "reach", "unique_inline_link_clicks", "actions",
   "video_p25_watched_actions", "video_p50_watched_actions", "video_p75_watched_actions",
@@ -98,6 +101,8 @@ const PASSES: Record<string, { breakdowns?: string; key: (r: Row) => Partial<Row
   pais: { breakdowns: "country", key: (r) => ({ pais: r.country }) },
   idade: { breakdowns: "age", key: (r) => ({ idade: r.age }) },
   posicionamento: { breakdowns: "publisher_platform,platform_position", key: (r) => ({ posicionamento: `${r.publisher_platform}:${r.platform_position}` }) },
+  // gasto e vendas por hora do fuso da conta → resultados_hora (o painel remonta o dia de Brasília)
+  hora: { breakdowns: "hourly_stats_aggregated_by_advertiser_time_zone", key: () => ({}) },
 };
 
 const dayIn = (tz: string, d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(d);
@@ -199,13 +204,30 @@ async function syncParte(token: string, account: string, part: string, janelas: 
     dia: r.date_start, meta_ad_id: r.ad_id, pais: "*", idade: "*", posicionamento: "*", ...key,
     spend: num(r.spend) ?? 0, impressoes: num(r.impressions) ?? 0, alcance: num(r.reach),
     cliques_link_unicos: num(r.unique_inline_link_clicks), instalacoes: act(r.actions, INSTALLS),
-    compras: act(r.conversions, SUBSCRIBES) ?? act(r.actions, PURCHASES) ?? 0,
+    compras: act(r.conversions, SUBSCRIBES) ?? 0,
     valor_meta: val(r.conversion_values, SUBSCRIBES),
     video_3s: vid(r.actions), video_p25: vid(r.video_p25_watched_actions), video_p50: vid(r.video_p50_watched_actions),
     video_p75: vid(r.video_p75_watched_actions), video_p95: vid(r.video_p95_watched_actions),
     thruplays: vid(r.video_thruplay_watched_actions), acoes: r.actions ?? null, conversoes: r.conversions ?? null,
     atualizado_em: new Date().toISOString(),
   });
+
+  if (part === "hora") {
+    const known = new Set<string>((await sb(`veiculacoes?select=meta_ad_id&conta=eq.${account}`)).map((r: Row) => String(r.meta_ad_id)));
+    let resultados = 0;
+    for (const [since, until] of janelas) {
+      await insights(token, account, since, until, p.breakdowns, async (rows) => {
+        const out = rows.filter((r) => known.has(String(r.ad_id))).map((r) => ({
+          meta_ad_id: r.ad_id, dia: r.date_start, hora: parseInt(String(r.hourly_stats_aggregated_by_advertiser_time_zone).slice(0, 2), 10),
+          spend: num(r.spend) ?? 0, compras: act(r.conversions, SUBSCRIBES) ?? 0,
+          instalacoes: act(r.actions, INSTALLS), impressoes: num(r.impressions) ?? 0, atualizado_em: new Date().toISOString(),
+        }));
+        await upsert("resultados_hora", out, "meta_ad_id,dia,hora");
+        resultados += out.length;
+      });
+    }
+    return { resultados };
+  }
 
   if (part !== "base") {
     const known = new Set<string>((await sb(`veiculacoes?select=meta_ad_id&conta=eq.${account}`)).map((r: Row) => String(r.meta_ad_id)));
@@ -341,15 +363,17 @@ Deno.serve(async (req) => {
     if (info.timezone_name && info.timezone_name !== conta.fuso) {
       await sb(`contas?act_id=eq.${account}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ fuso: info.timezone_name, moeda: info.currency ?? null }) });
     }
+    if (part === "hora" && tz === "America/Sao_Paulo") throw new Error("conta já está no fuso de Brasília: passada hora desnecessária");
     const hoje = dayIn(tz);
     const janelas: [string, string][] = [[somaDias(hoje, -(RECENTE - 1)), hoje]];
     // histórico pendente: um bloco por chamada, voltando no tempo até sync_desde
     let novoBackfill: string | null = estado?.backfill_ate ?? hoje;
     const recenteIni = somaDias(hoje, -(RECENTE - 1));
-    const limite = conta.sync_desde as string | null;
+    const limite = part === "hora" ? [conta.sync_desde ?? HORA_DESDE, HORA_DESDE].sort().pop()! : conta.sync_desde as string | null;
+    const bloco = part === "hora" ? BLOCO_HORA : BLOCO;
     const topo = [novoBackfill, recenteIni].sort()[0];
     if (limite && topo > limite) {
-      const ate = somaDias(topo, -1), de = [somaDias(ate, -(BLOCO - 1)), limite].sort().pop()!;
+      const ate = somaDias(topo, -1), de = [somaDias(ate, -(bloco - 1)), limite].sort().pop()!;
       if (de <= ate) { janelas.push([de, ate]); novoBackfill = de; }
     }
     const crs = new Set<string>((await sb("ativos?select=cr")).map((r: Row) => r.cr));

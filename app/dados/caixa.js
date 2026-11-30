@@ -1,14 +1,13 @@
-// Caixa: placar (hoje, ontem, semana, ciclo da Apple), previsto de hoje, árvore conta → anúncio
-// e fechamento diário. Fontes: financeiro() (escopo da barra), conjuntos_hoje (previsão, lance,
-// orçamento) e carteira_agg (faixa e comissão, sempre da carteira de quem vê).
+// Caixa: resumo, demonstrativo de resultado (hoje, previsto, ontem, semana, ciclos da Apple), árvore
+// conta → anúncio e fechamento diário. Tudo no dia de Brasília. Fontes: financeiro() (escopo da barra;
+// carteira para a comissão; monju para a operação total) e conjuntos_hoje (previsão, lance, orçamento).
 import { menosDias, cicloDe, inicioSemana } from './base.js';
 
 export default {
   recarrega: [],
   // Cards do antigo Cockpit, agora seções da Caixa (sem duplicar "Lucro e comissão", que o placar já mostra)
   secoes: [
-    { id: 'acao', tela: 'Main', antes: 'Placar', cards: [['Alertas que pedem ação', 'c12']] },
-    { id: 'faixa', tela: 'Main', antes: 'Contas, campanhas, conjuntos e anúncios', titulo: 'Faixa, CPA e meta',
+    { id: 'faixa', tela: 'Main', antes: '', titulo: 'Faixa, CPA e meta',
       sub: 'em que faixa a operação está, quanto ainda dá para testar, por que o CPA mudou e o ritmo da meta do ciclo · a régua tem seu próprio período',
       cards: [['Posição na régua de faixas', 'c7'], ['Orçamento de CPA', 'c5'], ['Degrau de comissão', 'c5'], ['Decomposição do CPA', 'c7'], ['Progresso da meta', 'c12']] },
   ],
@@ -16,10 +15,12 @@ export default {
     const ref = ctx.ref, ontem = menosDias(ref, 1), C = cicloDe(ref), CA = cicloDe(menosDias(C.inicio, 1));
     const [R, escopo, sync, regras] = await Promise.all([ctx.regras(), ctx.escopo(), ctx.sync(), ctx.tabela('regras', 'conta_operacao')]);
     const desdeDias = CA.inicio; // ciclo anterior inteiro, para o fechamento poder mostrá-lo
-    const [dias, diasOp, aHoje, aOntem, aSemana, aCiclo, base, contas, conjuntos] = await Promise.all([
+    const [dias, diasOp, diasCart, aHoje, aOntem, aSemana, aCiclo, base, contas, conjuntos] = await Promise.all([
       ctx.financeiro(desdeDias, ref, 'dia_conta'),
       // operação inteira (todas as contas nossas), sempre, para o placar
       ctx.financeiro(desdeDias, ref, 'dia_conta', 'monju'),
+      // carteira de quem vê, sempre, para faixa e comissão
+      R.carteira ? ctx.financeiro(desdeDias, ref, 'dia_conta', 'carteira') : [],
       ctx.financeiro(ref, ref), ctx.financeiro(ontem, ontem),
       ctx.financeiro(inicioSemana(ref), ref), ctx.financeiro(C.inicio, ref),
       ctx.financeiro(menosDias(ref, 9), menosDias(ref, 3), 'dia_conta'),
@@ -48,14 +49,9 @@ export default {
     // Comissão: carteira de quem vê, no ciclo (faixa pelo CPA real misturado do ciclo)
     let carteira = null;
     if (cart) {
-      const porDia = await ctx.aggC(['dia'], { desde: CA.inicio, ate: ref });
-      const pd = {}; let spend = 0, compras = 0, receita = 0;
-      for (const r of porDia) {
-        pd[r.dia] = [+r.spend, +r.receita_liq || 0, +r.compras];
-        if (r.dia < C.inicio) continue;
-        spend += +r.spend; compras += +r.compras; receita += +r.receita_liq || 0;
-      }
-      carteira = { spend, compras, receita, porDia: pd, f1: R.faixa15, f2: R.faixa10, p1: R.p1, p2: R.p2, p3: R.p3 };
+      const pd = {};
+      for (const r of diasCart) { const x = (pd[r.dia] ||= [0, 0, 0]); x[0] += +r.spend; x[1] += +r.receita; x[2] += +r.compras; }
+      carteira = { porDia: pd, f1: R.faixa15, f2: R.faixa10, p1: R.p1, p2: R.p2, p3: R.p3 };
     }
 
     // Miniatura do vídeo e link do Telegram do CR (preview)
@@ -71,7 +67,7 @@ export default {
     return {
       __estado: 'escala',
       sync: sync.erro ? `sincronização falhou às ${sync.hhmm}` : sync.txt,
-      sub: R.subatrib, ref, ciclo: C, cicloAnt: CA,
+      sub: R.subatrib, taxa: R.taxaLoja, escopoK: escopo, ref, ciclo: C, cicloAnt: CA,
       contas: Object.fromEntries(contas.map((c) => [c.act_id, { nome: c.nome, fuso: c.fuso }])),
       dias, diasOp, arvore: { hoje: aHoje, ontem: aOntem, semana: aSemana, ciclo: aCiclo },
       conjuntos: conjuntos.filter((c) => contasE.has(c.conta)),

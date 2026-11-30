@@ -133,9 +133,13 @@ As seções reaproveitam os cards e os cálculos das telas de origem (`app/secoe
 
 ## Caixa, Método e ciclo da Apple (29/11/2026)
 
+**Dia de Brasília (30/11/2026):** a Meta entrega o dia no fuso de cada conta, e a Monju 6 e a Lucas - Pessoal estão em Los Angeles (4 a 5 h atrás). Para essas contas, o `meta-sync` roda a passada `hora` (a cada 15 min, histórico desde 01/10/2026) e grava gasto e vendas por hora em `resultados_hora`. A view `resultados_brt` remonta o dia de Brasília em todas as contas, e a função `financeiro` lê dela. Base e hora sincronizam a cada 15 min. As telas que usam `carteira_agg` (régua, orçamento de CPA, Explorador) continuam no dia da conta.
+
+**Vendas inteiras:** venda real = compras na Meta ÷ 0,80, arredondada em cada dia de cada conta; os períodos somam esses inteiros. A receita continua pela estimativa sem arredondar.
+
 | Tela | O que faz |
 |---|---|
-| **Caixa** (abre primeiro) | Lucro de hoje, ontem, semana (domingo a sábado) e ciclo da Apple; previsto de hoje; árvore conta → campanha → conjunto → anúncio com estrutura, lance, orçamento, previsto, gasto, vendas, CPA real · ger. e lucro; fechamento diário por conta, com o lucro e a comissão da carteira em cada dia (ciclo atual ou anterior). |
+| **Caixa** (abre primeiro) | Formato de DRE, no dia de Brasília. Resumo (sua comissão do ciclo, lucro de hoje, previsto de hoje, lucro do ciclo, pagamento da Apple); demonstrativo com as colunas hoje, previsto do dia, ontem, semana, ciclo atual e ciclo anterior, e as linhas vendas na Meta, vendas reais, receita bruta, taxa Apple, receita líquida, mídia, lucro operacional, margem, ROAS, CPA real · ger., lucro por venda, comissão da carteira e lucro da operação total; resultado por conta → campanha → conjunto → anúncio; fechamento diário (um dia por linha, por conta ou todas, com comissão e lucro acumulado). Vendas sempre inteiras. |
 | **Método** (era Pipeline) | Gasto por estrutura (limite de lance, sem teto, vitalício) contra a divisão 50/20/30 do método; funil de criativos; lotes de limite de lance com o veredito de cada criativo, uso do orçamento ("o orçamento limita" ou "o lance limita") e se o CPA ficou abaixo do lance; vencedores vivos × necessários; acerto por origem; fila de vídeos prontos. |
 
 **Ciclo da Apple:** a Apple fecha por mês fiscal de 4 ou 5 semanas, de domingo a sábado, e paga cerca de 33 dias depois, numa quinta-feira; a página oficial diz "até 45 dias". Comissão, faixa e meta passam a ser apuradas no ciclo (tabela `ciclos_apple`, ano fiscal 2027; `pagamento_estimado` é estimativa e pode ser corrigido). O alvo diário da meta é `meta mensal × 12 ÷ 364 × rampa`.
