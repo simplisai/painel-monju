@@ -131,6 +131,36 @@ As seções reaproveitam os cards e os cálculos das telas de origem (`app/secoe
 
 **Miniaturas:** a URL de miniatura da Meta expira em poucos dias (403). O `meta-sync` copia cada miniatura (até 60 por conta a cada passada, uma chamada por vídeo, porque a API v26 não aceita mais `?ids=`) para o bucket público `miniaturas` e grava a URL permanente em `midias.miniatura_arquivo`. Se o vídeo não devolve imagem, usa a do criativo do anúncio (360×640). Cada tentativa fica em `midias.miniatura_tentada_em`, e o vídeo sem imagem só é tentado de novo depois de 7 dias, para não travar a fila. O relatório de cada passada (tabela `auditoria`) traz `miniaturas` com o que foi achado, baixado e salvo. Criativo que nunca rodou na Meta recebe um quadro do arquivo no TG Drive (`ativos.miniatura`, bucket `miniaturas/cr/`). A view `ativo_miniatura` dá uma miniatura por CR. Aparecem na galeria e na ficha de Ativos, na lista por conta da Caixa, nos lotes e no funil do Método e no catálogo de Vínculos. O canal do Telegram é privado: o painel não embute o vídeo, só oferece o link "abrir no Telegram".
 
+## Acervo completo (01/12/2026)
+
+Aba **Acervo completo** dentro de Ativos criativos (`#/Acervo`, ao lado de **Desempenho**). Mostra o inventário inteiro, sem seletor de escopo e só lendo dados: `ui_canvas/Acervo.dc.html` + `app/dados/acervo.js`.
+
+| Bloco | Fonte |
+|---|---|
+| Placar: anúncios por papel de conta (operação, outras Monju, benchmark, nunca somados), mídias CR no ar e paradas, peças aprovadas e já usadas, conceitos e teses | `veiculacoes` × `contas`, `ativos`, `mapa_midias`, `componentes`, `ativo_componentes`, `conceitos`, `teses` |
+| Peças por tipo × estado (clique filtra o explorador) | `componentes` |
+| Pendências | `mapa_pendencias` |
+| Cobertura por conceito (clique filtra o explorador) | `mapa_cobertura` |
+| Mídias completas (CR): conceito, família, origem, peças, anúncios ativos, gasto e compras de 7 dias, link do Telegram | `ativos` + `mapa_midias` somado por CR |
+| Explorador de peças: miniatura, filtros por mídia, tipo, estado, conceito, uso (usada em CR ou livre) e busca; peças com arquivo primeiro; 60 por vez | `componentes` + `ativo_componentes` |
+
+**Ver, ouvir e miniaturas (só no Mac).** Clicar numa peça ou num CR abre o **visualizador**, com player de vídeo, player de áudio, imagem em tamanho real e botão para baixar. O arquivo vem do TG Drive pela sessão do `td` do Mac: o `app/servidor.py` baixa com `td get` quando alguém abre (cerca de 3 s para um vídeo de peça e 5 a 10 s para um CR ou um PNG de 6 MB) e serve com Range, para avançar no vídeo. **Só a miniatura fica guardada** (`~/Library/Caches/monju-painel/mini`, uns 25 KB cada). O arquivo completo é temporário: o que foi baixado só para gerar a miniatura sai na hora, o que foi aberto no player é apagado 10 min depois do último acesso, e tudo é apagado quando o servidor reinicia. Nada vai para o Supabase, e o canal continua privado.
+
+| Endereço local | O que faz |
+|---|---|
+| `/midia/status` | O painel só mostra os players quando responde `ok` (no Netlify não existe, e o visualizador avisa que a prévia é só no Mac) |
+| `/midia?a=td:/projetos/monju/...` | Arquivo original, do cache. Pedido de player passa na frente das miniaturas |
+| `/midia/mini?a=...` | Miniatura JPG de 320 px gerada com ffmpeg em segundo plano. Enquanto não existe, devolve um marcador cinza e a página tenta de novo a cada 4 s, para a lista não ocupar as 6 conexões do navegador |
+
+**Em outro Mac:** a prévia funciona em qualquer Mac que rode o painel pelo servidor local (`python3 app/servidor.py` e `http://127.0.0.1:5179/app/`), e não pelo endereço do Netlify. O Mac precisa de:
+1. `td` instalado e logado numa conta que seja membro do canal `Monju Midias [TD]`, com `td init --bind-channel` feito (ver `CATALOGO_CRIATIVOS/TG_DRIVE.md`). Confira com `td doctor`.
+2. `ffmpeg` no PATH (`brew install ffmpeg`), só para as miniaturas; sem ele, o player funciona e a lista fica sem miniatura.
+3. `app/config.local.js` com a URL e a chave publicável do Supabase (não vai para o GitHub).
+
+Só caminhos dentro de `/projetos/monju/` são aceitos. Na lista de CRs aparecem só as miniaturas já guardadas (gerar uma exigiria baixar o vídeo inteiro). O webdav do `td` foi testado e descartado: levou 19 s por vídeo, contra 3 s do `td get`. Para ver as mídias fora do Mac (celular, painel online, outra pessoa), o caminho previsto é um bot no canal + uma função do Supabase que repassa o arquivo.
+
+As tabelas grandes são lidas em blocos de 1000 linhas (limite do Supabase). As linhas das tabelas são grades de `div`, porque o parser de HTML tira `<sc-for>` de dentro de `<table>`.
+
 ## Caixa, Método e ciclo da Apple (29/11/2026)
 
 **Dia de Brasília (30/11/2026):** a Meta entrega o dia no fuso de cada conta, e a Monju 6 e a Lucas - Pessoal estão em Los Angeles (4 a 5 h atrás). Para essas contas, o `meta-sync` roda a passada `hora` (a cada 15 min, histórico desde 01/10/2026) e grava gasto e vendas por hora em `resultados_hora`. A view `resultados_brt` remonta o dia de Brasília em todas as contas, e a função `financeiro` lê dela. Base e hora sincronizam a cada 15 min. As telas que usam `carteira_agg` (régua, orçamento de CPA, Explorador) continuam no dia da conta.

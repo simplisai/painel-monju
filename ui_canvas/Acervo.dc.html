@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Acervo de criativos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./monju.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.tile{background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile .sub{font-size:12px;color:var(--tx2)}
+.tbw{overflow-x:auto;max-width:100%}
+.tbw.alta{max-height:620px;overflow-y:auto}
+.tb{display:flex;flex-direction:column;min-width:var(--min,640px);font-size:13px}
+.tr{display:grid;grid-template-columns:var(--cols);gap:0 4px;border-bottom:1px solid var(--line)}
+.tr>span{padding:7px 6px;min-width:0;overflow-wrap:anywhere}
+.tr.h{position:sticky;top:0;background:var(--s1);border-bottom-color:var(--line2);z-index:1}
+.tr.h>span{font-family:var(--f-mo);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);padding:6px}
+.tr.cl{cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:var(--tx);font:inherit;text-align:left;padding:0;width:100%}
+.tr:not(.h):hover{background:var(--s2)}
+.tr .n{text-align:right;font-family:var(--f-mo);white-space:nowrap}
+.tr .z{color:var(--tx3)}
+.tr.h .n{white-space:normal;overflow-wrap:normal;hyphens:none;letter-spacing:.02em}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.filtros label{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.campo{font:inherit;font-family:var(--f-mo);font-size:13px;padding:7px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--s2);color:var(--tx);box-sizing:border-box;min-width:0}
+.campo:focus{outline:2px solid var(--ac);outline-offset:1px}
+.st{display:inline-block;border-radius:4px;padding:1px 7px;font-family:var(--f-mo);font-size:11px;white-space:nowrap;border:1px solid var(--line2)}
+.st.ok{border-color:var(--z15);color:var(--tx)}
+.st.rev{border-style:dashed;color:var(--tx2)}
+.st.no{border-color:var(--z0);color:var(--tx2)}
+.cam{font-family:var(--f-mo);font-size:11px;color:var(--tx3);overflow-wrap:anywhere}
+.tr>span.th{padding:4px 6px}
+.mini-p{width:44px;height:58px;object-fit:cover;border-radius:4px;background:var(--s3);display:flex;align-items:center;justify-content:center;color:var(--tx3);font-size:16px}
+.tr.on{box-shadow:inset 3px 0 0 var(--ac);background:var(--s2)}
+.ver{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+.ver video,.ver img.g{width:100%;max-height:560px;border-radius:8px;background:#000;display:block;object-fit:contain}
+.ver audio{width:100%}
+.ver .som{height:120px;border-radius:8px;background:var(--s2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--tx3)}
+@media (max-width:820px){.ver{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div class="mj" data-tema="{{tema}}" data-estado="escala">
+
+<header class="mj-top">
+<div class="mj-marca">MONJU <small>painel estratégico</small></div>
+<nav class="mj-nav" aria-label="Telas">
+<a href="Caixa.dc.html">Caixa</a>
+<a href="Ativos.dc.html">Ativos criativos</a>
+</nav>
+<div class="mj-escopo">acervo inteiro · todas as contas e lotes · somente leitura</div>
+</header>
+
+<div class="mj-bar">
+<span class="lbl">Acervo</span>
+<span class="mono dim3" style="font-size: 12px">{{resumo}}</span>
+<span class="sp"></span>
+<button type="button" class="btn min" onClick="{{toggleTema}}">tema {{temaOutro}}</button>
+</div>
+
+<main class="mj-main">
+<div class="mj-titulo">
+<h1>Acervo de criativos</h1>
+<p>Tudo o que temos: anúncios, mídias completas (CR) e cada peça de produção, por conceito e estado.</p>
+</div>
+
+<div class="g">
+
+<section class="card c12" aria-label="Placar do acervo">
+<div class="card-h"><h2>Placar do acervo</h2><p>anúncio → mídia (CR) → peça · contas de papéis diferentes não se somam</p></div>
+<div class="placar">
+<sc-for list="{{placar}}" as="p" hint-placeholder-count="6">
+<div class="tile"><span class="lbl">{{p.rot}}</span><span class="num lg">{{p.v}}</span><span class="sub">{{p.sub}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section class="card c7" aria-label="Peças por tipo e estado">
+<div class="card-h"><h2>Peças por tipo e estado</h2><p>clique numa linha para filtrar o explorador</p></div>
+<div class="tbw">
+<div class="tb" style="--cols: minmax(150px,1.6fr) repeat(7,minmax(56px,1fr)); --min: 620px">
+<div class="tr h"><span>tipo</span><sc-for list="{{estados}}" as="e" hint-placeholder-count="6"><span class="n">{{e.rot}}</span></sc-for><span class="n">total</span></div>
+<sc-for list="{{matriz}}" as="m" hint-placeholder-count="8">
+<button type="button" class="tr cl" onClick="{{m.pick}}"><span><b>{{m.papel}}</b> <span class="dim3 mono" style="font-size: 11px">{{m.midia}}</span></span><sc-for list="{{m.cel}}" as="c" hint-placeholder-count="6"><span class="{{c.cls}}">{{c.v}}</span></sc-for><span class="n"><b>{{m.total}}</b></span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="card c5" aria-label="Pendências do acervo">
+<div class="card-h"><h2>Pendências</h2><p>o que falta classificar ou ligar</p></div>
+<div class="col" style="gap: 10px">
+<sc-for list="{{pendencias}}" as="p" hint-placeholder-count="4">
+<div class="row" style="justify-content: space-between; gap: 12px"><span>{{p.rot}}</span><b class="mono">{{p.n}}</b></div>
+</sc-for>
+<a class="btn min" href="Vinculos.dc.html" style="align-self: flex-start">ligar vídeos às mídias</a>
+</div>
+</section>
+
+<section class="card c12" aria-label="Cobertura por conceito">
+<div class="card-h"><h2>Cobertura por conceito</h2><p>mídias e clipes aprovados de cada ângulo · livre = ainda não entrou em nenhuma mídia</p></div>
+<div class="tbw">
+<div class="tb" style="--cols: minmax(140px,1.2fr) minmax(220px,3fr) repeat(6,minmax(64px,.7fr)) minmax(110px,1.2fr); --min: 980px">
+<div class="tr h"><span>conceito</span><span>dor</span><span class="n">mídias</span><span class="n">no ar</span><span class="n">clipes aprov.</span><span class="n">livres</span><span class="n">livres LATAM</span><span class="n">livres BR</span><span>teses</span></div>
+<sc-for list="{{cobertura}}" as="c" hint-placeholder-count="6">
+<button type="button" class="tr cl" onClick="{{c.pick}}"><span><b class="mono">{{c.conceito}}</b></span><span class="dim">{{c.dor}}</span><span class="n">{{c.midias}}</span><span class="n">{{c.no_ar}}</span><span class="n">{{c.aprov}}</span><span class="n">{{c.livres}}</span><span class="n">{{c.latam}}</span><span class="n">{{c.br}}</span><span class="mono" style="font-size: 12px">{{c.teses}}</span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<sc-if value="{{temSel}}" hint-placeholder-val="{{ false }}">
+<section class="card c12" aria-label="Visualizador">
+<div class="card-h row" style="justify-content: space-between; gap: 12px"><div><h2>{{v.titulo}}</h2><p>{{v.sub}}</p></div><button type="button" class="btn min" onClick="{{fechar}}">fechar</button></div>
+<div class="ver">
+<div class="col" style="gap: 8px">
+<sc-if value="{{v.ehVideo}}" hint-placeholder-val="{{ false }}"><video src="{{v.src}}" poster="{{v.poster}}" controls autoplay playsinline preload="metadata"></video></sc-if>
+<sc-if value="{{v.ehImagem}}" hint-placeholder-val="{{ false }}"><img class="g" src="{{v.src}}" alt="{{v.titulo}}"></sc-if>
+<sc-if value="{{v.ehAudio}}" hint-placeholder-val="{{ false }}"><div class="som">♪</div><audio src="{{v.src}}" controls autoplay preload="metadata"></audio></sc-if>
+<sc-if value="{{v.semPrevia}}" hint-placeholder-val="{{ true }}"><div class="vazio"><b>{{v.semPreviaTit}}</b>{{v.semPreviaTxt}}</div></sc-if>
+<span class="dim3" style="font-size: 12px">{{v.espera}}</span>
+</div>
+<div class="col" style="gap: 10px; min-width: 0">
+<sc-for list="{{v.campos}}" as="c" hint-placeholder-count="6"><div class="kv"><span class="lbl">{{c.k}}</span><span style="overflow-wrap: anywhere">{{c.v}}</span></div></sc-for>
+<div class="row" style="gap: 8px; flex-wrap: wrap">
+<sc-if value="{{v.temBaixar}}" hint-placeholder-val="{{ false }}"><a class="btn min" href="{{v.src}}" download="{{v.nomeArq}}">baixar</a></sc-if>
+<sc-if value="{{v.temTg}}" hint-placeholder-val="{{ false }}"><a class="btn min" href="{{v.tg}}" target="_blank" rel="noopener">abrir no Telegram</a></sc-if>
+<sc-if value="{{v.temCr}}" hint-placeholder-val="{{ false }}"><a class="btn min" href="{{v.crHref}}">desempenho do CR</a></sc-if>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section class="card c12" aria-label="Mídias completas">
+<div class="card-h"><h2>Mídias completas (CR)</h2><p>{{midiasSub}} · clique para assistir</p></div>
+<div class="seg" role="group" aria-label="Filtro de mídias" style="align-self: flex-start">
+<sc-for list="{{midiaFiltros}}" as="b" hint-placeholder-count="3"><button type="button" class="{{b.cls}}" onClick="{{b.pick}}">{{b.rot}}</button></sc-for>
+</div>
+<div class="tbw alta">
+<div class="tb" style="--cols: 56px 80px minmax(130px,1.2fr) minmax(170px,2fr) 72px repeat(4,minmax(70px,.8fr)) 80px; --min: 1000px">
+<div class="tr h"><span></span><span>CR</span><span>conceito</span><span>família · tipo · idioma</span><span>origem</span><span class="n">peças</span><span class="n">anúncios ativos</span><span class="n">gasto 7d</span><span class="n">compras 7d</span><span>arquivo</span></div>
+<sc-for list="{{midias}}" as="m" hint-placeholder-count="6">
+<div class="{{m.cls}}" role="button" tabindex="0" onClick="{{m.pick}}" style="cursor: pointer"><span class="th"><sc-if value="{{m.temMini}}" hint-placeholder-val="{{ false }}"><img class="mini-p" src="{{m.mini}}" alt="" loading="lazy"></sc-if><sc-if value="{{m.semMini}}" hint-placeholder-val="{{ true }}"><span class="mini-p">▶</span></sc-if></span><span><b class="mono">{{m.cr}}</b></span><span class="mono" style="font-size: 12px">{{m.conceito}}</span><span>{{m.desc}}</span><span class="mono dim3" style="font-size: 12px">{{m.origem}}</span><span class="n">{{m.partes}}</span><span class="n">{{m.ativos}}</span><span class="n">{{m.spend}}</span><span class="n">{{m.compras}}</span><span><sc-if value="{{m.temTg}}" hint-placeholder-val="{{ false }}"><a class="lnk" href="{{m.tg}}" target="_blank" rel="noopener" style="font-size: 12px">Telegram</a></sc-if></span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="card c12" aria-label="Explorador de peças">
+<div class="card-h"><h2>Explorador de peças</h2><p>{{pecasSub}} · clique para ver ou ouvir</p></div>
+<div class="filtros">
+<label><span class="lbl">Mídia</span><select class="campo" onChange="{{fMidia}}"><sc-for list="{{opMidia}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}" selected="{{o.on}}">{{o.rot}}</option></sc-for></select></label>
+<label><span class="lbl">Tipo</span><select class="campo" onChange="{{fPapel}}"><sc-for list="{{opPapel}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}" selected="{{o.on}}">{{o.rot}}</option></sc-for></select></label>
+<label><span class="lbl">Estado</span><select class="campo" onChange="{{fEstado}}"><sc-for list="{{opEstado}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}" selected="{{o.on}}">{{o.rot}}</option></sc-for></select></label>
+<label><span class="lbl">Conceito</span><select class="campo" onChange="{{fConceito}}"><sc-for list="{{opConceito}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}" selected="{{o.on}}">{{o.rot}}</option></sc-for></select></label>
+<label><span class="lbl">Uso</span><select class="campo" onChange="{{fUso}}"><sc-for list="{{opUso}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}" selected="{{o.on}}">{{o.rot}}</option></sc-for></select></label>
+<label style="flex: 1 1 200px"><span class="lbl">Buscar (pessoa, lote, cena, CR)</span><input class="campo" type="search" value="{{busca}}" placeholder="enter para buscar" onChange="{{fBusca}}"></label>
+<button type="button" class="btn min" onClick="{{limpar}}">limpar filtros</button>
+</div>
+<div class="tbw alta">
+<div class="tb" style="--cols: 56px minmax(110px,1fr) 100px 104px minmax(110px,1fr) minmax(110px,1fr) minmax(200px,2.2fr) minmax(90px,.9fr) minmax(200px,2fr); --min: 1240px">
+<div class="tr h"><span></span><span>peça</span><span>tipo</span><span>estado</span><span>conceito</span><span>pessoa · mercado · idioma</span><span>o que mostra</span><span>usada em</span><span>lote · arquivo</span></div>
+<sc-for list="{{pecas}}" as="p" hint-placeholder-count="8">
+<div class="{{p.cls}}" role="button" tabindex="0" onClick="{{p.pick}}" style="cursor: pointer"><span class="th"><sc-if value="{{p.temMini}}" hint-placeholder-val="{{ false }}"><img class="mini-p" src="{{p.mini}}" alt="" loading="lazy" onLoad="{{tentarMini}}"></sc-if><sc-if value="{{p.semMini}}" hint-placeholder-val="{{ true }}"><span class="mini-p">{{p.icone}}</span></sc-if></span><span class="mono" style="font-size: 12px">{{p.unidade}}</span><span class="mono" style="font-size: 12px">{{p.papel}}</span><span><span class="{{p.stCls}}">{{p.estado}}</span></span><span class="mono" style="font-size: 12px">{{p.conceito}}</span><span style="font-size: 12px">{{p.quem}}</span><span class="dim">{{p.acao}}</span><span class="mono" style="font-size: 12px">{{p.usada}}</span><span><span class="cam" style="display: block">{{p.lote}}</span><span class="cam" style="display: block">{{p.arquivo}}</span></span></div>
+</sc-for>
+</div>
+<sc-if value="{{semPecas}}" hint-placeholder-val="{{ false }}"><div class="vazio"><b>Nenhuma peça com esses filtros</b>Limpe um filtro para ampliar.</div></sc-if>
+</div>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="align-self: center" onClick="{{mais}}">{{maisTxt}}</button></sc-if>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","claro"],"default":"escuro","section":"Aparência"},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  /* Dados de exemplo. No app: veiculacoes, ativos, mapa_midias, componentes, ativo_componentes, mapa_cobertura e mapa_pendencias (Supabase). */
+  dados() {
+    return {
+      anuncios: [{ papel: 'operacao', total: 170, ativos: 76 }, { papel: 'monju', total: 113, ativos: 7 }, { papel: 'benchmark', total: 299, ativos: 28 }],
+      midias: [
+        { cr: 'CR0001', conceito: 'NADIE_ME_DIJO', familia: 'NADIE', tipo: 'ORIGINAL', idioma: 'ES', origem_cr: null, status: 'ativo', partes: 12, ativos: 9, spend: 812, compras: 61, tg: '', arquivo: 'td:/projetos/monju/criativos/01_originais/CR0001.mp4' },
+        { cr: 'CR0014', conceito: 'NADIE_ME_DIJO', familia: 'NADIE', tipo: 'AVATAR', idioma: 'ES-MX', origem_cr: 'CR0001', status: 'ativo', partes: 4, ativos: 0, spend: 0, compras: 0, tg: '', arquivo: null }],
+      pecas: [
+        { chave: '1', unidade: 'S2-T03-BR01', midia: 'imagem', papel: 'STILL', estado: 'aprovado', conceito: 'PLATO', pessoa: 'BR01', mercado: 'BR', idioma: null, acao: 'prepara a seringa no balcão da cozinha', lote: 'LOTE_012', arquivo: 'td:/projetos/monju/partes/LOTE_012/S2-T03-BR01_t2.png', crs: [] },
+        { chave: '2', unidade: 'AR-VO-T09', midia: 'audio', papel: 'LOCUCAO', estado: 'sem_revisao', conceito: 'EFEITO_COLATERAL', pessoa: null, mercado: null, idioma: 'AR', acao: 'mexe no cabelo preocupada', lote: 'LOTE_035', arquivo: 'td:/projetos/monju/partes/LOTE_035/AR-VO-T09_t1.mp3', crs: ['CR0002'] }],
+      cobertura: [{ conceito: 'NADIE_ME_DIJO', dor: 'Ninguém me contou que existia um app', midias: 38, midias_no_ar: 17, clipes_aprovados: 64, clipes_livres: 42, clipes_livres_latam: 29, clipes_livres_br: 7, teses: 'T001 T002' }],
+      pendencias: [{ tipo: 'video_ativo_sem_midia', n: 32 }, { tipo: 'midia_sem_conceito', n: 11 }],
+      teses: 5, conceitos: 8, midiaLocal: false,
+    };
+  }
+  f(n) { return n == null || !isFinite(n) ? '—' : Math.round(n).toLocaleString('pt-BR'); }
+  renderVals() {
+    const S = this.state || {}, D = this.dados(), f = this.f, tema = S.tema || this.props.tema || 'escuro';
+    const EST = [['aprovado', 'aprovado'], ['sem_revisao', 'sem revisão'], ['sem_veredito', 'sem veredito'], ['preterido', 'preterido'], ['reprovado', 'reprovado'], ['falhou', 'falhou']];
+    const PEND = { video_ativo_sem_midia: 'vídeos com anúncio ativo sem mídia (CR)', midia_sem_conceito: 'mídias sem conceito', tese_nao_cadastrada: 'teses citadas e não cadastradas' };
+    const PAPEL = { operacao: 'operação', monju: 'outras Monju', benchmark: 'benchmark' };
+    const P = D.pecas, usadas = P.filter((p) => p.crs.length).length, aprov = P.filter((p) => p.estado === 'aprovado').length;
+    const noAr = D.midias.filter((m) => m.ativos > 0).length;
+    const loc = !!D.midiaLocal, tdp = (a) => (a && a.startsWith('td:') ? a : null);
+    const url = (a) => '/midia?a=' + encodeURIComponent(a), miniUrl = (a) => '/midia/mini?a=' + encodeURIComponent(a);
+    const nomeArq = (a) => (a || '').split('/').pop();
+    const abrir = (k, id) => { this.setState({ sel: { k, id } }); setTimeout(() => { const n = document.querySelector('[aria-label="Visualizador"]'); n && n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
+    const selP = S.sel && S.sel.k === 'p' ? P.find((p) => p.chave === S.sel.id) : null;
+    const selM = S.sel && S.sel.k === 'm' ? D.midias.find((m) => m.cr === S.sel.id) : null;
+    const alvo = selP || selM, arq = alvo ? tdp(alvo.arquivo) : null;
+    const tipoArq = selP ? selP.midia : selM ? 'video' : '';
+    const v = !alvo ? {} : {
+      titulo: selP ? (selP.unidade || selP.chave) : selM.cr,
+      sub: selP ? [selP.papel, selP.conceito, selP.lote].filter(Boolean).join(' · ') : [selM.conceito, selM.familia, selM.tipo, selM.idioma].filter(Boolean).join(' · '),
+      ehVideo: loc && !!arq && tipoArq === 'video', ehImagem: loc && !!arq && tipoArq === 'imagem', ehAudio: loc && !!arq && tipoArq === 'audio',
+      src: arq ? url(arq) : '', poster: arq && tipoArq === 'video' ? miniUrl(arq) : '', nomeArq: nomeArq(arq),
+      semPrevia: !loc || !arq,
+      semPreviaTit: !arq ? 'Sem arquivo no TG Drive' : 'Prévia só no painel do Mac',
+      semPreviaTxt: !arq ? 'Esta peça foi registrada, mas o arquivo não subiu para o canal.' : 'O arquivo vem do TG Drive pela sessão do td. Abra o painel pelo servidor local (python3 app/servidor.py) para ver e ouvir.',
+      espera: loc && arq ? 'O arquivo é baixado do Telegram ao abrir (alguns segundos) e apagado do Mac 10 min depois. A miniatura fica.' : '',
+      temBaixar: loc && !!arq, tg: (selM && selM.tg) || '', temTg: !!(selM && selM.tg), temCr: !!selM, crHref: selM ? 'Ativos.dc.html?cr=' + selM.cr : '',
+      campos: (selP ? [['estado', selP.estado], ['pessoa · mercado · idioma', [selP.pessoa, selP.mercado, selP.idioma].filter(Boolean).join(' · ') || '—'], ['o que mostra', selP.acao || '—'], ['usada em', selP.crs.length ? selP.crs.join(' ') : 'livre' + (selP.origem_cr ? ' · de ' + selP.origem_cr : '')], ['arquivo', selP.arquivo || '—']]
+        : [['origem', selM.origem_cr || 'original'], ['anúncios ativos', String(selM.ativos || 0)], ['gasto 7d', selM.spend ? 'US$ ' + f(selM.spend) : '—'], ['compras 7d', String(selM.compras || 0)], ['arquivo', selM.arquivo || '—']]).map(([k, val]) => ({ k, v: val })),
+    };
+    const fl = { midia: S.midia || '', papel: S.papel || '', estado: S.estado || '', conceito: S.conceito || '', uso: S.uso || '', busca: S.busca || '' };
+    const set = (k) => (ev) => this.setState({ [k]: ev && ev.target ? ev.target.value : '', pag: 1 });
+    const q = fl.busca.toLowerCase();
+    const filtradas = P.filter((p) => (!fl.midia || p.midia === fl.midia) && (!fl.papel || p.papel === fl.papel) && (!fl.estado || p.estado === fl.estado)
+      && (!fl.conceito || (fl.conceito === '—' ? !p.conceito : p.conceito === fl.conceito))
+      && (!fl.uso || (fl.uso === 'usada' ? p.crs.length > 0 : p.crs.length === 0))
+      && (!q || [p.unidade, p.pessoa, p.lote, p.acao, p.mercado, p.idioma, p.arquivo, ...p.crs].some((x) => x && String(x).toLowerCase().includes(q))));
+    const POR = 60, n = POR * (S.pag || 1), uniq = (l) => [...new Set(l.filter(Boolean))].sort();
+    const op = (lista, atual, todos, rot) => [{ v: '', rot: todos, on: !atual }, ...lista.map((v) => ({ v, rot: rot ? rot(v) : v, on: v === atual }))];
+    const grupos = uniq(P.map((p) => p.midia + '|' + p.papel));
+    const mf = S.mf || 'todas';
+    const mids = D.midias.filter((m) => mf === 'todas' || (mf === 'noar' ? m.ativos > 0 : m.ativos === 0));
+    // o servidor devolve um marcador de 44 px enquanto gera a miniatura: tenta de novo a cada 4 s
+    const tentarMini = (ev) => { const im = ev.target, n = +(im.dataset.n || 0); if (im.naturalWidth !== 44 || n >= 30) return;
+      setTimeout(() => { if (!im.isConnected) return; im.dataset.n = n + 1; im.src = im.src.split('&r=')[0] + '&r=' + (n + 1); }, 4000); };
+    return {
+      tentarMini, temSel: !!alvo, v, fechar: () => this.setState({ sel: null }),
+      tema, temaOutro: tema === 'escuro' ? 'claro' : 'escuro', toggleTema: () => this.setState({ tema: tema === 'escuro' ? 'claro' : 'escuro' }),
+      resumo: f(D.midias.length) + ' mídias · ' + f(P.length) + ' peças · ' + f(D.conceitos) + ' conceitos',
+      placar: [
+        ...D.anuncios.map((a) => ({ rot: 'anúncios · ' + (PAPEL[a.papel] || a.papel), v: f(a.total), sub: f(a.ativos) + ' ativos agora' })),
+        { rot: 'mídias completas (CR)', v: f(D.midias.length), sub: f(noAr) + ' no ar · ' + f(D.midias.length - noAr) + ' paradas' },
+        { rot: 'peças de produção', v: f(P.length), sub: f(aprov) + ' aprovadas · ' + f(usadas) + ' já usadas em mídia' },
+        { rot: 'conceitos · teses', v: f(D.conceitos) + ' · ' + f(D.teses), sub: 'ângulos e hipóteses cadastrados' },
+      ],
+      estados: EST.map(([, rot]) => ({ rot })),
+      matriz: grupos.map((g) => {
+        const [midia, papel] = g.split('|'), l = P.filter((p) => p.midia === midia && p.papel === papel);
+        return { midia, papel, total: f(l.length), pick: () => this.setState({ midia, papel, estado: '', pag: 1 }),
+          cel: EST.map(([k]) => { const c = l.filter((p) => p.estado === k).length; return { v: c ? f(c) : '·', cls: c ? 'n' : 'n z' }; }) };
+      }),
+      pendencias: D.pendencias.map((p) => ({ rot: PEND[p.tipo] || p.tipo, n: f(p.n) })),
+      cobertura: D.cobertura.map((c) => ({ conceito: c.conceito, dor: c.dor, midias: f(c.midias), no_ar: f(c.midias_no_ar), aprov: f(c.clipes_aprovados), livres: f(c.clipes_livres), latam: f(c.clipes_livres_latam), br: f(c.clipes_livres_br), teses: c.teses || '—',
+        pick: () => this.setState({ conceito: c.conceito, pag: 1 }) })),
+      midiasSub: f(mids.length) + ' de ' + f(D.midias.length) + ' · gasto e compras na Meta nos últimos 7 dias, todas as contas',
+      midiaFiltros: [['todas', 'todas'], ['noar', 'no ar'], ['parada', 'sem anúncio ativo']].map(([k, rot]) => ({ rot, cls: k === mf ? 'on' : '', pick: () => this.setState({ mf: k }) })),
+      midias: mids.map((m) => ({ cr: m.cr, cls: 'tr' + (selM && selM.cr === m.cr ? ' on' : ''), pick: () => abrir('m', m.cr),
+        mini: m.mini, temMini: !!m.mini, semMini: !m.mini, // na lista, só a miniatura já guardada (gerar exigiria baixar o vídeo inteiro) href: 'Ativos.dc.html?cr=' + m.cr, conceito: m.conceito || '—', desc: [m.familia, m.tipo, m.idioma].filter(Boolean).join(' · ') + (m.status !== 'ativo' ? ' · ' + m.status : ''),
+        origem: m.origem_cr || '', partes: m.partes ? f(m.partes) : '·', ativos: m.ativos ? f(m.ativos) : '·', spend: m.spend ? 'US$ ' + f(m.spend) : '·', compras: m.compras ? f(m.compras) : '·', tg: m.tg, temTg: !!m.tg })),
+      pecasSub: f(filtradas.length) + ' de ' + f(P.length) + ' peças · o arquivo fica no TG Drive (canal privado)',
+      opMidia: op(uniq(P.map((p) => p.midia)), fl.midia, 'todas'),
+      opPapel: op(uniq(P.filter((p) => !fl.midia || p.midia === fl.midia).map((p) => p.papel)), fl.papel, 'todos'),
+      opEstado: op(EST.map(([k]) => k).filter((k) => P.some((p) => p.estado === k)), fl.estado, 'todos', (k) => (EST.find((e) => e[0] === k) || [k, k])[1]),
+      opConceito: op([...uniq(P.map((p) => p.conceito)), '—'], fl.conceito, 'todos', (v) => (v === '—' ? 'sem conceito' : v)),
+      opUso: op(['usada', 'livre'], fl.uso, 'todas', (v) => (v === 'usada' ? 'já usada em mídia' : 'livre (nunca usada)')),
+      busca: fl.busca,
+      fMidia: set('midia'), fPapel: set('papel'), fEstado: set('estado'), fConceito: set('conceito'), fUso: set('uso'), fBusca: set('busca'),
+      limpar: () => this.setState({ midia: '', papel: '', estado: '', conceito: '', uso: '', busca: '', pag: 1 }),
+      pecas: filtradas.slice(0, n).map((p) => ({ cls: 'tr' + (selP && selP.chave === p.chave ? ' on' : ''), pick: () => abrir('p', p.chave),
+        temMini: loc && !!tdp(p.arquivo) && p.midia !== 'audio', semMini: !(loc && tdp(p.arquivo) && p.midia !== 'audio'), mini: loc && tdp(p.arquivo) && p.midia !== 'audio' ? miniUrl(p.arquivo) : '',
+        icone: p.midia === 'audio' ? '♪' : p.midia === 'video' ? '▶' : '▢', unidade: p.unidade || p.chave, papel: p.papel, estado: (EST.find((e) => e[0] === p.estado) || [0, p.estado])[1],
+        stCls: 'st ' + (p.estado === 'aprovado' ? 'ok' : ['sem_revisao', 'sem_veredito'].includes(p.estado) ? 'rev' : 'no'),
+        conceito: p.conceito || '—', quem: [p.pessoa, p.mercado, p.idioma].filter(Boolean).join(' · ') || '—', acao: p.acao || '',
+        usada: p.crs.length ? p.crs.join(' ') : (p.origem_cr ? 'livre · de ' + p.origem_cr : 'livre'), lote: p.lote || '', arquivo: p.arquivo || 'sem arquivo no TG Drive' })),
+      semPecas: filtradas.length === 0,
+      temMais: filtradas.length > n, maisTxt: 'mostrar mais ' + Math.min(POR, filtradas.length - n) + ' (faltam ' + f(filtradas.length - n) + ')',
+      mais: () => this.setState({ pag: (S.pag || 1) + 1 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

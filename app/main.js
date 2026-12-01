@@ -6,7 +6,7 @@ import { criarCtx, carregarCiclos, limparCache } from './dados/base.js';
 import { ADAPTADORES } from './dados/telas.js';
 
 const MENU = [['Caixa', 'Caixa'], ['Metodo', 'Método'], ['Explorador', 'Explorador'], ['Mercados', 'Mercados'], ['Teses', 'Teses'], ['Ativos', 'Ativos criativos']];
-const TELAS = ['Caixa', 'Main', 'Explorador', 'Teses', 'Ativos', 'Fronteira', 'Mercados', 'Metodo', 'Alertas', 'Carteira', 'Conexoes', 'Vinculos', 'Sistema'];
+const TELAS = ['Caixa', 'Main', 'Explorador', 'Teses', 'Ativos', 'Fronteira', 'Mercados', 'Metodo', 'Alertas', 'Carteira', 'Conexoes', 'Vinculos', 'Acervo', 'Sistema'];
 const app = document.getElementById('app');
 const sb = createClient(window.MONJU_CFG.url, window.MONJU_CFG.key);
 const lerTema = () => { try { return localStorage.getItem('monju.tema') || 'escuro'; } catch { return 'escuro'; } };
@@ -168,7 +168,7 @@ async function abrir() {
       // "Minha conta" (carteira e conexões); Alertas e Vínculos abrem a partir da Caixa e de Ativos.
       const nav = app.querySelector('.mj-nav');
       if (nav && !nav.dataset.menu) {
-        const grupo = { Caixa: ['Caixa', 'Main', 'Alertas'], Metodo: ['Metodo', 'Fronteira'], Ativos: ['Ativos', 'Vinculos'] };
+        const grupo = { Caixa: ['Caixa', 'Main', 'Alertas'], Metodo: ['Metodo', 'Fronteira'], Ativos: ['Ativos', 'Vinculos', 'Acervo'] };
         nav.replaceChildren(...MENU.map(([tela, rotulo]) => {
           const l = document.createElement('a');
           l.href = `#/${tela}`; l.textContent = rotulo;
@@ -177,14 +177,16 @@ async function abrir() {
         }));
         nav.dataset.menu = '1';
       }
-      // Carteira e Conexões: abas de "Minha conta"
-      if (!mock && ['Carteira', 'Conexoes'].includes(nome) && !app.querySelector('[data-abas-conta]')) {
+      // Abas: "Minha conta" (Carteira e Conexões) e Ativos criativos (desempenho e acervo completo)
+      const ABAS = { Carteira: 'conta', Conexoes: 'conta', Ativos: 'ativos', Acervo: 'ativos' };
+      const GRUPO_ABAS = { conta: [['Carteira', 'Minha carteira'], ['Conexoes', 'Conexões e sync']], ativos: [['Ativos', 'Desempenho'], ['Acervo', 'Acervo completo']] };
+      if (!mock && ABAS[nome] && !app.querySelector('[data-abas-conta]')) {
         const tit = app.querySelector('.mj-titulo');
         if (tit) {
           const abas = document.createElement('div');
           abas.className = 'seg'; abas.setAttribute('role', 'tablist'); abas.setAttribute('data-abas-conta', '');
           abas.style.margin = '0 0 4px';
-          for (const [tela, rotulo] of [['Carteira', 'Minha carteira'], ['Conexoes', 'Conexões e sync']]) {
+          for (const [tela, rotulo] of GRUPO_ABAS[ABAS[nome]]) {
             const b = document.createElement('button');
             b.type = 'button'; b.textContent = rotulo; b.setAttribute('role', 'tab');
             if (tela === nome) { b.className = 'on'; b.setAttribute('aria-selected', 'true'); }
@@ -196,7 +198,7 @@ async function abrir() {
       }
       // Seletor de escopo na barra (todas as telas de dados)
       const barraE = app.querySelector('.mj-bar');
-      if (!mock && barraE && adapt.dados && !['Carteira', 'Conexoes', 'Vinculos'].includes(nome) && !barraE.querySelector('[data-escopo]')) {
+      if (!mock && barraE && adapt.dados && !['Carteira', 'Conexoes', 'Vinculos', 'Acervo'].includes(nome) && !barraE.querySelector('[data-escopo]')) {
         const box = document.createElement('div');
         box.className = 'row'; box.style.gap = '8px'; box.setAttribute('data-escopo', '');
         box.innerHTML = '<span class="lbl">Escopo</span>';
@@ -216,7 +218,7 @@ async function abrir() {
       }
       // Texto de escopo no topo segue o escopo escolhido
       const escTopo = app.querySelector('.mj-escopo');
-      if (!mock && escTopo && escopoInfo && adapt.dados && !['Carteira', 'Conexoes', 'Vinculos'].includes(nome)) {
+      if (!mock && escTopo && escopoInfo && adapt.dados && !['Carteira', 'Conexoes', 'Vinculos', 'Acervo'].includes(nome)) {
         const conta = escopoInfo.contas.find((c) => c.act_id === escopoInfo.atual);
         escTopo.textContent = ({ carteira: 'minha carteira', operacao: 'operação · Monju - Externo · sem Brasil', monju: 'Monju geral · todas as contas Monju', benchmark: 'benchmark' }[escopoInfo.atual]
           || `conta · ${conta?.nome || escopoInfo.atual}`) + ' · somente leitura';
@@ -259,7 +261,7 @@ async function abrir() {
 let preCarga = null;
 function preCarregar(atual) {
   if (preCarga) return;
-  const ordem = ['Caixa', 'Main', 'Metodo', 'Explorador', 'Ativos', 'Alertas', 'Mercados', 'Teses', 'Fronteira', 'Vinculos'];
+  const ordem = ['Caixa', 'Main', 'Metodo', 'Explorador', 'Ativos', 'Alertas', 'Mercados', 'Teses', 'Fronteira', 'Vinculos', 'Acervo'];
   const rodar = async () => {
     for (const nome of ordem) {
       if (nome === atual && cacheTelas.has(nome)) continue;

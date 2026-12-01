@@ -11,5 +11,6 @@ import Alertas from './alertas-tela.js';
 import Carteira from './carteira.js';
 import Conexoes from './conexoes.js';
 import Vinculos from './vinculos.js';
+import Acervo from './acervo.js';
 
-export const ADAPTADORES = { Caixa, Main, Teses, Ativos, Explorador, Mercados, Metodo, Fronteira, Alertas, Carteira, Conexoes, Vinculos };
+export const ADAPTADORES = { Caixa, Main, Teses, Ativos, Explorador, Mercados, Metodo, Fronteira, Alertas, Carteira, Conexoes, Vinculos, Acervo };
