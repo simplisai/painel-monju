@@ -152,7 +152,7 @@ As seções reaproveitam os cards e os cálculos das telas de origem (`app/secoe
 |---|---|
 | `financeiro(p_de, p_ate, p_nivel, p_escopo, p_carteira)` | Gasto, compras, vendas reais, receita e lucro. `p_nivel`: `anuncio`, `dia_conta` ou `anuncio_dia`. Na carteira, bate com `carteira_agg`. |
 | `conjuntos_hoje` (view) | Último snapshot de cada conjunto: estrutura (`limite`, `sem_teto`, `vitalicio`), lance atual e desde quando, orçamento, gasto médio de 3 dias, gasto previsto e uso do orçamento. |
-| `lote_criativos` (view) | Veredito de cada criativo nas campanhas de limite de lance (regras da `estrategista-monju`): `sinal_vencedor`, `validado`, `acima_teto`, `fraco`, `sem_veredito`, mais `em_escala` e `cansado`. O lote vem de `LOTE01` ou `L01` no nome da campanha. |
+| `lote_criativos` (view) | Veredito de cada criativo nas campanhas de limite de lance (regras da `estrategista-monju`): `cortar` (gasto acima de (compras + 1) × lance, regra de 30/11/2026, avaliado antes dos outros), `sinal_vencedor`, `validado`, `acima_teto`, `fraco` (no lance teto sem gastar em 2 dias), `sem_veredito`, mais `em_escala`, `cansado` e `limite_corte` (o gasto em que o criativo sai). O lote vem de `LOTE01` ou `L01` no nome da campanha. |
 | `ciclos_apple` | Ciclos fiscais da Apple com a data estimada de pagamento. |
 | `regras.teto_cpa` / `teto_cpa_br` | Teto de CPA real do gestor: 16 dentro e fora do Brasil (desde 29/11/2026; antes 14,50 fora do Brasil). |
 

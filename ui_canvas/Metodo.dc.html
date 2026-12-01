@@ -195,7 +195,7 @@ class Component extends DCLogic {
       estrutura: { limite: 420, sem_teto: 980, vitalicio: 0 },
       criativos: [
         c('Lote 01', 'BR02-A · 1 POR CONJUNTO', 'CR0030', 'sinal_vencedor', 50.8, 6, 6, 50.8, { em_escala: true }),
-        c('Lote 01', 'BR02-A · 1 POR CONJUNTO', 'CR0023', 'sem_veredito', 9.9, 0, 0, 9.9),
+        c('Lote 01', 'BR02-A · 1 POR CONJUNTO', 'CR0023', 'cortar', 125.1, 4, 4, 125.1, { limite_corte: 85 }),
         c('Lote 01', 'BR02-B · 1 POR CONJUNTO', 'CR0024', 'fraco', 21.4, 0, 0, 21.4, { tipo: 'DUB' }),
         c('Lote 01', 'BR01 · CBO · CONSOLIDADO', 'CR0025', 'validado', 31.2, 2, 1, 12, { lance: 16, tipo: 'DUB' }),
         c('Lote 01', 'BR01 · CBO · CONSOLIDADO', 'CR0027', 'acima_teto', 44.0, 1, 1, 30, { lance: 16 })],
@@ -207,7 +207,7 @@ class Component extends DCLogic {
   f(n, d) { return n == null || !isFinite(n) ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
   renderVals() {
     const S = this.state || {}, f = this.f.bind(this), D = this.dados(), tema = S.tema || this.props.tema || 'escuro', sub = D.sub || 0.8;
-    const V = { sinal_vencedor: ['sinal de vencedor', '15'], validado: ['validado', '15'], acima_teto: ['acima do teto', '0'], fraco: ['fraco', 'p'], sem_veredito: ['sem veredito', 'nd'] };
+    const V = { sinal_vencedor: ['sinal de vencedor', '15'], validado: ['validado', '15'], acima_teto: ['acima do teto', '0'], cortar: ['cortar', 'p'], fraco: ['fraco', 'p'], sem_veredito: ['sem veredito', 'nd'] };
     const cri = D.criativos || [];
 
     /* Gasto por estrutura (7 dias) contra a divisão do método */
@@ -258,7 +258,7 @@ class Component extends DCLogic {
       const passou = ver * 3 >= total;
       const portao = idade <= 8 ? (passou ? 'portão cumprido · ' + ver + ' de ' + total + ' com veredito' : 'dia ' + idade + ' de 8 · ' + ver + ' de ' + total + ' com veredito (precisa de 1/3)') : passou ? 'portão cumprido' : 'portão falhou: menos de 1/3 com veredito em 8 dias';
       /* cada criativo conta uma vez, pelo melhor veredito entre os formatos do lote */
-      const ordem = ['sinal_vencedor', 'validado', 'acima_teto', 'fraco', 'sem_veredito'], melhor = {};
+      const ordem = ['sinal_vencedor', 'validado', 'acima_teto', 'cortar', 'fraco', 'sem_veredito'], melhor = {};
       for (const c of l) { const a = melhor[c.criativo]; if (a == null || ordem.indexOf(c.veredito) < ordem.indexOf(a)) melhor[c.criativo] = c.veredito; }
       const cont = ordem.map((key) => ({ t: V[key][0], z: V[key][1], n: Object.values(melhor).filter((v) => v === key).length })).filter((x) => x.n > 0);
       const camps = [...new Set(l.map((c) => c.campanha_nome))];
@@ -272,7 +272,8 @@ class Component extends DCLogic {
       });
       const criL = l.slice().sort((a, b) => b.spend - a.spend).map((c) => {
         const [ver, z] = V[c.veredito] || ['—', 'nd'];
-        const sit = [c.ativo ? '' : 'pausado', c.em_escala ? 'em escala' : '', c.cansado ? 'cansado' : '', c.lance != null ? 'B' + f(c.lance, 0) : ''].filter(Boolean).join(' · ');
+        const corte = c.limite_corte == null ? '' : c.veredito === 'cortar' ? (c.ativo ? 'passou de US$ ' + f(c.limite_corte, 0) + ': pausar' : '') : 'sai em US$ ' + f(c.limite_corte, 0);
+        const sit = [c.ativo ? '' : 'pausado', corte, c.em_escala ? 'em escala' : '', c.cansado ? 'cansado' : '', c.lance != null ? 'B' + f(c.lance, 0) : ''].filter(Boolean).join(' · ');
         return { nome: c.criativo, camp: (c.campanha_nome || '').slice(0, 14), ver, z, mini: c.mini || '', temMini: !!c.mini, gasto: f(c.spend, 2), vendas: f(c.compras / sub, 1),
           cpa: c.compras > 0 ? f(c.spend * sub / c.compras) + ' · ' + f(c.spend / c.compras) : '—', d3: c.compras_d3 + ' compras', sit };
       });
